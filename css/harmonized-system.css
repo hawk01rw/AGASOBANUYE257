@@ -1,0 +1,87 @@
+/* AGASOBANUYE257 — unified design contract
+   Loaded last so every public page shares one deliberate visual language. */
+:root{
+  color-scheme:dark;
+  --aga-bg:#071426;--aga-bg-deep:#050e1b;--aga-panel:#0e2037;--aga-panel-2:#122943;
+  --aga-blue:#4b91f0;--aga-blue-light:#79aef8;--aga-gold:#d6a52e;
+  --aga-text:#f3f6fb;--aga-muted:#aebdd1;--aga-line:rgba(145,174,211,.18);
+  --aga-radius:13px;--aga-content:1240px;
+}
+html{background:var(--aga-bg);scroll-behavior:smooth;scroll-padding-top:88px;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+body{font-family:"DM Sans",Arial,sans-serif!important;color:var(--aga-text)!important;background:linear-gradient(180deg,#0b1c32 0%,#071426 42%,#050e1b 100%)!important;font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+body :where(h1,h2,h3,h4){font-family:"Playfair Display",Georgia,serif!important;color:var(--aga-text);letter-spacing:-.025em}
+body :where(p,li,label,input,textarea,select,button,a,small){font-family:"DM Sans",Arial,sans-serif}
+body :where(p){color:var(--aga-muted)}
+img,video{max-width:100%}
+main{width:min(100% - 40px,var(--aga-content));margin-inline:auto}
+:where(button,input,textarea,select){font-size:13px}
+:where(button,a,input,textarea,select,[role=button]):focus-visible{outline:2px solid var(--aga-blue-light)!important;outline-offset:3px!important}
+:where(button,a){-webkit-tap-highlight-color:transparent}
+.cineva-header,.member-header,.watch-header,.premium-header{min-height:72px;background:rgba(7,20,38,.96)!important;border-bottom:1px solid var(--aga-line)!important;backdrop-filter:blur(18px)}
+.cineva-brand img,.pro-brand img{width:42px;height:42px;object-fit:cover;border-radius:50%;border:1px solid rgba(214,165,46,.55)}
+.cineva-brand b,.pro-brand b{font-family:"DM Sans",Arial,sans-serif!important;font-size:17px!important;font-weight:800;letter-spacing:-.045em}
+.cineva-brand small{font-size:9px;letter-spacing:1.15px;color:var(--aga-muted)}
+.top-links{gap:clamp(10px,1.6vw,22px)}
+.top-links a{font-size:12px;font-weight:650;white-space:nowrap}
+.top-links a.active,.top-links a:hover{color:var(--aga-blue-light)!important}
+.cineva-search,.premium-search{min-height:39px;border:1px solid var(--aga-line)!important;border-radius:9px!important;background:rgba(255,255,255,.045)!important}
+.cineva-search input{font-size:12px!important}
+.feature-hero{max-width:var(--aga-content);margin:22px auto 32px;border-radius:17px;overflow:hidden}
+.feature-copy h1{font-size:clamp(32px,4.8vw,56px);line-height:1.08}
+.cineva-section,.catalog-section,.member-section{max-width:var(--aga-content);margin-inline:auto;padding:22px 0}
+.cineva-heading h2,.catalog-section h2,.related-section h2,.comments-heading h2{font-size:clamp(19px,2.2vw,25px);line-height:1.25}
+.poster-row{gap:14px!important;overscroll-behavior-x:contain}
+.poster-card,.catalog-card,.member-card{border:1px solid rgba(145,174,211,.12);border-radius:12px!important;overflow:hidden;box-shadow:0 10px 28px rgba(0,0,0,.2);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.poster-card:hover,.catalog-card:hover,.member-card:hover{transform:translateY(-3px);border-color:rgba(121,174,248,.4)}
+.poster-info{padding:10px 11px!important}
+.poster-info h3,.poster-info h4,.catalog-card h3{font-family:"DM Sans",Arial,sans-serif!important;font-size:12px!important;line-height:1.4!important;font-weight:750!important}
+.poster-meta{font-size:10px!important;color:var(--aga-muted)!important}
+.catalog-main,.member-main,.watch-main{max-width:var(--aga-content)!important;margin-inline:auto!important}
+.catalog-main{padding:32px 0 76px!important}
+.catalog-hero{border:1px solid var(--aga-line)!important;border-radius:15px!important;background:linear-gradient(125deg,rgba(18,48,81,.9),rgba(9,25,44,.96))!important;box-shadow:0 16px 42px rgba(0,0,0,.22)}
+.catalog-hero h1,.member-heading h1{font-size:clamp(30px,4vw,44px)!important;line-height:1.1!important}
+.catalog-toolbar{gap:12px!important;margin:20px 0!important}
+.filter-chip,.premium-button,.outline-button,.comment-submit,.episode-watch,.episode-download{border-radius:9px!important;font-size:12px!important;font-weight:700!important}
+.catalog-toolbar select,.catalog-toolbar input,.comment-form input,.comment-form textarea{border:1px solid var(--aga-line);border-radius:9px;background:#0d2038;color:var(--aga-text)}
+.catalog-grid,.member-grid{gap:16px!important}
+.member-main{padding:36px 18px 80px!important}
+.member-heading{margin-bottom:24px}
+.watch-main{padding:26px 18px 82px!important}
+.watch-player{border-radius:14px!important;overflow:hidden}
+.watch-title-block h1{font-size:clamp(25px,3.4vw,38px)!important}
+.watch-details h3,.movie-parts-heading h2,.related-section h2,.comments-heading h2{font-size:20px!important}
+.episode-row,.comment-card,.comment-form{border-radius:11px!important}
+.agas-footer{margin-top:42px}
+.agas-footer-inner{max-width:var(--aga-content)!important}
+.agas-footer h2{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px!important}
+.agas-footer p,.agas-footer a{font-size:12px}
+.contact-float__trigger{border-radius:50%!important}
+#backTop.back-top,#backTop.back-top-premium{border-radius:12px!important}
+.admin-page{font-family:"DM Sans",Arial,sans-serif!important}
+.admin-page :where(h1,h2,h3){font-family:"Playfair Display",Georgia,serif!important}
+.admin-page input,.admin-page select,.admin-page textarea{font-family:"DM Sans",Arial,sans-serif!important;font-size:13px}
+@media(max-width:849px){
+ main{width:min(100% - 28px,var(--aga-content))}
+ .catalog-main{padding-top:22px!important}
+ .catalog-hero{padding:23px 19px!important}
+ .catalog-toolbar{align-items:stretch;flex-direction:column}
+ .catalog-toolbar select{width:100%}
+ .member-main{padding:26px 14px 84px!important}
+ .watch-main{padding:14px 12px 82px!important}
+ .feature-hero{margin:14px auto 22px;border-radius:12px}
+ .cineva-section{padding:17px 0}
+}
+@media(max-width:520px){
+ .premium-header{padding-inline:12px!important}
+ .cineva-brand img{width:36px!important;height:36px!important}
+ .cineva-brand b{font-size:15px!important}
+ .catalog-grid,.member-grid{gap:10px!important}
+ .poster-row{gap:10px!important}
+ .feature-copy h1{font-size:32px}
+ .feature-copy>p:not(.feature-eyebrow){font-size:12px}
+ .watch-details{padding-inline:2px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ html{scroll-behavior:auto}
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
