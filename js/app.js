@@ -124,12 +124,12 @@ function renderFeature() {
   const progressNode = $("#heroProgress");
   const countNode = $("#heroCount");
   if (!movies.length) {
-    titleNode.textContent = "Discover your next favourite story";
-    descriptionNode.textContent = "New movies and series will appear here as soon as they are published.";
-    tagsNode.innerHTML = "<span>AGASOBANUYE257</span><span>Movies & Series</span>";
+    if (titleNode) titleNode.textContent = "Discover your next favourite story";
+    if (descriptionNode) descriptionNode.textContent = "New movies and series will appear here as soon as they are published.";
+    if (tagsNode) tagsNode.innerHTML = "<span>AGASOBANUYE257</span><span>Movies & Series</span>";
     if (stackNode) stackNode.innerHTML = '<div class="hero-stack-empty">AGASOBANUYE<span>257</span></div>';
     if (progressNode) progressNode.innerHTML = "";
-    countNode.textContent = "00 / 00";
+    if (countNode) countNode.textContent = "00 / 00";
     const timerFill = $("#heroTimerFill");
     if (timerFill) timerFill.style.width = "0%";
     return;
@@ -142,9 +142,9 @@ function renderFeature() {
   const hero = $("#featureHero");
   if (hero) hero.classList.add("hero-changing");
 
-  titleNode.textContent = movie.title || "Discover your next favourite";
-  descriptionNode.textContent = movie.description || "Discover this title on AGASOBANUYE257.";
-  tagsNode.innerHTML =
+  if (titleNode) titleNode.textContent = movie.title || "Discover your next favourite";
+  if (descriptionNode) descriptionNode.textContent = movie.description || "Discover this title on AGASOBANUYE257.";
+  if (tagsNode) tagsNode.innerHTML =
     "<span>" + escapeHTML(movie.genre || (movie.type === "series" ? "Series" : "Movie")) +
     "</span><span>" + escapeHTML(movie.year || "—") + "</span>";
 
@@ -163,7 +163,8 @@ function renderFeature() {
         '" aria-label="Show ' + escapeHTML(item.title || "title") + '"' +
         (offset === 0 ? ' aria-current="true"' : '') + '>' +
         (src ? '<img src="' + escapeHTML(src) + '" alt="' + escapeHTML(item.title || "Movie poster") +
-        '" loading="' + (offset === 0 ? 'eager' : 'lazy') + '" decoding="async">' :
+        '" loading="' + (offset === 0 ? 'eager' : 'lazy') + '"' +
+        (offset === 0 ? ' fetchpriority="high"' : '') + ' decoding="async">' :
         '<span class="hero-stack-fallback">AGASOBANUYE<span>257</span></span>') +
         '</button>';
     }).join("");
@@ -178,9 +179,11 @@ function renderFeature() {
     });
   }
 
-  $("#featureWatch").onclick = event => { event.preventDefault(); openWatch(movie); };
-  $("#featureDetails").onclick = event => { event.preventDefault(); openWatch(movie); };
-  countNode.textContent = String(featuredIndex + 1).padStart(2, "0") +
+  const watchLink = $("#featureWatch");
+  const detailsLink = $("#featureDetails");
+  if (watchLink) watchLink.onclick = event => { event.preventDefault(); openWatch(movie); };
+  if (detailsLink) detailsLink.onclick = event => { event.preventDefault(); openWatch(movie); };
+  if (countNode) countNode.textContent = String(featuredIndex + 1).padStart(2, "0") +
     " / " + String(total).padStart(2, "0");
   if (progressNode) progressNode.innerHTML = heroMovies.map((item, index) =>
     '<button type="button" data-hero-index="' + index + '" class="' +
@@ -241,19 +244,21 @@ document.addEventListener("keydown", event => {
   }
 });
 
-$("#searchInput").addEventListener("input", renderRows);
-$("#heroPrev").onclick = () => {
-  advanceFeature(-1);
-};
-$("#heroNext").onclick = () => {
-  advanceFeature(1);
-};
-$("#heroPause").onclick = () => {
+const searchInput = $("#searchInput");
+if (searchInput) searchInput.addEventListener("input", renderRows);
+const heroPrev = $("#heroPrev");
+const heroNext = $("#heroNext");
+const heroPause = $("#heroPause");
+if (heroPrev) heroPrev.onclick = () => advanceFeature(-1);
+if (heroNext) heroNext.onclick = () => advanceFeature(1);
+if (heroPause) heroPause.onclick = () => {
   featurePaused = !featurePaused;
   const button = $("#heroPause");
-  button.textContent = featurePaused ? "▶" : "Ⅱ";
-  button.setAttribute("aria-label", featurePaused ? "Resume slideshow" : "Pause slideshow");
-  button.setAttribute("aria-pressed", String(featurePaused));
+  if (button) {
+    button.textContent = featurePaused ? "▶" : "Ⅱ";
+    button.setAttribute("aria-label", featurePaused ? "Resume slideshow" : "Pause slideshow");
+    button.setAttribute("aria-pressed", String(featurePaused));
+  }
   const timerFill = $("#heroTimerFill");
   if (timerFill) {
     timerFill.style.animation = "none";
