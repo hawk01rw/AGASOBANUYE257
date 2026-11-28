@@ -1,0 +1,48 @@
+/* AGASOBANUYE257 — compact floating controls, Pro finish */
+.contact-float{
+  right:24px!important;
+  bottom:26px!important;
+}
+.contact-float__trigger{
+  width:46px!important;
+  height:46px!important;
+  min-width:46px!important;
+  padding:0!important;
+  border-radius:50%!important;
+}
+.contact-float__trigger svg{width:25px!important;height:25px!important}
+.contact-float__trigger:before,.contact-float__trigger:after{inset:-5px!important}
+.contact-float__panel{bottom:58px!important;width:236px!important;padding:11px!important}
+.contact-float__panel strong{font-size:12px!important}
+.contact-float__number{padding:9px 10px!important;font-size:11px!important}
+#backTop.back-top,#backTop.back-top-premium{
+  right:82px!important;
+  bottom:26px!important;
+  width:40px!important;
+  height:40px!important;
+  min-width:40px!important;
+  min-height:40px!important;
+  padding:0!important;
+  display:grid!important;
+  place-items:center!important;
+  border-radius:13px!important;
+  font-size:19px!important;
+  line-height:1!important;
+  box-shadow:0 7px 20px rgba(0,0,0,.3),inset 0 1px rgba(255,255,255,.16)!important;
+}
+@media(max-width:600px){
+  .contact-float{right:15px!important;bottom:calc(88px + env(safe-area-inset-bottom))!important}
+  .contact-float__trigger{width:42px!important;height:42px!important;min-width:42px!important}
+  .contact-float__trigger svg{width:23px!important;height:23px!important}
+  .contact-float__panel{bottom:53px!important;width:min(230px,calc(100vw - 30px))!important}
+  #backTop.back-top,#backTop.back-top-premium{
+    right:69px!important;
+    bottom:calc(88px + env(safe-area-inset-bottom))!important;
+    width:36px!important;height:36px!important;
+    min-width:36px!important;min-height:36px!important;
+    border-radius:11px!important;font-size:17px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-float__trigger:before,.contact-float__trigger:after{animation:none!important;opacity:0!important}
+}
