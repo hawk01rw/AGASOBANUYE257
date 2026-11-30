@@ -44,6 +44,8 @@ function card(movie) {
   const year = escapeHTML(movie.year || "—");
   const rating = escapeHTML(movie.rating || movie.voteAverage || "—");
   const tag = escapeHTML(movie.tag || "MOVIE");
+  const translated = !!String(movie.translator || "").trim();
+  const newEpisode = movie.type === "series" && !!movie.hasNewEpisode;
   const artwork = poster
     ? '<img src="' + escapeHTML(poster) + '" alt="' + title + ' poster" loading="lazy" decoding="async">'
     : '<div class="poster-placeholder" aria-hidden="true"><span>AGASOBANUYE<span>257</span></span></div>';
@@ -51,7 +53,9 @@ function card(movie) {
   return '<article class="poster-card" data-id="' + escapeHTML(movie.id) +
     '" tabindex="0" role="button" aria-label="Open ' + title + '">' +
     '<div class="poster-image">' + artwork + '<span class="poster-label">' + tag +
-    '</span><button class="favorite-toggle' + (isSaved ? ' is-saved' : '') + '" data-favorite-id="' + escapeHTML(movie.id) +
+    '</span>' + (translated ? '<span class="translation-badge">TRANSLATED</span>' : '') +
+    (newEpisode ? '<span class="new-episode-badge">NEW EP</span>' : '') +
+    '<button class="favorite-toggle' + (isSaved ? ' is-saved' : '') + '" data-favorite-id="' + escapeHTML(movie.id) +
     '" type="button" aria-label="' + (isSaved ? 'Remove from' : 'Add to') + ' favorites" aria-pressed="' + isSaved + '">♥</button></div><div class="poster-info"><h3>' + title +
     '</h3><div class="poster-meta"><span>' + genre + ' · ' + year +
     '</span><span>★ ' + rating + '</span></div></div></article>';
@@ -71,7 +75,7 @@ function renderRows() {
   const brRw = movies.filter(movie => /rwanda|burundi/i.test(String(movie.country || "")));
   const brRwRow = $("#brRwRow");
   if (brRwRow) brRwRow.innerHTML = brRw.length ? brRw.slice(0, 8).map(card).join("") : '<p class="empty-state">Burundian and Rwandan titles will appear here when published with Production Country set to Burundi or Rwanda.</p>';
-  const series = movies.filter(movie => movie.type === "series");
+  const series = movies.filter(movie => movie.type === "series").sort((a,b) => String(b.latestEpisodeAt || b.createdAt || "").localeCompare(String(a.latestEpisodeAt || a.createdAt || "")));
   $("#seriesRow").innerHTML = series.length
     ? series.slice(0, 6).map(card).join("")
     : '<p class="empty-state">Series will appear here when added in Admin Studio.</p>';
@@ -135,7 +139,7 @@ function renderFeature() {
     return;
   }
 
-  const heroMovies = movies.slice(0, 10);
+  const heroMovies = [...movies].sort((a,b) => { const fresh = item => Math.max(Date.parse(item.createdAt || "") || 0, Date.parse(item.latestEpisodeAt || "") || 0); return fresh(b)-fresh(a); }).slice(0, 10);
   const total = heroMovies.length;
   featuredIndex = ((featuredIndex % total) + total) % total;
   const movie = heroMovies[featuredIndex];
