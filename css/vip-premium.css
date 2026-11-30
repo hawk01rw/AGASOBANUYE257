@@ -199,3 +199,43 @@
 .vip-faq details p{margin:11px 0 0;color:#aebdd0;font-size:11px;line-height:1.7}
 @media(max-width:800px){.vip-page-main{gap:34px!important}.vip-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.vip-hero .vip-preview{min-height:260px}}
 @media(max-width:560px){.vip-page-main{width:calc(100% - 20px)!important;padding:22px 0 76px!important;gap:30px!important}.vip-hero{padding:20px!important}.vip-hero .vip-preview{grid-row:auto;min-height:220px}.vip-hero .vip-page-content h1{font-size:36px!important}.vip-hero-points{gap:8px}.vip-plan-grid{grid-template-columns:1fr;gap:16px}.vip-plan-card{padding:20px}.vip-plan-description{min-height:0}.vip-steps{grid-template-columns:1fr}.vip-steps li{padding:13px}.vip-support{align-items:flex-start;flex-direction:column;padding:18px}.vip-support-links{gap:12px}.vip-section-heading h2{font-size:24px}}
+
+
+/* Compact VIP refresh — premium layout without oversized sections */
+.vip-page-main{width:min(100% - 32px,980px)!important;padding:26px 0 64px!important;gap:28px!important;min-height:0!important}
+.vip-hero{max-width:980px!important;min-height:0!important;grid-template-columns:minmax(0,1.35fr) minmax(190px,.55fr)!important;gap:24px!important;padding:26px 30px!important;border-radius:18px!important}
+.vip-hero .vip-page-content h1{font-size:clamp(30px,3.8vw,44px)!important;letter-spacing:-1.4px!important;margin-bottom:10px!important}
+.vip-page-content .member-kicker{margin-bottom:10px!important;font-size:9px!important;letter-spacing:1.5px!important}
+.vip-lead{font-size:12px!important;line-height:1.65!important;max-width:540px!important}
+.vip-hero-points{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 12px;margin:14px 0!important}
+.vip-hero-points span{font-size:10px!important;gap:7px!important}
+.vip-hero-points b{width:17px;height:17px;font-size:9px!important;flex:0 0 17px}
+.vip-status{padding:8px 10px!important;font-size:8px!important}
+.vip-hero .vip-preview{min-height:205px!important;border-radius:14px!important}
+.vip-preview-orbit{width:230px!important;height:230px!important}
+.vip-preview-center{width:122px!important;height:122px!important}
+.vip-preview-crown{width:28px!important;height:28px!important;margin-bottom:6px!important}
+.vip-preview-center strong{font-size:15px!important}
+.vip-preview-center small{font-size:7px!important;margin-top:5px!important}
+.vip-preview-caption{bottom:12px!important;font-size:7px!important}
+.vip-preview-tag{top:12px!important;left:12px!important;font-size:7px!important;padding:5px 7px!important}
+.vip-plans,.vip-how,.vip-faq,.vip-support{max-width:900px!important}
+.vip-section-heading{margin-bottom:15px!important}
+.vip-section-heading h2,.vip-support h2{font-size:24px!important}
+.vip-plan-grid{gap:13px!important}
+.vip-plan-card{padding:19px!important;border-radius:13px!important}
+.vip-plan-card h3{font-size:19px!important;margin:13px 0 7px!important}
+.vip-plan-price strong{font-size:32px!important}
+.vip-plan-description{font-size:10px!important;min-height:30px!important}
+.vip-plan-card ul{gap:7px!important;margin:14px 0 17px!important}
+.vip-plan-card li{font-size:10px!important}
+.vip-plan-cta{min-height:38px!important;font-size:10px!important}
+.vip-steps{gap:9px!important}
+.vip-steps li{padding:12px 10px!important;gap:9px!important}
+.vip-support{padding:17px 19px!important}
+.vip-support h2{font-size:20px!important}
+.vip-faq details{padding:11px 13px!important}
+.vip-faq summary{font-size:11px!important}
+.vip-faq details p{font-size:10px!important}
+@media(max-width:700px){.vip-page-main{width:calc(100% - 22px)!important;padding:20px 0 70px!important;gap:24px!important}.vip-hero{grid-template-columns:1fr!important;padding:20px!important;gap:16px!important}.vip-hero .vip-preview{grid-row:auto;min-height:170px!important}.vip-preview-orbit{width:195px!important;height:195px!important}.vip-preview-center{width:108px!important;height:108px!important}.vip-hero .vip-page-content h1{font-size:34px!important}.vip-hero-points{grid-template-columns:1fr 1fr}.vip-plan-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}.vip-plan-card{padding:15px!important}.vip-plan-price strong{font-size:28px!important}.vip-plan-description{min-height:48px!important}.vip-steps{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
+@media(max-width:480px){.vip-page-main{width:calc(100% - 18px)!important;gap:21px!important}.vip-hero{padding:17px!important}.vip-hero .vip-preview{min-height:145px!important}.vip-hero .vip-page-content h1{font-size:30px!important}.vip-lead{font-size:11px!important}.vip-hero-points{grid-template-columns:1fr!important}.vip-plan-grid{grid-template-columns:1fr!important}.vip-plan-card{padding:17px!important}.vip-plan-description{min-height:0!important}.vip-steps{grid-template-columns:1fr!important}.vip-support{padding:15px!important}}
