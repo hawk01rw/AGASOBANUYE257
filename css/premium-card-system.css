@@ -122,3 +122,10 @@
 @media(prefers-reduced-motion:reduce){
   .poster-card,.catalog-card,.member-card,.poster-image>img{transition:none!important}
 }
+
+/* Content status badges */
+.translation-badge,.new-episode-badge{position:absolute;z-index:3;left:8px;display:inline-flex;align-items:center;justify-content:center;max-width:calc(100% - 16px);padding:4px 7px;border-radius:5px;font:800 8px/1.15 "DM Sans",sans-serif;letter-spacing:.07em;white-space:nowrap;box-shadow:0 3px 10px rgba(0,0,0,.28);pointer-events:none}
+.translation-badge{top:38px;color:#d9e8f7;background:rgba(28,55,78,.94);border:1px solid rgba(145,188,225,.48)}
+.new-episode-badge{top:65px;color:#fff;background:rgba(154,42,45,.96);border:1px solid rgba(255,130,130,.55)}
+.tmdb-tagline{color:#c8d4e2;font-style:italic;margin:0 0 10px}
+@media(max-width:620px){.translation-badge,.new-episode-badge{left:6px;padding:3px 5px;font-size:7px}.translation-badge{top:34px}.new-episode-badge{top:56px}}
