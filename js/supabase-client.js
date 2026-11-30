@@ -2,9 +2,9 @@
   const config=window.AGASOBANUYE257_CONFIG||{};
   const ready=!!(window.supabase&&config.supabaseUrl&&config.supabaseAnonKey&&!config.supabaseUrl.includes("YOUR_PROJECT_ID")&&!config.supabaseAnonKey.includes("YOUR_SUPABASE"));
   const client=ready?window.supabase.createClient(config.supabaseUrl,config.supabaseAnonKey):null;
-  const MOVIE_FIELDS="id,title,slug,synopsis,genre,release_year,release_date,production_country,translator,quality,poster_url,backdrop_url,thumbnail_url,tmdb_id,tmdb_vote_average,tmdb_vote_count,tmdb_metadata,video_path,watch_url,download_url,trailer_url,duration_minutes,language,featured,content_type,series_id,season_number,episode_number,episode_title";
+  const MOVIE_FIELDS="id,title,slug,synopsis,genre,release_year,release_date,production_country,translator,quality,poster_url,backdrop_url,thumbnail_url,tmdb_id,tmdb_vote_average,tmdb_vote_count,tmdb_metadata,video_path,watch_url,download_url,trailer_url,duration_minutes,language,featured,content_type,series_id,season_number,episode_number,episode_title,created_at";
   let moviesCache=null,moviesCacheAt=0,moviesRequest=null;
-  const mapMovie=m=>({id:m.id,title:m.title||m.episode_title||"Untitled",genre:m.genre||"",year:m.release_year||"—",rating:m.tmdb_vote_average!=null?Number(m.tmdb_vote_average).toFixed(1):"—",tag:m.featured?"FEATURED":(m.content_type==="series"?"SERIES":m.content_type==="episode"?"EPISODE":"MOVIE"),type:m.content_type||"movie",poster:m.poster_url||m.thumbnail_url||"",backdrop:m.backdrop_url||m.poster_url||"",thumbnail:m.thumbnail_url||"",country:m.production_country||"",translator:m.translator||"",quality:m.quality||"",releaseDate:m.release_date||"",tmdbId:m.tmdb_id,voteAverage:m.tmdb_vote_average,voteCount:m.tmdb_vote_count,tmdbMetadata:m.tmdb_metadata||{},description:m.synopsis||"",videoPath:m.video_path,watchUrl:m.watch_url||"",downloadUrl:m.download_url||"",trailerUrl:m.trailer_url||"",duration:m.duration_minutes,language:m.language,slug:m.slug,seriesId:m.series_id,season_number:m.season_number||null,episode_number:m.episode_number||null,episode_title:m.episode_title||m.title});
+  const mapMovie=m=>({id:m.id,title:m.title||m.episode_title||"Untitled",genre:m.genre||"",year:m.release_year||"—",rating:m.tmdb_vote_average!=null?Number(m.tmdb_vote_average).toFixed(1):"—",tag:m.featured?"FEATURED":(m.content_type==="series"?"SERIES":m.content_type==="episode"?"EPISODE":"MOVIE"),type:m.content_type||"movie",poster:m.poster_url||m.thumbnail_url||"",backdrop:m.backdrop_url||m.poster_url||"",thumbnail:m.thumbnail_url||"",country:m.production_country||"",translator:m.translator||"",quality:m.quality||"",releaseDate:m.release_date||"",tmdbId:m.tmdb_id,voteAverage:m.tmdb_vote_average,voteCount:m.tmdb_vote_count,tmdbMetadata:m.tmdb_metadata||{},description:m.synopsis||"",videoPath:m.video_path,watchUrl:m.watch_url||"",downloadUrl:m.download_url||"",trailerUrl:m.trailer_url||"",duration:m.duration_minutes,language:m.language,slug:m.slug,seriesId:m.series_id,season_number:m.season_number||null,episode_number:m.episode_number||null,episode_title:m.episode_title||m.title,createdAt:m.created_at||""});
   const api={
     configured:ready,client,
     async getMovies(force=false){
@@ -16,6 +16,14 @@
         const {data,error}=await client.from("movies").select(MOVIE_FIELDS).eq("published",true).neq("content_type","episode").order("featured",{ascending:false}).order("created_at",{ascending:false});
         if(error)throw error;
         moviesCache=(data||[]).map(mapMovie);
+        const seriesIds=moviesCache.filter(item=>item.type==="series").map(item=>item.id);
+        if(seriesIds.length){
+          const {data:episodeRows,error:episodeError}=await client.from("movies").select("series_id,created_at").eq("published",true).eq("content_type","episode").in("series_id",seriesIds).order("created_at",{ascending:false});
+          if(episodeError)console.warn("Recent series episodes could not be checked:",episodeError);
+          const latestBySeries=new Map(),countBySeries=new Map(),cutoff=Date.now()-21*24*60*60*1000;
+          (episodeRows||[]).forEach(row=>{const key=String(row.series_id),stamp=row.created_at||"";if(!latestBySeries.has(key))latestBySeries.set(key,stamp);if(stamp&&new Date(stamp).getTime()>=cutoff)countBySeries.set(key,(countBySeries.get(key)||0)+1);});
+          moviesCache.forEach(item=>{if(item.type==="series"){item.latestEpisodeAt=latestBySeries.get(String(item.id))||"";item.newEpisodeCount=countBySeries.get(String(item.id))||0;item.hasNewEpisode=item.newEpisodeCount>0;}});
+        }
         moviesCacheAt=Date.now();
         return moviesCache;
       })();
