@@ -2,7 +2,8 @@
 "use strict";
 const kind=document.body.dataset.catalog || (location.pathname.includes("series")?"series":"movies");
 const $=s=>document.querySelector(s), savedKey="agasobanuye257-favorites";
-const params=new URLSearchParams(location.search);let all=[], filter=params.get("category")||params.get("genre")||"All", country=(params.get("country")||"").toLowerCase(), saved=new Set(), currentPage=1;\nconst PAGE_SIZE=12;
+const params=new URLSearchParams(location.search);let all=[], filter=params.get("category")||params.get("genre")||"All", country=(params.get("country")||"").toLowerCase(), saved=new Set(), currentPage=1;
+const PAGE_SIZE=12;
 try{saved=new Set(JSON.parse(localStorage.getItem(savedKey)||"[]").map(String));}catch(_){}
 const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function imageURL(v,transform="w-420,h-630,fo-auto,q-82"){if(!v)return"";try{const u=new URL(v,location.href);if(u.protocol!=="https:"||!(u.hostname==="ik.imagekit.io"||u.hostname.endsWith(".imagekit.io")))return"";if(!u.searchParams.has("tr"))u.searchParams.set("tr",transform);return u.href;}catch(_){return"";}}
