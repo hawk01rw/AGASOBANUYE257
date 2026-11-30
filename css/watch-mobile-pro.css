@@ -1,0 +1,133 @@
+/* AGASOBANUYE257 — mobile-first watch page refinement */
+@media(max-width:700px){
+  html,body{max-width:100%;overflow-x:clip}
+  body:has(.watch-main){-webkit-text-size-adjust:100%}
+  .watch-main{
+    width:100%!important;max-width:100%!important;
+    padding:10px 12px calc(82px + env(safe-area-inset-bottom))!important;
+  }
+  .watch-layout{width:100%!important;display:flex!important;flex-direction:column!important;gap:12px!important}
+  .watch-player-section{width:100%!important;min-width:0!important}
+  .watch-breadcrumb{
+    min-height:25px!important;margin:0 1px 8px!important;gap:6px!important;
+    font-size:9px!important;white-space:nowrap!important;overflow:hidden!important
+  }
+  .watch-breadcrumb strong{min-width:0!important;max-width:48vw!important}
+  .watch-player{
+    width:100%!important;max-width:none!important;aspect-ratio:16/9!important;
+    height:auto!important;min-height:0!important;max-height:none!important;
+    border-radius:8px!important;box-shadow:0 8px 22px #0008!important
+  }
+  .watch-player video,.watch-player iframe{
+    position:absolute!important;inset:0!important;width:100%!important;height:100%!important;
+    min-height:0!important;max-height:none!important;object-fit:contain!important
+  }
+  .player-placeholder{padding:12px!important}
+  .player-placeholder h2{font-size:16px!important}
+  .player-placeholder p{max-width:290px!important;font-size:10px!important}
+  .play-large{width:42px!important;height:42px!important;font-size:17px!important}
+  .watch-title-block{
+    width:100%!important;max-width:none!important;margin:9px 0 0!important;
+    display:flex!important;flex-direction:column!important;align-items:stretch!important;
+    gap:8px!important;padding:11px!important;border-radius:9px!important
+  }
+  .watch-title-block>div:first-child{width:100%!important;min-width:0!important}
+  .watch-title-block h1{font-size:clamp(18px,5.4vw,23px)!important;line-height:1.18!important;overflow-wrap:anywhere}
+  .watch-title-block p:not(.watch-kicker){font-size:10px!important;line-height:1.5!important}
+  .watch-actions{display:flex!important;flex-wrap:wrap!important;gap:7px!important;width:100%!important}
+  .watch-actions>*{
+    flex:1 1 calc(50% - 7px)!important;min-width:0!important;min-height:36px!important;
+    justify-content:center!important;text-align:center!important;padding:0 8px!important;
+    font-size:10px!important;white-space:normal!important
+  }
+  .series-episode-strip{
+    width:100%!important;max-width:none!important;margin:8px 0 0!important;
+    gap:7px!important;min-height:34px!important
+  }
+  .series-episode-tabs{gap:6px!important;padding:2px 0 5px!important}
+  .series-episode-tab{min-width:38px!important;height:31px!important;padding:0 9px!important;font-size:10px!important}
+  .series-next-button{height:31px!important;padding:0 9px!important;font-size:9px!important}
+  .movie-parts-section,.movie-downloads-section{
+    width:100%!important;max-width:none!important;margin:9px 0 0!important;padding:10px!important
+  }
+  .movie-parts-heading h2,.movie-downloads-section h2{font-size:14px!important}
+  .movie-parts-heading p{font-size:9px!important}
+  .movie-parts-list{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .movie-part-button{width:100%!important;min-width:0!important;min-height:36px!important;padding:7px 9px!important}
+  #seriesEpisodesSection,.watch-details,.related-section,.comments-section,.tmdb-credits-section{
+    width:100%!important;max-width:none!important;margin:10px 0 0!important;padding:12px 0!important
+  }
+  #seriesEpisodesSection>h2,.related-section h2,.comments-heading h2,.tmdb-credits-section h2{
+    font-size:16px!important;margin:0 0 9px!important
+  }
+  .episode-season{margin:8px 0!important;padding:8px!important}
+  .episode-season-heading{font-size:9px!important;padding-bottom:6px!important}
+  .episode-season-list{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:7px!important}
+  .episode-row{
+    min-width:0!important;grid-template-columns:42px minmax(0,1fr)!important;
+    gap:7px!important;padding:7px!important
+  }
+  .episode-thumb{width:42px!important;height:42px!important}
+  .episode-info{min-width:0!important;gap:3px!important}
+  .episode-info strong{font-size:10px!important;overflow-wrap:anywhere}
+  .episode-info small{font-size:8px!important;line-height:1.3!important}
+  .episode-status{font-size:7px!important}
+  .episode-actions{grid-column:1/-1!important;display:flex!important;flex-wrap:wrap!important;gap:5px!important}
+  .episode-actions a,.episode-actions button{
+    flex:1 1 calc(50% - 5px)!important;min-width:0!important;min-height:30px!important;
+    padding:5px!important;font-size:9px!important
+  }
+  .watch-details{display:grid!important;grid-template-columns:1fr!important;gap:8px!important}
+  .watch-details>div,.watch-details>aside{min-width:0!important;padding:10px!important}
+  .watch-details h3{font-size:12px!important}
+  .watch-details p{font-size:10px!important;overflow-wrap:anywhere}
+  .detail-chips{gap:5px!important}
+  .detail-chips span{font-size:8px!important;padding:4px 7px!important}
+  .watch-recommendations{
+    order:initial!important;position:static!important;width:100%!important;
+    max-height:none!important;overflow:visible!important;margin:0!important;padding:10px!important
+  }
+  .watch-recommendations-heading h2{font-size:14px!important}
+  .watch-recommendations-grid{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:7px!important}
+  .watch-recommendation-card{min-width:0!important;border-radius:7px!important}
+  .watch-recommendation-poster{aspect-ratio:2/2.8!important}
+  .watch-recommendation-info{padding:16px 5px 6px!important}
+  .watch-recommendation-info strong{font-size:8px!important;line-height:1.25!important}
+  .watch-recommendation-info small{font-size:7px!important}
+  .watch-recommendation-genre,.watch-recommendation-year,.watch-recommendation-parts{font-size:6px!important;padding:2px 4px!important}
+  .comments-section{padding-bottom:14px!important}
+  .comments-heading{gap:8px!important;align-items:flex-start!important}
+  .comments-heading p:not(.watch-kicker){font-size:9px!important}
+  .comments-count{white-space:nowrap!important;font-size:8px!important}
+  .comment-form{width:100%!important;max-width:none!important;padding:9px!important}
+  .comment-form input,.comment-form textarea{width:100%!important;min-width:0!important;font-size:16px!important;padding:10px!important}
+  .comment-form textarea{min-height:76px!important}
+  .comment-form-foot{display:flex!important;flex-wrap:wrap!important;gap:8px!important;align-items:center!important}
+  .comment-form-foot small{font-size:8px!important;line-height:1.4!important;flex:1 1 100%!important}
+  .comment-submit{min-height:36px!important;padding:0 12px!important;font-size:10px!important}
+  .comment-card{padding:9px!important}
+  .comment-content p{font-size:10px!important;overflow-wrap:anywhere}
+  .tmdb-credits-section{padding-bottom:12px!important}
+  .tmdb-attribution{font-size:8px!important;line-height:1.5!important}
+  .mobile-bottom-nav{padding-bottom:env(safe-area-inset-bottom)!important}
+}
+@media(max-width:420px){
+  .watch-main{padding-inline:9px!important}
+  .watch-recommendations-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+  .episode-season-list{grid-template-columns:1fr!important}
+  .watch-actions>*{flex-basis:100%!important}
+  .watch-title-block h1{font-size:19px!important}
+  .watch-details>div,.watch-details>aside{padding:9px!important}
+}
+@media(max-width:360px){
+  .watch-main{padding-inline:7px!important}
+  .watch-breadcrumb{font-size:8px!important}
+  .watch-recommendations-grid{gap:6px!important}
+  .series-next-button{font-size:8px!important;padding-inline:7px!important}
+}
+@media(max-height:500px) and (orientation:landscape) and (max-width:900px){
+  .watch-main{padding-top:8px!important}
+  .watch-player{max-height:calc(100svh - 120px)!important;aspect-ratio:16/9!important}
+  .watch-player video,.watch-player iframe{max-height:calc(100svh - 120px)!important}
+  .watch-recommendations{position:static!important}
+}
