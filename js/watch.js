@@ -95,8 +95,13 @@ function renderTmdbCredits(meta){
  const host=$("#tmdbCredits");if(!host)return;
  const cast=Array.isArray(meta.cast)?meta.cast:[],crew=Array.isArray(meta.crew)?meta.crew:[];
  const directors=crew.filter(x=>x.job==="Director"),writers=crew.filter(x=>["Writer","Screenplay","Story","Teleplay"].includes(x.job));
- const names=arr=>arr.map(x=>x.name).filter(Boolean).join(", ");
- const parts=[];
+ const names=arr=>arr.map(x=>x.name).filter(Boolean).join(", "),parts=[];
+ if(meta.tagline)parts.push("<p class=\"tmdb-tagline\">“"+esc(meta.tagline)+"”</p>");
+ if(meta.genres?.length)parts.push("<p class=\"tmdb-production\"><b>TMDB genres</b> "+esc(meta.genres.join(", "))+"</p>");
+ if(meta.release_date)parts.push("<p class=\"tmdb-production\"><b>Original release</b> "+esc(meta.release_date)+"</p>");
+ if(meta.runtime)parts.push("<p class=\"tmdb-production\"><b>Runtime</b> "+esc(meta.runtime)+" minutes</p>");
+ if(meta.countries?.length)parts.push("<p class=\"tmdb-production\"><b>Production countries</b> "+esc(meta.countries.join(", "))+"</p>");
+ if(meta.networks?.length)parts.push("<p class=\"tmdb-production\"><b>Networks</b> "+esc(meta.networks.join(", "))+"</p>");
  if(cast.length)parts.push("<div class=\"tmdb-credit-group\"><h3>Top cast</h3><div class=\"tmdb-cast-grid\">"+cast.slice(0,12).map(p=>"<article class=\"tmdb-cast-card\"><strong>"+esc(p.name)+"</strong><span>"+esc(p.character||"Cast")+"</span></article>").join("")+"</div></div>");
  if(directors.length||writers.length)parts.push("<div class=\"tmdb-credit-line\">"+(directors.length?"<p><b>Director</b> "+esc(names(directors))+"</p>":"")+(writers.length?"<p><b>Writers</b> "+esc(names(writers))+"</p>":"")+"</div>");
  if(meta.production_companies?.length)parts.push("<p class=\"tmdb-production\"><b>Production</b> "+esc(meta.production_companies.join(", "))+"</p>");
@@ -115,8 +120,9 @@ function updateWatchSeo(movie){
 
 async function showTitle(m){
  if(!m)return;title=m;updateWatchSeo(m);
- $("#watchTitle").textContent=m.title;const crumb=$("#watchBreadcrumbTitle");if(crumb)crumb.textContent=m.title;$("#watchDescription").textContent=m.description||"Watch this title on AGASOBANUYE257.";
- $("#watchSynopsis").textContent=m.description||"No synopsis has been added yet.";
+ const tmdb=m.tmdbMetadata||{};
+ $("#watchTitle").textContent=m.title;const crumb=$("#watchBreadcrumbTitle");if(crumb)crumb.textContent=m.title;$("#watchDescription").textContent=m.description||tmdb.overview||"Watch this title on AGASOBANUYE257.";
+ $("#watchSynopsis").textContent=m.description||tmdb.overview||"No synopsis has been added yet.";
  const kind=m.type==="series"?"SERIES":m.type==="episode"?"EPISODE":"MOVIE";
  $("#watchMeta").textContent=kind+" · "+(m.genre||"Entertainment")+" · "+(m.year||"");
  const backdrop=imageKitAsset(m.backdrop||m.poster,"w-1600,h-900,fo-auto,q-78");
@@ -125,9 +131,8 @@ async function showTitle(m){
  $("#watchLanguage").textContent="Language: "+(m.language||"Not specified");
  $("#watchDuration").textContent="Duration: "+(m.duration?m.duration+" minutes":"Not specified");
  const country=$("#watchCountry"),translator=$("#watchTranslator");if(country)country.textContent="Country: "+(m.country||"Not specified");if(translator)translator.textContent="Translator: "+(m.translator||"Not specified");
- const tmdb= m.tmdbMetadata||{};
- const score=Number(m.voteAverage||m.rating||0);
- $("#watchRating").textContent=score>0?"TMDB Rating: ★ "+score.toFixed(1)+"/10 · "+Number(m.voteCount||0).toLocaleString()+" votes":"TMDB Rating: Not rated";
+ const score=Number(m.voteAverage||m.rating||tmdb.vote_average||0);
+ $("#watchRating").textContent=score>0?"TMDB Rating: ★ "+score.toFixed(1)+"/10 · "+Number(m.voteCount||tmdb.vote_count||0).toLocaleString()+" votes":"TMDB Rating: Not rated";
  renderTmdbCredits(tmdb);
  const dl=$("#movieDownloadButton");dl.hidden=true;dl.removeAttribute("href");dl.removeAttribute("download");
  const downloadsSection=$("#movieDownloadsSection"),downloadsList=$("#movieDownloadsList");
