@@ -228,7 +228,7 @@
     
     updateTypeFields();if(m.series_id)$("#seriesPicker").value=m.series_id;
     $("#videoStatus").textContent=m.video_path?"Current video: "+m.video_path+" (choose a file only to replace it).":"No video uploaded yet.";
-    $("#posterUrl").value=m.poster_url||"";if(m.poster_url){$("#posterPreview").src=m.poster_url;$("#posterPreview").hidden=false;$("#posterStatus").textContent="Current poster loaded. Upload a file or change the URL to replace it.";}
+    $("#posterUrl").value=m.poster_url||m.thumbnail_url||"";if(m.poster_url||m.thumbnail_url){$("#posterPreview").src=m.poster_url||m.thumbnail_url;$("#posterPreview").hidden=false;$("#posterStatus").textContent="Current poster loaded. Upload a file or change the URL to replace it.";}
     $("#backdropUrl").value=m.backdrop_url||"";if(m.backdrop_url){$("#backdropPreview").src=m.backdrop_url;$("#backdropPreview").hidden=false;$("#backdropStatus").textContent="Current backdrop loaded. Upload a file or change the URL to replace it.";}
     $("#saveContentButton").textContent="Save changes";$("#editorHeading").textContent="Edit "+(m.content_type||"movie");
     openEditor();
@@ -342,6 +342,7 @@
       };
       if(poster){record.poster_url=poster.url;record.imagekit_file_id=poster.fileId;}else if(state.editing?.poster_url){record.poster_url=state.editing.poster_url;record.imagekit_file_id=state.editing.imagekit_file_id||null;}else{record.poster_url=null;record.imagekit_file_id=null;}
       if(backdrop){record.backdrop_url=backdrop.url;record.backdrop_imagekit_file_id=backdrop.fileId;}else if(state.editing?.backdrop_url){record.backdrop_url=state.editing.backdrop_url;record.backdrop_imagekit_file_id=state.editing.backdrop_imagekit_file_id||null;}else{record.backdrop_url=null;record.backdrop_imagekit_file_id=null;}
+      record.thumbnail_url=record.poster_url||state.editing?.thumbnail_url||null;
       if(video)record.video_path=video;else if(videoFiles.length>1)record.video_path=null;else if(state.editing?.video_path)record.video_path=state.editing.video_path;
       let savedId=state.editing?.id||null;
       if(state.editing){const {error}=await db().from("movies").update(record).eq("id",savedId);if(error)throw error;}
