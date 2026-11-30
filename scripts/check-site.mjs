@@ -27,7 +27,7 @@ for (const file of jsFiles) {
 
 const htmlFiles = files.filter(file => file.endsWith(".html"));
 const localRef = async (owner, raw, label) => {
-  if (!raw || /^(?:https?:|mailto:|tel:|data:|blob:|javascript:|#)/i.test(raw)) return;
+  if (!raw || /^(?:(?:https?:)?\/\/|mailto:|tel:|data:|blob:|javascript:|#)/i.test(raw)) return;
   const clean = decodeURIComponent(raw.split(/[?#]/, 1)[0]);
   if (!clean || clean === "/" || clean === "./") return;
   if (clean === "supabase-config.js") return; // generated dynamically by the Worker
