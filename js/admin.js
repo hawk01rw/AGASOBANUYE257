@@ -163,7 +163,8 @@
     if(error)throw error;
     return data;
   }
-\n  function renderCatalogue() {
+
+  function renderCatalogue() {
     const query=$("#catalogueSearch").value.trim().toLowerCase(), type=$("#catalogueType").value;
     const seriesById=new Map(state.catalogue.filter(x=>x.content_type==="series").map(x=>[x.id,x.title]));
     const rows=state.catalogue.filter(m=>(type==="all"||m.content_type===type||(!m.content_type&&type==="movie"))&&(!query||[m.title,m.genre,m.slug].join(" ").toLowerCase().includes(query)));
@@ -527,7 +528,8 @@
       }
     }catch(error){msg($("#vipMessage"),error.message||"Could not update this VIP member.",true);b.disabled=false;}
   });
-\n  $("#adminGrantForm").addEventListener("submit",async e=>{
+
+  $("#adminGrantForm").addEventListener("submit",async e=>{
     e.preventDefault();const button=e.submitter;button.disabled=true;
     try{
       const email=$("#newAdminEmail").value.trim();
