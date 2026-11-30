@@ -24,3 +24,33 @@
 @media(max-width:600px){
  .cineva-brand img{width:38px!important;height:38px!important;min-width:38px!important}
 }
+
+/* Header logo: true circular frame with the full mark fitted inside */
+.cineva-brand{
+  display:inline-flex!important;
+  align-items:center!important;
+  gap:10px!important;
+  min-width:0!important;
+}
+.cineva-brand img{
+  width:42px!important;
+  height:42px!important;
+  min-width:42px!important;
+  max-width:42px!important;
+  flex:0 0 42px!important;
+  aspect-ratio:1/1!important;
+  box-sizing:border-box!important;
+  padding:3px!important;
+  object-fit:contain!important;
+  object-position:center!important;
+  border-radius:50%!important;
+  clip-path:circle(50% at 50% 50%)!important;
+  background:#050505!important;
+  border:1px solid rgba(180,154,104,.48)!important;
+}
+@media(max-width:600px){
+ .cineva-brand img{
+  width:36px!important;height:36px!important;min-width:36px!important;
+  max-width:36px!important;flex-basis:36px!important;padding:2px!important;
+ }
+}
