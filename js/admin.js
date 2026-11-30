@@ -120,7 +120,7 @@
 
   async function loadCatalogue() {
     msg($("#catalogueMessage"),"Loading catalogue...");
-    const {data,error}=await db().from("movies").select("id,title,slug,synopsis,genre,release_year,poster_url,backdrop_url,imagekit_file_id,backdrop_imagekit_file_id,video_path,download_url,trailer_url,duration_minutes,language,featured,published,content_type,series_id,season_number,episode_number,episode_title,watch_url,created_at").order("created_at",{ascending:false}).limit(5000);
+    const {data,error}=await db().from("movies").select("id,title,slug,synopsis,genre,release_year,release_date,production_country,translator,quality,thumbnail_url,poster_url,backdrop_url,imagekit_file_id,backdrop_imagekit_file_id,video_path,download_url,trailer_url,duration_minutes,language,featured,published,content_type,series_id,season_number,episode_number,episode_title,watch_url,created_at").order("created_at",{ascending:false}).limit(5000);
     if(error) throw error;
     state.catalogue=data||[];
     $("#statMovies").textContent=state.catalogue.filter(x=>x.content_type==="movie"||!x.content_type).length;
@@ -221,6 +221,7 @@
     state.editing=m;$("#contentId").value=m.id;$("#contentTmdbId").value=m.tmdb_id||"";$("#contentTmdbVoteAverage").value=m.tmdb_vote_average??"";$("#contentTmdbVoteCount").value=m.tmdb_vote_count??"";$("#contentTmdbMetadata").value=JSON.stringify(m.tmdb_metadata||{});state.tmdbMetadata=m.tmdb_metadata||null;$("#contentType").value=m.content_type||"movie";
     $("#contentTitle").value=m.title||"";$("#contentSlug").value=m.slug||"";
     $("#contentGenre").value=m.genre||"Drama";$("#contentYear").value=m.release_year||"";
+    $("#contentReleaseDate").value=m.release_date||"";$("#contentCountry").value=m.production_country||"";$("#contentTranslator").value=m.translator||"";$("#contentQuality").value=m.quality||"";
     $("#contentLanguage").value=m.language||"Kinyarwanda";$("#contentDuration").value=m.duration_minutes||"";
     $("#contentSynopsis").value=m.synopsis||"";$("#contentTrailer").value=m.trailer_url||"";$("#contentWatchUrl").value=m.watch_url||"";$("#contentDownloadUrl").value=m.download_url||"";
     $("#seasonNumber").value=m.season_number||"";$("#episodeNumber").value=m.episode_number||"";
@@ -330,6 +331,8 @@
         tmdb_metadata:$("#contentTmdbMetadata").value?JSON.parse($("#contentTmdbMetadata").value):{},
         synopsis:$("#contentSynopsis").value.trim(),genre:$("#contentGenre").value,
         release_year:$("#contentYear").value?Number($("#contentYear").value):null,
+        release_date:$("#contentReleaseDate").value||null,production_country:$("#contentCountry").value.trim()||null,
+        translator:$("#contentTranslator").value.trim()||null,quality:$("#contentQuality").value||null,
         language:$("#contentLanguage").value.trim()||"Kinyarwanda",
         duration_minutes:type==="series"||!$("#contentDuration").value?null:Number($("#contentDuration").value),
         trailer_url:$("#contentTrailer").value.trim()||null,watch_url:watchUrl||null,download_url:$("#contentDownloadUrl").value.trim()||null,
