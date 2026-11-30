@@ -1,23 +1,7 @@
-/* AGASOBANUYE257 — one typography system across every page.
-   DM Sans is the reference face used by homepage poster/card titles.
-   Keep section headings, footer, navigation, forms and admin in the same family. */
-:root{
-  --aga-font-family:"DM Sans",Arial,sans-serif;
-}
-html,body,body *{
-  font-family:var(--aga-font-family)!important;
-}
-html{font-family:var(--aga-font-family)!important}
-body :where(h1,h2,h3,h4,h5,h6,.hero-title,.hero-content h1,.watch-title,
-.watch-title-block h1,.series-title,.movie-title,.poster-title,.section-title,
-.cineva-heading h2,.related-section h2,.comments-heading h2,.pro-brand,
-.brand-logo,.logo-text,.editor-heading,.pro-card-head h2){
-  font-family:var(--aga-font-family)!important;
-}
-body :where(.poster-info h3,.catalog-card h3,.member-card-info h2,
-.watch-recommendation-card h3,.agas-footer,.agas-footer *){
-  font-family:var(--aga-font-family)!important;
-}
-:where(button,input,select,textarea,option,optgroup){
+/* AGASOBANUYE257 — restored original shared typeface.
+   Playfair Display is the recent font chosen for the Watch-page series title.
+   Apply it consistently to every element on every page. */
+:root{--aga-font-family:"Playfair Display",Georgia,serif}
+html,body,body *,html body :where(input,textarea,select,button,option,optgroup){
   font-family:var(--aga-font-family)!important;
 }
