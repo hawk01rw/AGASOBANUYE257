@@ -165,7 +165,7 @@
 .episode-info strong{font-size:13px;line-height:1.35}
 .episode-info small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .episode-status{width:max-content;font:800 8px 'DM Sans',sans-serif;letter-spacing:1px;font-style:normal}
-.episode-status.is-ready{color:#83d6ae}.episode-status.is-pending{color:#e8c46d}
+.episode-status.is-ready{color:#83d6ae}.episode-status.is-download{color:#91a8c2}.episode-status.is-pending{color:#e8c46d}
 .episode-actions{justify-content:flex-end}
 .episode-unavailable{font:700 10px 'DM Sans',sans-serif;color:#9aabc2;padding:0 8px}
 .episode-empty{display:grid;justify-items:center;gap:8px;padding:28px 18px;border:1px dashed rgba(121,174,248,.25);border-radius:13px;background:rgba(8,20,36,.72);text-align:center;color:#a9b8ce}
