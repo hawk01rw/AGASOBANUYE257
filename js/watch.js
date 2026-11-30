@@ -118,6 +118,24 @@ function updateWatchSeo(movie){
  const link=document.querySelector('link[rel="canonical"]');if(link)link.href=canonical;
 }
 
+async function refreshTmdbDetails(movie,meta){
+ if(!movie?.tmdbId||!["movie","series"].includes(movie.type)||!window.AgasobanuyeDB?.client)return;
+ try{
+  const {data,error}=await window.AgasobanuyeDB.client.functions.invoke("tmdb-public-details",{body:{tmdb_id:Number(movie.tmdbId),content_type:movie.type}});
+  if(error)throw error;
+  if(!data?.metadata)return;
+  Object.assign(meta,data.metadata);
+  if(!movie.description&&meta.overview){$("#watchDescription").textContent=meta.overview;$("#watchSynopsis").textContent=meta.overview;}
+  const genres=Array.isArray(meta.genres)?meta.genres:[];
+  const release=meta.release_date||movie.releaseDate||"";
+  $("#watchChips").innerHTML=[movie.quality,...genres.slice(0,3),movie.year,release,movie.country].filter(Boolean).map(x=>"<span>"+esc(x)+"</span>").join("");
+  if(!movie.duration&&meta.runtime)$("#watchDuration").textContent="Duration: "+meta.runtime+" minutes";
+  const score=Number(meta.vote_average||movie.voteAverage||movie.rating||0);
+  $("#watchRating").textContent=score>0?"TMDB Rating: ★ "+score.toFixed(1)+"/10 · "+Number(meta.vote_count||movie.voteCount||0).toLocaleString()+" votes":"TMDB Rating: Not rated";
+  renderTmdbCredits(meta);
+  if(!movie.description&&meta.overview)updateWatchSeo({...movie,description:meta.overview});
+ }catch(error){console.warn("Live TMDB details unavailable; using saved metadata:",error);}
+}
 async function showTitle(m){
  if(!m)return;title=m;updateWatchSeo(m);
  const tmdb=m.tmdbMetadata||{};
@@ -134,6 +152,7 @@ async function showTitle(m){
  const score=Number(m.voteAverage||m.rating||tmdb.vote_average||0);
  $("#watchRating").textContent=score>0?"TMDB Rating: ★ "+score.toFixed(1)+"/10 · "+Number(m.voteCount||tmdb.vote_count||0).toLocaleString()+" votes":"TMDB Rating: Not rated";
  renderTmdbCredits(tmdb);
+ refreshTmdbDetails(m,tmdb);
  const dl=$("#movieDownloadButton");dl.hidden=true;dl.removeAttribute("href");dl.removeAttribute("download");
  const downloadsSection=$("#movieDownloadsSection"),downloadsList=$("#movieDownloadsList");
  if(downloadsSection&&downloadsList){downloadsSection.hidden=true;downloadsList.replaceChildren();if(m.type==="movie"&&window.AgasobanuyeDB?.configured){try{const links=await window.AgasobanuyeDB.getMovieDownloadLinks(m.id);const safe=links.filter(item=>{try{return ["https:","http:"].includes(new URL(item.url).protocol)}catch(_){return false}});if(safe.length){downloadsList.innerHTML=safe.map(item=>'<a class="movie-download-option" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><span>↓</span><strong>'+esc(item.label||"Download")+'</strong></a>').join("");downloadsSection.hidden=false;}}catch(error){console.warn("Additional downloads unavailable:",error);}}}
