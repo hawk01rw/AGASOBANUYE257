@@ -15,7 +15,7 @@
         }
       })
     : null;
-  const state = { catalogue: [], editing: null, session: null, selectedSeries: null, categories: [], translators: [], announcements: [], tmdbResults: [], tmdbMetadata: null };
+  const state = { catalogue: [], editing: null, session: null, selectedSeries: null, categories: [], translators: [], announcements: [], tmdbResults: [], tmdbMetadata: null, vipMembers: [] };
   const db = () => adminClient || window.AgasobanuyeDB?.client;
   const msg = (node, value, error=false) => { node.textContent=value; node.classList.toggle("error",error); };
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -96,6 +96,7 @@
     await loadCategories();
     await loadTranslators();
     await loadAnnouncements();
+    await loadVipMembers();
     return true;
   }
 
@@ -133,7 +134,36 @@
     msg($("#catalogueMessage"),"");
   }
 
-  function renderCatalogue() {
+  async function loadVipMembers(){
+    msg($("#vipMessage"),"Loading VIP members...");
+    const {data,error}=await db().rpc("admin_studio_list_vip_members");
+    if(error)throw error;
+    state.vipMembers=Array.isArray(data)?data:[];
+    renderVipMembers();
+    msg($("#vipMessage"),"");
+  }
+  function renderVipMembers(){
+    const query=($("#vipSearch")?.value||"").trim().toLowerCase();
+    const rows=state.vipMembers.filter(x=>!query||String(x.email||"").toLowerCase().includes(query));
+    const host=$("#vipMembersList");
+    if(!rows.length){host.innerHTML='<p class="admin-hint">No VIP members match this search yet.</p>';return;}
+    host.innerHTML=rows.map(member=>{
+      const expired=member.status!=="active"||new Date(member.expires_at).getTime()<=Date.now();
+      const remaining=expired?0:Math.max(1,Math.ceil((new Date(member.expires_at).getTime()-Date.now())/86400000));
+      const status=expired?(member.status==="revoked"?"Revoked":"Expired"):"Active · "+remaining+" day(s) left";
+      return '<article class="catalogue-item"><div class="catalogue-copy"><strong>'+esc(member.email||"Unknown account")+'</strong><small>'+esc((member.plan||"custom").toUpperCase())+' · '+Number(member.days_granted||0)+' days granted · Expires '+esc(new Date(member.expires_at).toLocaleString())+'</small><span class="status-pill '+(!expired?"published":"")+'">'+esc(status)+'</span><small>Payment: '+esc(member.payment_method||"—")+(member.payment_reference?" · Ref: "+esc(member.payment_reference):"")+'</small></div><div class="catalogue-actions"><button class="admin-button subtle" type="button" data-vip-extend="7" data-vip-email="'+esc(member.email||"")+'">＋ 7 days</button><button class="admin-button subtle" type="button" data-vip-extend="30" data-vip-email="'+esc(member.email||"")+'">＋ 30 days</button>'+(member.status==="revoked"||expired?'':'<button class="admin-button danger" type="button" data-vip-revoke="'+esc(member.email||"")+'">Revoke</button>')+'</div></article>';
+    }).join("");
+  }
+  async function grantVip(email,plan,days,paymentMethod,paymentReference,notes){
+    const {data,error}=await db().rpc("admin_studio_grant_vip",{
+      target_email:email,plan_name:plan,days_to_add:Number(days),
+      payment_method_name:paymentMethod||"whatsapp_manual",
+      payment_ref:paymentReference||null,admin_notes:notes||null
+    });
+    if(error)throw error;
+    return data;
+  }
+\n  function renderCatalogue() {
     const query=$("#catalogueSearch").value.trim().toLowerCase(), type=$("#catalogueType").value;
     const seriesById=new Map(state.catalogue.filter(x=>x.content_type==="series").map(x=>[x.id,x.title]));
     const rows=state.catalogue.filter(m=>(type==="all"||m.content_type===type||(!m.content_type&&type==="movie"))&&(!query||[m.title,m.genre,m.slug].join(" ").toLowerCase().includes(query)));
@@ -406,7 +436,7 @@
   function showView(name){
     document.querySelectorAll(".pro-view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
     document.querySelectorAll(".pro-nav [data-view]").forEach(v=>v.classList.toggle("active",v.dataset.view===name));
-    $("#viewTitle").textContent=({overview:"Overview",movies:"Movies",series:"Series",bulk:"Bulk Upload",categories:"Categories",superadmin:"Super Admin",analytics:"Analytics",settings:"Settings",translators:"Translators",announcements:"Announcements"})[name]||"Overview";
+    $("#viewTitle").textContent=({overview:"Overview",movies:"Movies",series:"Series",bulk:"Bulk Upload",categories:"Categories",superadmin:"Super Admin",analytics:"Analytics",settings:"Settings",translators:"Translators",announcements:"Announcements",vip:"VIP Members"})[name]||"Overview";
     if(name==="series")renderSeriesCatalogue();
   }
   $("#addMovieButton").addEventListener("click",()=>{resetEditor();$("#contentType").value="movie";updateTypeFields();openEditor();});
@@ -467,7 +497,37 @@
   imagePreview($("#posterFile"),$("#posterPreview"),$("#posterStatus"),$("#posterUrl"));
   imagePreview($("#backdropFile"),$("#backdropPreview"),$("#backdropStatus"),$("#backdropUrl"));
 
-  $("#adminGrantForm").addEventListener("submit",async e=>{
+  $("#vipGrantForm").addEventListener("submit",async e=>{
+    e.preventDefault();const button=$("#vipGrantButton");button.disabled=true;
+    try{
+      const email=$("#vipEmail").value.trim(),plan=$("#vipPlan").value,days=Number($("#vipDays").value);
+      if(!Number.isInteger(days)||days<1||days>3650)throw new Error("Choose between 1 and 3650 days.");
+      const expiry=await grantVip(email,plan,days,$("#vipPaymentMethod").value,$("#vipPaymentReference").value.trim(),$("#vipNotes").value.trim());
+      $("#vipGrantForm").reset();$("#vipPlan").value="weekly";$("#vipDays").value="7";
+      msg($("#vipMessage"),"VIP activated or extended for "+email+". New expiry: "+new Date(expiry).toLocaleString()+".");
+      await loadVipMembers();
+    }catch(error){msg($("#vipMessage"),error.message||"Could not update VIP membership.",true);}
+    finally{button.disabled=false;}
+  });
+  $("#vipPlan").addEventListener("change",()=>{if($("#vipPlan").value==="weekly")$("#vipDays").value="7";else if($("#vipPlan").value==="monthly")$("#vipDays").value="30";});
+  $("#vipSearch").addEventListener("input",renderVipMembers);
+  $("#vipRefreshButton").addEventListener("click",()=>loadVipMembers().catch(error=>msg($("#vipMessage"),error.message,true)));
+  $("#vipMembersList").addEventListener("click",async e=>{
+    const b=e.target.closest("button");if(!b)return;
+    try{
+      if(b.dataset.vipExtend){
+        const email=b.dataset.vipEmail,days=Number(b.dataset.vipExtend);
+        if(!confirm("Add "+days+" days to "+email+"? Existing unused days will be preserved."))return;
+        b.disabled=true;const expiry=await grantVip(email,"custom",days,"whatsapp_manual",null,"Admin membership extension");
+        msg($("#vipMessage"),days+" days added. New expiry: "+new Date(expiry).toLocaleString()+".");await loadVipMembers();
+      }else if(b.dataset.vipRevoke){
+        const email=b.dataset.vipRevoke;if(!confirm("Revoke VIP access for "+email+" now?"))return;
+        b.disabled=true;const {error}=await db().rpc("admin_studio_revoke_vip",{target_email:email});if(error)throw error;
+        msg($("#vipMessage"),"VIP access revoked for "+email+".");await loadVipMembers();
+      }
+    }catch(error){msg($("#vipMessage"),error.message||"Could not update this VIP member.",true);b.disabled=false;}
+  });
+\n  $("#adminGrantForm").addEventListener("submit",async e=>{
     e.preventDefault();const button=e.submitter;button.disabled=true;
     try{
       const email=$("#newAdminEmail").value.trim();
