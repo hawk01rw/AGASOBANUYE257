@@ -16,3 +16,20 @@
 @keyframes login-logo-float{0%,100%{transform:translateY(0) rotateY(-5deg)}50%{transform:translateY(-7px) rotateY(5deg)}}@keyframes login-aura-spin{to{transform:rotate(360deg)}}
 @media(max-width:520px){.login-panel{margin:5vh auto;padding:26px 22px}.login-brand-orbit{width:96px;height:96px}.login-brand-mark{width:64px;height:64px}}
 @media(prefers-reduced-motion:reduce){.login-panel,.login-brand-orbit,.login-panel:after{animation:none!important;transition:none!important}.login-panel:hover{transform:none}}
+
+/* Refined 3D motion and compact premium admin authentication */
+.login-panel{isolation:isolate;perspective:1100px;animation:adminLoginRise .75s cubic-bezier(.2,.8,.2,1) both}
+.login-panel:before{content:"";position:absolute;inset:-1px;border-radius:inherit;pointer-events:none;background:linear-gradient(135deg,rgba(132,171,202,.16),transparent 34%,rgba(190,157,111,.09));opacity:.8;z-index:-1}
+.login-brand-orbit{transform-style:preserve-3d;animation:adminLogoFloat 5s ease-in-out infinite}
+.login-brand-mark{backface-visibility:hidden;transition:transform .55s cubic-bezier(.2,.8,.2,1),filter .55s}
+.login-panel:hover .login-brand-mark{transform:translateZ(16px) rotateY(8deg);filter:drop-shadow(0 12px 18px rgba(91,135,171,.22))}
+.login-orbit{transform-style:preserve-3d;will-change:transform}
+.login-panel .admin-form label{transition:transform .22s ease,color .22s}
+.login-panel .admin-form input{transition:border-color .22s,box-shadow .22s,transform .22s}
+.login-panel .admin-form input:focus{transform:translateZ(5px);box-shadow:0 0 0 3px rgba(123,164,197,.14),0 10px 25px rgba(0,0,0,.18)}
+.login-panel .admin-button.primary{position:relative;overflow:hidden;transform:translateZ(0);transition:transform .25s,box-shadow .25s,filter .25s}
+.login-panel .admin-button.primary:hover{transform:translateY(-2px) translateZ(7px);box-shadow:0 14px 28px rgba(0,0,0,.28);filter:brightness(1.06)}
+.login-panel .admin-button.primary:active{transform:translateY(0) scale(.99)}
+@keyframes adminLoginRise{from{opacity:0;transform:translateY(22px) rotateX(5deg) scale(.975)}to{opacity:1;transform:translateY(0) rotateX(0) scale(1)}}
+@keyframes adminLogoFloat{0%,100%{transform:translateY(0) rotateX(0)}50%{transform:translateY(-5px) rotateX(3deg)}}
+@media(prefers-reduced-motion:reduce){.login-panel,.login-brand-orbit{animation:none!important}.login-panel *{transition:none!important}}
