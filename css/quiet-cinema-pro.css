@@ -2,10 +2,10 @@
    Low-glare midnight palette, restrained accents and calm surfaces. */
 :root{
   color-scheme:dark;
-  --aga-bg:#080d14;
-  --aga-bg-deep:#060a10;
-  --aga-panel:#101923;
-  --aga-panel-2:#151f2b;
+  --aga-bg:#050505;
+  --aga-bg-deep:#000000;
+  --aga-panel:#0d0d0d;
+  --aga-panel-2:#141414;
   --aga-blue:#6484a8;
   --aga-blue-light:#91a8c2;
   --aga-gold:#b49a68;
@@ -18,7 +18,7 @@
 html{background:var(--aga-bg)!important}
 body{
  color:var(--aga-text)!important;
- background:linear-gradient(180deg,#0b1119 0%,#080d14 52%,#060a10 100%)!important;
+ background:#050505!important;
 }
 body :where(h1,h2,h3,h4){color:#e8ecf2!important}
 body :where(p,.muted,.poster-meta,.catalog-hero>p){color:var(--aga-muted)}
@@ -27,7 +27,7 @@ body :where(p,.muted,.poster-meta,.catalog-hero>p){color:var(--aga-muted)}
  outline:2px solid rgba(145,168,194,.72)!important;outline-offset:3px!important
 }
 .cineva-header,.member-header,.watch-header,.premium-header{
- background:rgba(8,13,20,.97)!important;
+ background:rgba(5,5,5,.98)!important;
  border-color:var(--aga-line)!important;
  box-shadow:0 8px 24px rgba(0,0,0,.18)!important;
 }
@@ -63,7 +63,7 @@ body :where(p,.muted,.poster-meta,.catalog-hero>p){color:var(--aga-muted)}
 .feature-copy>p:not(.feature-eyebrow){color:#b2bdca!important}
 .feature-eyebrow,.vip-kicker,.member-kicker{color:#b49a68!important}
 .poster-card,.catalog-card,.member-card,.pro-card,.admin-panel{
- background:linear-gradient(160deg,#121c27,#0d151e)!important;
+ background:#101010!important;
  border-color:rgba(157,174,194,.12)!important;
  box-shadow:0 8px 24px rgba(0,0,0,.22)!important
 }
@@ -93,21 +93,21 @@ body :where(p,.muted,.poster-meta,.catalog-hero>p){color:var(--aga-muted)}
  background:rgba(100,132,168,.1)!important;border-color:rgba(145,168,194,.38)!important
 }
 .catalog-hero,.vip-page-card{
- background:linear-gradient(130deg,#152333,#0d1722)!important;
+ background:#101010!important;
  border-color:rgba(157,174,194,.14)!important;box-shadow:var(--aga-shadow)!important
 }
 .catalog-toolbar select,.catalog-toolbar input,.comment-form input,.comment-form textarea,
 .admin-page input,.admin-page select,.admin-page textarea{
- background:#0b131c!important;color:#e5e9ef!important;
+ background:#090909!important;color:#e5e9ef!important;
  border-color:rgba(157,174,194,.18)!important
 }
 .mobile-bottom-nav{
- background:rgba(8,13,20,.98)!important;border-color:var(--aga-line)!important;
+ background:rgba(5,5,5,.98)!important;border-color:var(--aga-line)!important;
  box-shadow:0 -8px 24px rgba(0,0,0,.2)!important
 }
 .mobile-bottom-nav a.active,.mobile-bottom-nav a.active b{color:#a9bacd!important}
 .agas-footer{
- background:linear-gradient(180deg,#0b121a,#070b11)!important;
+ background:#050505!important;
  border-color:var(--aga-line)!important
 }
 .contact-float__trigger,#backTop.back-top,#backTop.back-top-premium{
@@ -115,17 +115,17 @@ body :where(p,.muted,.poster-meta,.catalog-hero>p){color:var(--aga-muted)}
 }
 /* Admin surfaces use the same quiet palette without changing dashboard layout. */
 .admin-page,.pro-admin{
- background:linear-gradient(145deg,#0b1119,#070b11)!important
+ background:#050505!important
 }
 .pro-sidebar,.pro-topbar,.login-panel{
- background:rgba(13,20,29,.97)!important;border-color:var(--aga-line)!important
+ background:rgba(10,10,10,.98)!important;border-color:var(--aga-line)!important
 }
 .pro-nav a.active,.pro-nav a:hover{
  background:rgba(100,132,168,.11)!important;color:#c5d1df!important
 }
 .login-brand-glow{opacity:.35!important}
 .login-orbit{opacity:.42!important}
-.site-loader{background:#080d14!important}
+.site-loader{background:#050505!important}
 @media(prefers-reduced-motion:reduce){
  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
