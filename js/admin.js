@@ -222,9 +222,9 @@
       <div class="bulk-episode-fields">
         <label>Season Number *<input type="number" min="1" step="1" data-ep-season value="${values.season||$("#bulkSeason").value||1}" required></label>
         <label>Episode Number *<input type="number" min="1" step="1" data-ep-number value="${values.episodeNo||number}" required></label>
-        <label class="full-field">Episode Title *<input type="text" maxlength="180" data-ep-title placeholder="Enter episode title" value="${esc(values.title||"")}" required></label>
+        <label class="full-field">Episode Title (optional)<input type="text" maxlength="180" data-ep-title placeholder="Leave empty to use Ep number" value="${esc(values.title||"")}" required></label>
         <label>Duration (minutes)<input type="number" min="1" max="1000" data-ep-duration value="${values.duration||""}" placeholder="e.g. 42"></label>
-        <label class="full-field">Video File *<input type="file" accept="video/*" data-ep-file required><small>Select the actual episode video. Large files use resumable upload.</small></label>
+        <label class="full-field">Video File (optional)<input type="file" accept="video/*" data-ep-file><small>Optional. You can publish this episode using its Download URL only.</small></label>
         <label class="full-field">Thumbnail URL<input type="url" inputmode="url" data-ep-thumbnail placeholder="https://example.com/thumbnail.jpg" value="${esc(values.thumbnail||"")}"></label>
         <label class="full-field">Episode Watch URL<input type="text" inputmode="url" data-ep-watch placeholder="Optional custom watch URL" value="${esc(values.watch||"")}"></label>
         <label class="full-field">Episode Download URL *<input type="url" inputmode="url" data-ep-download required placeholder="https://example.com/download" value="${esc(values.download||"")}"></label>
@@ -242,18 +242,25 @@
   }
   async function bulkUploadEpisodes(button,progress,seriesId){
     const all=Array.from($("#bulkEpisodeRows").querySelectorAll("[data-bulk-episode-row]"));
-    const rows=all.filter(row=>row.querySelector("[data-ep-title]").value.trim()||row.querySelector("[data-ep-file]").files.length);
-    if(!rows.length)throw new Error("Add at least one episode title and select its video file.");
+    const rows=all.filter(row=>{
+      const get=selector=>row.querySelector(selector);
+      return get("[data-ep-title]").value.trim()||get("[data-ep-file]").files.length||
+        get("[data-ep-download]").value.trim()||get("[data-ep-watch]").value.trim();
+    });
+    if(!rows.length)throw new Error("Add an episode and enter its required Download URL.");
     const tasks=rows.map((row,index)=>{
-      const value=(selector)=>row.querySelector(selector);
-      const file=value("[data-ep-file]").files[0];
+      const value=selector=>row.querySelector(selector);
+      const file=value("[data-ep-file]").files[0]||null;
       const season=Number(value("[data-ep-season]").value),episodeNo=Number(value("[data-ep-number]").value);
-      const title=value("[data-ep-title]").value.trim();
-      if(!title||!file||!season||!episodeNo)throw new Error("Complete the title, season, episode number and video file for Episode row "+(index+1)+".");
-      if(!file.type.startsWith("video/"))throw new Error("Episode row "+(index+1)+" must contain a video file.");
+      const enteredTitle=value("[data-ep-title]").value.trim();
+      if(!season||season<1||!Number.isInteger(season)||!episodeNo||episodeNo<1||!Number.isInteger(episodeNo))
+        throw new Error("Enter a valid season number and episode number for row "+(index+1)+".");
+      const title=enteredTitle||("Ep"+episodeNo);
+      if(file&&!file.type.startsWith("video/"))throw new Error("Episode row "+(index+1)+" must contain a valid video file.");
       const watch=value("[data-ep-watch]").value.trim(),download=value("[data-ep-download]").value.trim(),thumbnail=value("[data-ep-thumbnail]").value.trim();
       const validUrl=(url,relative=false)=>{if(!url)return true;try{const u=new URL(url,location.href);return ["http:","https:"].includes(u.protocol)&&(relative?url.startsWith("/")||url.startsWith("./")||/^https?:\/\//i.test(url):/^https?:\/\//i.test(url));}catch(_){return false;}};
-      if(!download)throw new Error("Add the required Download URL for episode row "+(index+1)+".");if(!validUrl(watch,true)||!validUrl(download)||!validUrl(thumbnail))throw new Error("Check the URL fields in episode row "+(index+1)+".");
+      if(!download)throw new Error("Download URL is required for episode row "+(index+1)+".");
+      if(!validUrl(watch,true)||!validUrl(download)||!validUrl(thumbnail))throw new Error("Check the URL fields in episode row "+(index+1)+".");
       return {row,file,title,season,episodeNo,watch,download,thumbnail,duration:Number(value("[data-ep-duration]").value)||null,description:value("[data-ep-description]").value.trim()};
     });
     button.disabled=true;progress.innerHTML="";
@@ -263,26 +270,28 @@
         const index=next++;if(index>=tasks.length)return;
         const task=tasks[index],status=task.row.querySelector("[data-ep-status]");
         try{
-          status.textContent="Uploading video…";
           const slug=slugify(task.title)+"-s"+task.season+"e"+task.episodeNo+"-"+Date.now().toString(36)+"-"+index;
           const duplicate=findDuplicateTitle(task.title);
           if(duplicate)throw new Error("Duplicate title already exists: "+duplicate.title);
-          const path=await uploadVideo(task.file,"episode",slug,status);
+          let path=null;
+          if(task.file){status.textContent="Uploading video…";path=await uploadVideo(task.file,"episode",slug,status);}
+          else status.textContent="No video file selected — saving download-only episode…";
           status.textContent="Saving episode details…";
-          const record={title:task.title,slug,content_type:"episode",genre:$("#bulkGenre").value,release_year:$("#bulkYear").value?Number($("#bulkYear").value):null,language:$("#bulkLanguage").value.trim()||"Kinyarwanda",video_path:path,thumbnail_url:task.thumbnail||null,watch_url:task.watch||null,download_url:task.download||null,duration_minutes:task.duration,synopsis:task.description||null,featured:false,published:true,created_by:state.session.user.id,series_id:seriesId,season_number:task.season,episode_number:task.episodeNo,episode_title:task.title};
+          const record={title:task.title,slug,content_type:"episode",genre:$("#bulkGenre").value,release_year:$("#bulkYear").value?Number($("#bulkYear").value):null,language:$("#bulkLanguage").value.trim()||"Kinyarwanda",video_path:path,thumbnail_url:task.thumbnail||null,watch_url:task.watch||null,download_url:task.download,duration_minutes:task.duration,synopsis:task.description||null,featured:false,published:true,created_by:state.session.user.id,series_id:seriesId,season_number:task.season,episode_number:task.episodeNo,episode_title:task.title};
           const {error}=await db().from("movies").insert(record);
           if(error)throw error;
-          done++;task.row.classList.add("success");status.textContent="Uploaded and published successfully";
+          done++;task.row.classList.add("success");status.textContent=path?"Video uploaded and episode published":"Download-only episode published";
         }catch(error){failed++;task.row.classList.add("failed");status.textContent="Failed: "+(error.message||"Upload failed");}
       }
     };
     const concurrency=Math.min(10,tasks.length);
-    msg($("#bulkMessage"),"Uploading "+tasks.length+" episode(s), up to "+concurrency+" at a time…");
+    msg($("#bulkMessage"),"Saving "+tasks.length+" episode(s), up to "+concurrency+" at a time…");
     await Promise.all(Array.from({length:concurrency},worker));
     await loadCatalogue();showView("series");openSeriesManager(seriesId);
-    msg($("#bulkMessage"),"Episode upload complete: "+done+" successful, "+failed+" failed.",failed>0);
+    msg($("#bulkMessage"),"Episode save complete: "+done+" successful, "+failed+" failed.",failed>0);
     button.disabled=false;
   }
+
   async function bulkUpload(e){
     e.preventDefault();
     const type=$("#bulkType").value,seriesId=$("#bulkSeriesPicker").value;
