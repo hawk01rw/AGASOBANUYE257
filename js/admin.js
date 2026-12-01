@@ -530,7 +530,7 @@
         if(downloads.length){result=await db().from("movie_download_links").insert(downloads.map(x=>({movie_id:savedId,label:x.label,url:x.url,sort_order:x.sort_order})));if(result.error)throw result.error;}
       }
       await loadCatalogue();resetEditor();msg($("#saveMessage"),"Content saved successfully.");
-    }catch(error){msg($("#saveMessage"),error.message||"Could not save content.",true);}
+    }catch(error){const duplicate=error?.code==="23505"||String(error?.message||"").includes("movies_title_normalized_unique_idx");msg($("#saveMessage"),duplicate?"A content with this title already exists. Titles are checked without regard to capital letters or extra spaces. Please choose a different title.":(error.message||"Could not save content."),true);}
     finally{button.disabled=false;}
   }
 
