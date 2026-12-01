@@ -358,7 +358,7 @@
     if(results[1].data&&results[1].data.length){$("#moviePartRows").innerHTML="";results[1].data.forEach(addMoviePartRow);}
   }
   function resetEditor() {
-    state.editing=null;$("#contentForm").reset();$("#contentId").value="";$("#contentTmdbId").value="";$("#contentTmdbVoteAverage").value="";$("#contentTmdbVoteCount").value="";$("#contentTmdbMetadata").value="";state.tmdbMetadata=null;$("#contentType").value="movie";$("#contentLanguage").value="Kinyarwanda";
+    state.editing=null;$("#contentForm").reset();$("#contentId").value="";$("#contentTmdbId").value="";$("#contentTmdbVoteAverage").value="";$("#contentTmdbVoteCount").value="";$("#contentTmdbMetadata").value="";state.tmdbMetadata=null;$("#contentType").value="movie";$("#contentLanguage").value="Kinyarwanda";$("#contentActive").checked=true;$("#contentFeatured").checked=false;
     $("#posterPreview").hidden=true;$("#backdropPreview").hidden=true;$("#thumbnailPreview").hidden=true;$("#posterUrl").value="";$("#backdropUrl").value="";$("#thumbnailUrl").value="";$("#posterFile").value="";$("#backdropFile").value="";$("#thumbnailFile").value="";$("#videoFiles").value="";resetMovieLinkRows();
     $("#posterStatus").textContent="Upload an image or paste a direct image URL.";
     $("#backdropStatus").textContent="Upload a wide image or paste a direct image URL.";$("#thumbnailStatus").textContent="Optional card thumbnail.";$("#videoStatus").textContent="Optional. Upload a movie video now, or add a Watch URL later."
@@ -370,7 +370,7 @@
   async function editContent(id) {
     const m=state.catalogue.find(x=>x.id===id);if(!m)return;
     state.editing=m;$("#contentId").value=m.id;$("#contentTmdbId").value=m.tmdb_id||"";$("#contentTmdbVoteAverage").value=m.tmdb_vote_average??"";$("#contentTmdbVoteCount").value=m.tmdb_vote_count??"";$("#contentTmdbMetadata").value=JSON.stringify(m.tmdb_metadata||{});state.tmdbMetadata=m.tmdb_metadata||null;$("#contentType").value=m.content_type||"movie";
-    $("#contentTitle").value=m.title||"";$("#contentSlug").value=m.slug||"";
+    $("#contentTitle").value=m.title||"";$("#contentSlug").value=m.slug||"";$("#contentActive").checked=!!m.published;$("#contentFeatured").checked=!!m.featured;
     $("#contentGenre").value=m.genre||"Drama";$("#contentYear").value=m.release_year||"";
     $("#contentReleaseDate").value=m.release_date||"";$("#contentCountry").value=m.production_country||"";$("#contentTranslator").value=m.translator||"";$("#contentQuality").value=({"720p HD":"HD","1080p Full HD":"FHD","2160p 4K":"4K","480p":"SD","HDRip":"HD","WEB-DL":"HD"}[m.quality]||m.quality||"");
     $("#contentLanguage").value=m.language||"Kinyarwanda";$("#contentDuration").value=m.duration_minutes||"";
@@ -507,12 +507,12 @@
         quality:$("#contentQuality").value||null,language:$("#contentLanguage").value.trim()||"Kinyarwanda",
         duration_minutes:type==="series"||!$("#contentDuration").value?null:Number($("#contentDuration").value),
         trailer_url:$("#contentTrailer").value.trim()||null,watch_url:watchUrl||null,download_url:downloadUrl||null,
-        featured:false,published:true,series_id:seriesId,season_number:type==="episode"?Number($("#seasonNumber").value):null,
+        featured:$("#contentFeatured").checked,published:$("#contentActive").checked,series_id:seriesId,season_number:type==="episode"?Number($("#seasonNumber").value):null,
         episode_number:type==="episode"?Number($("#episodeNumber").value):null,episode_title:type==="episode"?title:null
       };
       if(poster){record.poster_url=poster.url;record.imagekit_file_id=poster.fileId;}else if(state.editing?.poster_url){record.poster_url=state.editing.poster_url;record.imagekit_file_id=state.editing.imagekit_file_id||null;}else{record.poster_url=null;record.imagekit_file_id=null;}
       if(backdrop){record.backdrop_url=backdrop.url;record.backdrop_imagekit_file_id=backdrop.fileId;}else if(state.editing?.backdrop_url){record.backdrop_url=state.editing.backdrop_url;record.backdrop_imagekit_file_id=state.editing.backdrop_imagekit_file_id||null;}else{record.backdrop_url=null;record.backdrop_imagekit_file_id=null;}
-      record.thumbnail_url=thumbnail?.url||poster?.url||record.poster_url||state.editing?.thumbnail_url||null;
+      record.thumbnail_url=thumbnail?.url||state.editing?.thumbnail_url||poster?.url||record.poster_url||null;
       if(video)record.video_path=video;else if(state.editing?.video_path)record.video_path=state.editing.video_path;
       let savedId=state.editing?.id||null;
       if(state.editing){const result=await db().from("movies").update(record).eq("id",savedId);if(result.error)throw result.error;}
