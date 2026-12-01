@@ -12,3 +12,34 @@
 .member-google-button{display:flex;align-items:center;justify-content:center;gap:11px;border:1px solid #ffffff25;background:#f7f8fa;color:#1b1d20}.member-google-button svg{width:17px;height:17px}.member-auth-message{min-height:18px;margin:12px 0 0;color:#b9cbd9;text-align:center;font-size:11px;line-height:1.5}.member-auth-terms{margin:12px 0 0;color:#687582;text-align:center;font-size:9px;line-height:1.5}
 @media(max-width:480px){.member-auth-dialog{padding:25px 20px;border-radius:18px}.member-auth-dialog h2{font-size:24px}}
 @media(prefers-reduced-motion:reduce){.member-auth-dialog{transition:none}}
+
+
+/* Unified header profile and destination chooser */
+.member-account-action{
+ display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ width:38px!important;height:38px!important;border-radius:50%!important;
+ border:1px solid rgba(150,174,205,.24)!important;
+ background:rgba(255,255,255,.035)!important;color:#e9edf5!important;
+}
+.member-account-action svg{width:18px;height:18px}
+.member-destination-options{
+ display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:16px 0 18px;
+}
+.member-destination-options button{
+ display:flex;align-items:center;gap:10px;min-width:0;text-align:left;
+ padding:12px;border:1px solid rgba(150,174,205,.2);border-radius:12px;
+ background:rgba(255,255,255,.025);color:#e9edf5;cursor:pointer;
+}
+.member-destination-options button.is-active{
+ border-color:rgba(111,157,216,.72);
+ background:linear-gradient(135deg,rgba(61,111,170,.18),rgba(255,255,255,.035));
+}
+.member-destination-options button>svg{width:19px;height:19px;flex:0 0 19px;color:#9bbce3}
+.member-destination-options button span{display:flex;flex-direction:column;gap:3px;min-width:0}
+.member-destination-options button b{font-size:12px}
+.member-destination-options button small{font-size:9px;line-height:1.35;color:#9ca8b8}
+@media(max-width:480px){
+ .member-destination-options{gap:6px}
+ .member-destination-options button{padding:9px;gap:7px}
+ .member-destination-options button small{font-size:8px}
+}
