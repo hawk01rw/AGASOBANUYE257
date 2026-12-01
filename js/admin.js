@@ -222,7 +222,7 @@
       <div class="bulk-episode-fields">
         <label>Season Number *<input type="number" min="1" step="1" data-ep-season value="${values.season||$("#bulkSeason").value||1}" required></label>
         <label>Episode Number *<input type="number" min="1" step="1" data-ep-number value="${values.episodeNo||number}" required></label>
-        <label class="full-field">Episode Title (optional)<input type="text" maxlength="180" data-ep-title placeholder="Leave empty to use Ep number" value="${esc(values.title||"")}" required></label>
+        <label class="full-field">Episode Title (optional)<input type="text" maxlength="180" data-ep-title placeholder="Leave empty to use Ep number" value="${esc(values.title||"")}"></label>
         <label>Duration (minutes)<input type="number" min="1" max="1000" data-ep-duration value="${values.duration||""}" placeholder="e.g. 42"></label>
         <label class="full-field">Video File (optional)<input type="file" accept="video/*" data-ep-file><small>Optional. You can publish this episode using its Download URL only.</small></label>
         <label class="full-field">Thumbnail URL<input type="url" inputmode="url" data-ep-thumbnail placeholder="https://example.com/thumbnail.jpg" value="${esc(values.thumbnail||"")}"></label>
