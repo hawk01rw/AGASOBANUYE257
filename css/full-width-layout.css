@@ -16,18 +16,18 @@ body>main,main,.catalog-main,.member-main,.watch-main,.pro-main{
 .cineva-section,.catalog-section,.member-section{width:calc(100% - (var(--aga-page-gutter)*2))!important}
 .catalog-main,.member-main{padding-left:0!important;padding-right:0!important}
 .catalog-grid,.member-grid{width:100%;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr))}
-.watch-main{padding-left:0!important;padding-right:0!important}
+body:has(.watch-main) .watch-main{width:calc(100% - (var(--aga-page-gutter)*2))!important;max-width:none!important;padding-left:0!important;padding-right:0!important}
 .watch-layout{grid-template-columns:minmax(0,1fr) minmax(240px,22vw)!important;gap:clamp(14px,1.7vw,26px)!important}
 .watch-player,.watch-title-block,.series-episode-strip{max-width:none!important;width:100%!important}
 .watch-player{margin-left:0!important;margin-right:0!important}
 .watch-title-block,.series-episode-strip{margin-left:0!important;margin-right:0!important}
 .watch-player-section{min-width:0!important}
-.watch-sidebar{min-width:0}
+.watch-recommendations{min-width:0;width:100%}
 .pro-main{padding-left:clamp(12px,1.5vw,26px)!important;padding-right:clamp(12px,1.5vw,26px)!important}
 .agas-footer-inner{width:calc(100% - (var(--aga-page-gutter)*2))!important}
 @media(max-width:900px){
   .watch-layout{grid-template-columns:minmax(0,1fr)!important}
-  .watch-sidebar{width:100%!important}
+  .watch-recommendations{width:100%!important}
 }
 @media(max-width:600px){
   :root{--aga-page-gutter:10px}
