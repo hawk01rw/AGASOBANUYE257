@@ -330,3 +330,34 @@ if (window.AgasobanuyeDB?.configured) {
     }).catch(() => {});
   }).catch(error => console.error("Catalogue:", error));
 }
+
+
+// Keep the public homepage catalogue synchronized for guests without manual reloads.
+if(window.AgasobanuyeDB?.configured){
+  let catalogueRefreshTimer=null,lastCatalogueRefresh=0,refreshInFlight=false;
+  const refreshPublicCatalogue=async()=>{
+    if(document.hidden||refreshInFlight)return;
+    const now=Date.now();
+    if(now-lastCatalogueRefresh<5000)return;
+    refreshInFlight=true;
+    try{
+      const rows=await window.AgasobanuyeDB.getMovies(true);
+      if(Array.isArray(rows)){
+        movies=rows;
+        featuredIndex=Math.min(featuredIndex,Math.max(0,Math.min(movies.length,10)-1));
+        renderRows();
+        renderFeature();
+      }
+      lastCatalogueRefresh=Date.now();
+    }catch(error){console.warn("Automatic homepage refresh:",error);}
+    finally{refreshInFlight=false;}
+  };
+  const schedulePublicRefresh=()=>{
+    window.clearTimeout(catalogueRefreshTimer);
+    catalogueRefreshTimer=window.setTimeout(refreshPublicCatalogue,900);
+  };
+  window.AgasobanuyeDB.subscribeToCatalogueChanges?.(schedulePublicRefresh);
+  window.setInterval(()=>{if(!document.hidden)refreshPublicCatalogue();},60000);
+  window.addEventListener("focus",refreshPublicCatalogue);
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshPublicCatalogue();});
+}
