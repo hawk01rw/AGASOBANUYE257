@@ -151,3 +151,17 @@
 .poster-row .new-episode-badge{top:10px!important;left:auto!important;right:45px!important;max-width:calc(100% - 95px)!important;background:rgba(29,65,99,.96)!important;border-color:rgba(142,183,224,.55)!important;color:#f2f7fd!important}
 @media(max-width:700px){.poster-row{grid-auto-columns:clamp(150px,42vw,190px)!important;gap:11px!important}.poster-row .poster-label{font-size:9px!important}.poster-card-overlay{padding:28px 9px 10px}.poster-card-overlay h3{font-size:12px!important}.poster-translator{font-size:10px}}
 @media(max-width:380px){.poster-row{grid-auto-columns:clamp(140px,44vw,165px)!important}}
+
+/* Apply the same cinematic cover treatment to catalogue grids */
+.catalog-grid>.poster-card .poster-image{aspect-ratio:.655!important;position:relative!important;isolation:isolate!important}
+.catalog-grid>.poster-card .poster-image>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important}
+.catalog-grid>.poster-card .poster-image:after{content:""!important;position:absolute!important;inset:36% 0 0!important;z-index:1!important;background:linear-gradient(180deg,transparent 0%,rgba(3,8,15,.35) 42%,rgba(3,8,15,.94) 100%)!important;pointer-events:none!important}
+.catalog-grid>.poster-card .poster-top-badges{position:absolute;z-index:3;top:9px;left:9px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 54px)}
+.catalog-grid>.poster-card .poster-label{position:static!important;display:inline-flex!important;max-width:100%!important;border-radius:999px!important;background:rgba(27,52,78,.94)!important}
+.catalog-grid>.poster-card .poster-card-overlay{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:32px 10px 11px;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.catalog-grid>.poster-card .poster-card-overlay h3{margin:0;color:#f4f6fa;font:800 13px/1.22 "DM Sans",sans-serif;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-shadow:0 2px 9px rgba(0,0,0,.8)}
+.catalog-grid>.poster-card .poster-translator{display:flex;align-items:center;gap:7px;min-width:0;color:#e0e7ef;font:600 10px/1.2 "DM Sans",sans-serif}
+.catalog-grid>.poster-card .poster-translator img{width:21px;height:21px;flex:0 0 21px;border-radius:50%;object-fit:cover;border:1px solid rgba(180,154,104,.62)}
+.catalog-grid>.poster-card .poster-translator span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catalog-grid>.poster-card .poster-info{display:none!important}
+.catalog-grid>.poster-card .favorite-toggle{z-index:4!important}
