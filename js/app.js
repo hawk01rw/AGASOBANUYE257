@@ -274,9 +274,6 @@ if (heroPause) heroPause.onclick = () => {
   }
 };
 // Shared responsive navigation behavior is handled by js/header.js.
-$("#profileButton").onclick = () => $("#profileDialog").showModal();
-$("#profileClose").onclick = () => $("#profileDialog").close();
-$("#profileOkay").onclick = () => $("#profileDialog").close();
 $("#savedTop").onclick = () => { location.href = "favorite.html"; };
 $("#backTop").onclick = () => window.scrollTo({top:0, behavior:"smooth"});
 const yearNode = $("#year");
