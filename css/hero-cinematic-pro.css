@@ -214,3 +214,18 @@
  .hero-pagination .hero-progress{flex-basis:54px!important;width:54px!important}
  .hero-pagination>span{font-size:6px!important;flex-basis:30px!important}
 }
+
+
+/* Give the homepage feature hero a deliberate inset width */
+.feature-hero{
+  width:calc(100% - clamp(28px,5vw,76px))!important;
+  max-width:1320px!important;
+  margin-left:auto!important;
+  margin-right:auto!important;
+}
+@media(max-width:850px){
+  .feature-hero{width:calc(100% - 32px)!important;max-width:none!important}
+}
+@media(max-width:520px){
+  .feature-hero{width:calc(100% - 20px)!important}
+}
