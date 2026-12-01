@@ -175,3 +175,37 @@ body.admin-page .pro-main .pro-card{min-width:0}
  #view-bulk>.pro-card{padding:15px!important}
  #view-bulk #bulkUploadForm{padding:13px}
 }
+
+/* Screenshot-matched Add New Movie layout */
+.pro-upload-form .movie-details-section .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.pro-upload-form .movie-details-section .form-grid label:first-child{grid-column:1/-1}
+.pro-upload-form .artwork-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.pro-upload-form .artwork-grid-three .upload-card{display:flex;flex-direction:column;gap:9px;padding:13px!important}
+.pro-upload-form .device-upload-title{display:block;padding:13px 10px;border:1px dashed rgba(160,122,220,.45);border-radius:10px;background:rgba(92,48,145,.12);color:#eee2ff;font-size:11px;font-weight:700}
+.pro-upload-form .artwork-grid-three input[type=file]{min-height:38px!important;padding:5px!important}
+.pro-upload-form .artwork-grid-three img{max-width:100%;max-height:135px;object-fit:contain}
+.admin-link-manager{margin-top:18px;padding:16px;border:1px solid rgba(145,168,194,.19);border-radius:13px;background:rgba(5,9,16,.52)}
+.admin-link-manager-head{display:flex;justify-content:space-between;align-items:center;gap:14px;margin-bottom:12px}
+.admin-link-manager-head>div{display:grid;gap:5px}
+.admin-link-manager-head strong{font-size:13px;color:#f4f1fa}
+.admin-link-manager-head small,.movie-parts-instructions{font-size:10px;line-height:1.6;color:#9ca9bd}
+.admin-dynamic-rows{display:grid;gap:11px}
+.admin-empty-row{margin:0;color:#99a6b9;font-size:11px}
+.admin-dynamic-row{padding:13px;border:1px solid rgba(145,168,194,.17);border-radius:10px;background:rgba(14,19,30,.72)}
+.admin-dynamic-row-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:11px}
+.admin-dynamic-row-head strong{font-size:12px;color:#d8c2ff}
+.admin-dynamic-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.admin-dynamic-fields label{display:flex;flex-direction:column;gap:6px;font-size:10px;color:#cbd5e1}
+.admin-dynamic-fields input{width:100%;min-width:0;box-sizing:border-box}
+.admin-dynamic-fields .part-video-field{grid-column:1/-1}
+.movie-parts-instructions{margin:0 0 14px;padding:11px 13px;border-left:2px solid #8c56ce;background:rgba(93,47,145,.1)}
+.movie-parts-manager{border-color:rgba(143,92,204,.27)}
+.movie-main-video{grid-column:1/-1}
+@media(max-width:760px){
+ .pro-upload-form .artwork-grid-three{grid-template-columns:1fr!important}
+ .pro-upload-form .movie-details-section .form-grid{grid-template-columns:1fr}
+ .pro-upload-form .movie-details-section .form-grid label:first-child{grid-column:auto}
+ .admin-link-manager-head{align-items:flex-start;flex-direction:column}
+ .admin-dynamic-fields{grid-template-columns:1fr}
+ .admin-dynamic-fields .part-video-field{grid-column:auto}
+}
