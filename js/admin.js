@@ -213,28 +213,56 @@
   function toLocalInput(value){if(!value)return"";const d=new Date(value);return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);}
   function toIso(value){return value?new Date(value).toISOString():null;}
   async function bulkUpload(e){
-    e.preventDefault();const files=[...$("#bulkFiles").files];if(!files.length)return;
-    const type=$("#bulkType").value,seriesId=$("#bulkSeriesPicker").value,season=Number($("#bulkSeason").value||1),start=Number($("#bulkEpisodeStart").value||1);
+    e.preventDefault();
+    const files=Array.from($("#bulkFiles").files||[]);
+    if(!files.length)return;
+    const type=$("#bulkType").value,seriesId=$("#bulkSeriesPicker").value;
+    const season=Number($("#bulkSeason").value||1),start=Number($("#bulkEpisodeStart").value||1);
     if(type==="episode"&&!seriesId){msg($("#bulkMessage"),"Choose the series first.",true);return;}
     if(type==="episode"&&(!season||!start)){msg($("#bulkMessage"),"Enter a valid season and starting episode number.",true);return;}
-    const button=$("#bulkUploadButton");button.disabled=true;$("#bulkProgress").innerHTML="";let done=0,failed=0;
-    for(let i=0;i<files.length;i++){
-      const file=files[i],base=file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim(),slug=slugify(base)+"-"+Date.now().toString(36)+"-"+i;
-      const episodeNo=start+i,title=type==="episode"?"Episode "+episodeNo+" — "+base:base;
-      const row=document.createElement("div");row.className="bulk-progress-row";row.textContent=(i+1)+"/"+files.length+" · "+title+" — uploading…";$("#bulkProgress").appendChild(row);
-      try{
-        const duplicate=findDuplicateTitle(title);
-        if(duplicate)throw new Error("Duplicate title: already exists as \""+duplicate.title+"\". Names are checked without case sensitivity.");
-        if(!file.type.startsWith("video/"))throw new Error("Not a video file");
-        const path=await uploadVideo(file,type,slug);
-        const record={title,slug,content_type:type,genre:$("#bulkGenre").value,release_year:$("#bulkYear").value?Number($("#bulkYear").value):null,language:$("#bulkLanguage").value.trim()||"Kinyarwanda",video_path:path,download_url:null,featured:false,published:true,created_by:state.session.user.id,series_id:type==="episode"?seriesId:null,season_number:type==="episode"?season:null,episode_number:type==="episode"?episodeNo:null,episode_title:type==="episode"?title:null};
-        const {data:inserted,error}=await db().from("movies").insert(record).select("id,title,content_type,series_id,season_number,episode_number,genre,release_year,poster_url,backdrop_url,video_path,published,created_at").single();if(error)throw error;
-        if(inserted)state.catalogue.unshift(inserted);
-        done++;row.classList.add("success");row.textContent=(i+1)+"/"+files.length+" · "+title+" — uploaded";
-      }catch(err){failed++;row.classList.add("failed");row.textContent=(i+1)+"/"+files.length+" · "+title+" — "+err.message;}
-    }
-    await loadCatalogue();if(type==="episode"&&seriesId){showView("series");openSeriesManager(seriesId);}
-    msg($("#bulkMessage"),"Bulk upload finished: "+done+" successful, "+failed+" failed.",failed>0);button.disabled=false;
+    const button=$("#bulkUploadButton"),progress=$("#bulkProgress");
+    button.disabled=true;progress.innerHTML="";
+    const rows=files.map((file,i)=>{
+      const base=file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
+      const episodeNo=start+i;
+      const title=type==="episode"?"Episode "+episodeNo+" — "+base:base;
+      const row=document.createElement("div");
+      row.className="bulk-progress-row";
+      row.textContent=(i+1)+"/"+files.length+" · "+title+" — waiting";
+      progress.appendChild(row);
+      return {file,index:i,base,title,episodeNo,row};
+    });
+    let next=0,done=0,failed=0;
+    const worker=async()=>{
+      while(true){
+        const taskIndex=next++;
+        if(taskIndex>=rows.length)return;
+        const task=rows[taskIndex],{file,index,base,title,episodeNo,row}=task;
+        const slug=slugify(base)+"-"+Date.now().toString(36)+"-"+index;
+        try{
+          row.textContent=(index+1)+"/"+files.length+" · "+title+" — preparing upload…";
+          const duplicate=findDuplicateTitle(title);
+          if(duplicate)throw new Error("Duplicate title: already exists as \""+duplicate.title+"\". Names are checked without case sensitivity.");
+          if(!file.type.startsWith("video/"))throw new Error("Not a video file");
+          const path=await uploadVideo(file,type,slug,row);
+          row.textContent=(index+1)+"/"+files.length+" · "+title+" — saving to library…";
+          const record={title,slug,content_type:type,genre:$("#bulkGenre").value,release_year:$("#bulkYear").value?Number($("#bulkYear").value):null,language:$("#bulkLanguage").value.trim()||"Kinyarwanda",video_path:path,download_url:null,featured:false,published:true,created_by:state.session.user.id,series_id:type==="episode"?seriesId:null,season_number:type==="episode"?season:null,episode_number:type==="episode"?episodeNo:null,episode_title:type==="episode"?title:null};
+          const {data:inserted,error}=await db().from("movies").insert(record).select("id,title,content_type,series_id,season_number,episode_number,genre,release_year,poster_url,backdrop_url,video_path,published,created_at").single();
+          if(error)throw error;
+          if(inserted)state.catalogue.unshift(inserted);
+          done++;row.classList.add("success");row.textContent=(index+1)+"/"+files.length+" · "+title+" — uploaded successfully";
+        }catch(err){
+          failed++;row.classList.add("failed");row.textContent=(index+1)+"/"+files.length+" · "+title+" — "+(err.message||"Upload failed");
+        }
+      }
+    };
+    const workerCount=Math.min(10,rows.length);
+    msg($("#bulkMessage"),"Uploading "+files.length+" file(s) with up to "+workerCount+" concurrent transfers…");
+    await Promise.all(Array.from({length:workerCount},()=>worker()));
+    await loadCatalogue();
+    if(type==="episode"&&seriesId){showView("series");openSeriesManager(seriesId);}
+    msg($("#bulkMessage"),"Bulk upload finished: "+done+" successful, "+failed+" failed.",failed>0);
+    button.disabled=false;
   }
 
   function resetEditor() {
@@ -284,13 +312,13 @@
     return result;
   }
 
-  async function uploadVideo(file,kind,slug) {
+  async function uploadVideo(file,kind,slug,statusTarget) {
     if(!file)return null;
     if(!file.type.startsWith("video/"))throw new Error("Choose a valid video file.");
     const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"-");
     // A stable path lets TUS resume an interrupted upload of the same file.
     const path=kind+"/"+slug+"/"+(file.lastModified||0)+"-"+file.size+"-"+safeName;
-    const status=$("#videoStatus");
+    const status=statusTarget||$("#videoStatus");
     status.textContent="Preparing secure video upload...";
     const client=db();
     if(file.size>6*1024*1024){
@@ -446,6 +474,7 @@
   $("#bulkSeriesEpisodes").addEventListener("click",()=>{if(!state.selectedSeries)return;showView("bulk");$("#bulkType").value="episode";$("#bulkSeriesWrap").hidden=false;$("#bulkSeasonWrap").hidden=false;$("#bulkSeriesPicker").value=state.selectedSeries.id;});
   $("#bulkType").addEventListener("change",()=>{const ep=$("#bulkType").value==="episode";$("#bulkSeriesWrap").hidden=!ep;$("#bulkSeasonWrap").hidden=!ep;});
   $("#bulkUploadForm").addEventListener("submit",bulkUpload);
+  $("#closeBulkUpload")?.addEventListener("click",()=>{showView(state.selectedSeries?"series":"overview");$("#bulkUploadForm").reset();$("#bulkProgress").innerHTML="";msg($("#bulkMessage"),"");});
   $("#seriesCatalogueList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.openSeries||b.dataset.editSeries;if(!id)return;if(b.dataset.openSeries)openSeriesManager(id);else{showView("movies");editContent(id);}});
   $("#seriesEpisodeList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.editEpisode||b.dataset.toggleEpisode||b.dataset.deleteEpisode;if(!id)return;if(b.dataset.editEpisode){showView("movies");editContent(id);return;}if(b.dataset.toggleEpisode)await setPublished(id);if(b.dataset.deleteEpisode)await deleteContent(id);openSeriesManager(state.selectedSeries.id);});
   $("#recentMovies").addEventListener("click",e=>{const b=e.target.closest("[data-recent-edit]");if(!b)return;showView("movies");editContent(b.dataset.recentEdit);});
