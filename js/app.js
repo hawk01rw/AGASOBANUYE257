@@ -40,11 +40,13 @@ function imageKitURL(value, transform = "w-420,h-630,fo-auto,q-82") {
 function card(movie) {
   const poster = imageKitURL(movie.poster);
   const title = escapeHTML(movie.title || "Untitled");
-  const genre = escapeHTML(movie.genre || "Uncategorised");
+  const genreText = String(movie.genre || "MOVIE").split(/[,/&|]/)[0].trim() || "MOVIE";
+  const genre = escapeHTML(genreText);
   const year = escapeHTML(movie.year || "—");
   const rating = escapeHTML(movie.rating || movie.voteAverage || "—");
-  const tag = escapeHTML(movie.tag || "MOVIE");
-  const translated = !!String(movie.translator || "").trim();
+  const translatorName = String(movie.translator || "").trim();
+  const translated = !!translatorName;
+  const translator = escapeHTML(translatorName);
   const newEpisode = movie.type === "series" && !!movie.hasNewEpisode;
   const artwork = poster
     ? '<img src="' + escapeHTML(poster) + '" alt="' + title + ' poster" loading="lazy" decoding="async">'
@@ -52,12 +54,14 @@ function card(movie) {
   const isSaved = savedIds.has(String(movie.id));
   return '<article class="poster-card" data-id="' + escapeHTML(movie.id) +
     '" tabindex="0" role="button" aria-label="Open ' + title + '">' +
-    '<div class="poster-image">' + artwork + '<span class="poster-label">' + tag +
-    '</span>' + (translated ? '<span class="translation-badge">TRANSLATED</span>' : '') +
+    '<div class="poster-image">' + artwork +
+    '<div class="poster-top-badges"><span class="poster-label">' + genre + '</span><span class="poster-year-badge">' + year + '</span></div>' +
     (newEpisode ? '<span class="new-episode-badge">NEW EP</span>' : '') +
     '<button class="favorite-toggle' + (isSaved ? ' is-saved' : '') + '" data-favorite-id="' + escapeHTML(movie.id) +
-    '" type="button" aria-label="' + (isSaved ? 'Remove from' : 'Add to') + ' favorites" aria-pressed="' + isSaved + '">♥</button></div><div class="poster-info"><h3>' + title +
-    '</h3><div class="poster-meta"><span>' + genre + ' · ' + year +
+    '" type="button" aria-label="' + (isSaved ? 'Remove from' : 'Add to') + ' favorites" aria-pressed="' + isSaved + '">♥</button>' +
+    '<div class="poster-card-overlay"><h3>' + title + '</h3>' +
+    (translated ? '<div class="poster-translator"><img src="assets/logo.jpg" alt="" loading="lazy"><span>' + translator + '</span></div>' : '') +
+    '</div></div><div class="poster-info"><div class="poster-meta"><span>' + genre + ' · ' + year +
     '</span><span>★ ' + rating + '</span></div></div></article>';
 }
 
