@@ -1,0 +1,14 @@
+/* Shared premium Lucide action icon treatment */
+button [data-lucide],button svg,a [data-lucide],a svg,[role=button] [data-lucide],[role=button] svg{
+ width:16px;height:16px;flex:0 0 16px;stroke-width:2;vertical-align:middle;
+}
+button,a,[role=button]{-webkit-tap-highlight-color:transparent}
+button [data-lucide],a [data-lucide],[role=button] [data-lucide]{display:inline-flex;align-items:center;justify-content:center}
+.favorite-toggle [data-lucide],.saved-action [data-lucide]{width:15px;height:15px}
+.watch-now-button [data-lucide],.member-watch [data-lucide]{width:15px;height:15px}
+.movie-part-item .movie-part-download>span{display:none!important}
+.movie-part-item .movie-part-download [data-lucide],.movie-part-item .movie-part-download svg{width:16px;height:16px}
+.share-title-button [data-lucide]{width:15px;height:15px}
+@media(max-width:600px){
+ button [data-lucide],button svg,a [data-lucide],a svg,[role=button] [data-lucide],[role=button] svg{width:15px;height:15px;flex-basis:15px}
+}
