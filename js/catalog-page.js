@@ -42,4 +42,26 @@ $("#catalogFilters").addEventListener("click",e=>{const b=e.target.closest("[dat
 document.addEventListener("click",e=>{const b=e.target.closest("[data-save]");if(b){e.preventDefault();e.stopPropagation();const id=b.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem(savedKey,JSON.stringify([...saved]));}catch(_){}render();return;}const c=e.target.closest(".catalog-card");if(c){const m=all.find(x=>String(x.id)===c.dataset.id);if(m){try{sessionStorage.setItem("agasobanuyeSelectedTitle",JSON.stringify(m));}catch(_){}location.href="watch.html?id="+encodeURIComponent(m.slug||m.id);}}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".catalog-card")){e.preventDefault();e.target.click();}});
 if(window.AgasobanuyeDB?.configured){window.AgasobanuyeDB.getMovies().then(rows=>{all=Array.isArray(rows)?rows:[];render();}).catch(e=>{console.error("Catalogue:",e);$("#catalogGrid").innerHTML='<p class="empty-state">Could not load titles. Please refresh the page.</p>';});}else{$("#catalogGrid").innerHTML='<p class="empty-state">Catalogue connection is not configured yet.</p>';$("#catalogCount").textContent="0 titles";}
+
+if(window.AgasobanuyeDB?.configured){
+ let catalogueRefreshTimer=null,lastCatalogueRefresh=0,refreshInFlight=false;
+ const refreshPublicCatalogue=async()=>{
+  if(document.hidden||refreshInFlight||Date.now()-lastCatalogueRefresh<5000)return;
+  refreshInFlight=true;
+  try{
+   const rows=await window.AgasobanuyeDB.getMovies(true);
+   if(Array.isArray(rows)){all=rows;currentPage=1;render();}
+   lastCatalogueRefresh=Date.now();
+  }catch(error){console.warn("Automatic catalogue refresh:",error);}
+  finally{refreshInFlight=false;}
+ };
+ const schedulePublicRefresh=()=>{
+  window.clearTimeout(catalogueRefreshTimer);
+  catalogueRefreshTimer=window.setTimeout(refreshPublicCatalogue,900);
+ };
+ window.AgasobanuyeDB.subscribeToCatalogueChanges?.(schedulePublicRefresh);
+ window.setInterval(()=>{if(!document.hidden)refreshPublicCatalogue();},60000);
+ window.addEventListener("focus",refreshPublicCatalogue);
+ document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshPublicCatalogue();});
+}
 })();
