@@ -170,7 +170,7 @@ async function showTitle(m){
  if(m.type==="movie"&&window.AgasobanuyeDB?.configured){try{movieParts=await window.AgasobanuyeDB.getMovieParts(m.id)}catch(error){console.warn("Movie parts could not be loaded:",error)}}
  const partsSection=$("#moviePartsSection"),partsList=$("#moviePartsList");
  if(partsSection)partsSection.hidden=!movieParts.length;
- if(partsList)partsList.innerHTML=movieParts.map((part,index)=>'<button type="button" class="movie-part-button '+(index===0?'active':'')+'" data-movie-part="'+index+'"><span>'+esc(part.part_label)+'</span><small>'+(index===0?'Now playing':'Play part')+'</small></button>').join("");
+ if(partsList)partsList.innerHTML=movieParts.map((part,index)=>{const canDownload=!!(part.download_url||part.video_path);return '<div class="movie-part-item"><button type="button" class="movie-part-button '+(index===0?'active':'')+'" data-movie-part="'+index+'"><span>'+esc(part.part_label)+'</span><small>'+(index===0?'Now playing':'Play part')+'</small></button><a class="movie-part-download '+(canDownload?'':'is-disabled')+'" data-part-download="'+index+'" '+(part.download_url?'href="'+esc(part.download_url)+'" target="_blank" rel="noopener noreferrer"':'href="#" aria-disabled="'+(!canDownload)+'"')+' download><span aria-hidden="true">↓</span> Download '+esc(part.part_label)+'</a></div>';}).join("");
  if(movieParts.length){
   const playPart=async index=>{
    const part=movieParts[index];if(!part)return;
@@ -179,12 +179,11 @@ async function showTitle(m){
     if(part.watch_url){if(!mountCustomPlayer(part.watch_url))throw new Error("This part has an invalid watch URL.");const activeVideo=$("#watchPlayer video");if(activeVideo)activeVideo.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});}
     else if(part.video_path){const playUrl=await window.AgasobanuyeDB.getVideoUrl(part.video_path);const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=playUrl;v.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});$("#watchPlayer").replaceChildren(v);}
     else throw new Error("No watch URL or uploaded video is available for this part.");
-    let downloadUrl=part.download_url||m.downloadUrl||"";if(!downloadUrl&&part.video_path)downloadUrl=await window.AgasobanuyeDB.getVideoUrl(part.video_path,true);
-    if(downloadUrl){dl.href=downloadUrl;dl.hidden=false;dl.textContent="↓ Download "+part.part_label;dl.target="_blank";dl.rel="noopener noreferrer";}else{dl.hidden=true;dl.removeAttribute("href");}
+    dl.hidden=true;dl.removeAttribute("href");
    }
    catch(error){const p=$("#watchPlayer .player-placeholder");if(p){p.querySelector("h2").textContent="This part is not available";p.querySelector("p").textContent=error.message||"Please try again."}else{const note=document.createElement("p");note.className="player-error-note";note.textContent=error.message||"Please try again.";$("#watchPlayer").append(note);}}
   };
-  partsList.onclick=e=>{const button=e.target.closest("[data-movie-part]");if(button)playPart(Number(button.dataset.moviePart))};
+  partsList.onclick=async e=>{const download=e.target.closest("[data-part-download]");if(download){e.preventDefault();const index=Number(download.dataset.partDownload),part=movieParts[index];if(!part)return;if(part.download_url){window.open(part.download_url,"_blank","noopener,noreferrer");return;}if(part.video_path){try{download.classList.add("is-loading");const url=await window.AgasobanuyeDB.getVideoUrl(part.video_path,true);window.open(url,"_blank","noopener,noreferrer");}catch(error){const note=document.createElement("p");note.className="player-error-note";note.textContent=error.message||"Download is unavailable.";partsList.appendChild(note);}finally{download.classList.remove("is-loading");}}return;}const button=e.target.closest("[data-movie-part]");if(button)playPart(Number(button.dataset.moviePart));};
   await playPart(0);
  }else if(m.watchUrl&&mountCustomPlayer(m.watchUrl)){await loadComments();return;
  }else if(m.videoPath&&window.AgasobanuyeDB?.configured){
