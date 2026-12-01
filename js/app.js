@@ -60,7 +60,7 @@ function card(movie) {
     '<button class="favorite-toggle' + (isSaved ? ' is-saved' : '') + '" data-favorite-id="' + escapeHTML(movie.id) +
     '" type="button" aria-label="' + (isSaved ? 'Remove from' : 'Add to') + ' favorites" aria-pressed="' + isSaved + '">♥</button>' +
     '<div class="poster-card-overlay"><h3>' + title + '</h3>' +
-    (translated ? '<div class="poster-translator"><img src="assets/logo.jpg" alt="" loading="lazy"><span>' + translator + '</span></div>' : '') +
+    (translated ? '<div class="poster-translator"><span class="translator-mark" aria-hidden="true">AG</span><span>' + translator + '</span></div>' : '') +
     '</div></div><div class="poster-info"><div class="poster-meta"><span>' + genre + ' · ' + year +
     '</span><span>★ ' + rating + '</span></div></div></article>';
 }
