@@ -75,8 +75,19 @@
     document.querySelectorAll("button,a,[role=button]").forEach(n => {
       if(n.querySelector("[data-lucide],svg")) return;
       const label=((n.getAttribute("aria-label")||"")+" "+(n.getAttribute("title")||"")+" "+n.textContent).trim().toLowerCase();
-      const name=label.includes("search")?"search":label.includes("watch now")||label==="watch"?"play":label.includes("download")?"download":label.includes("trailer")?"clapperboard":label.includes("share")?"share-2":label.includes("back")?"arrow-left":label.includes("next")?"arrow-right":label.includes("previous")?"chevron-left":label.includes("close")?"x":label.includes("edit")?"pencil":label.includes("delete")?"trash-2":label.includes("upload")?"upload-cloud":label.includes("refresh")?"refresh-cw":label.includes("filter")?"sliders-horizontal":label.includes("sort")?"arrow-down-wide-n":label.includes("favorite")||label.includes("save")?"heart":label.includes("settings")?"settings":null;
-      if(name && (n.children.length===0 || n.classList.contains("icon-button") || n.classList.contains("admin-icon-button"))) leading(n,name);
+      const name=label.includes("search")?"search":
+        label.includes("watch")||label.includes("play")?"play":
+        label.includes("download")?"download":
+        label.includes("trailer")?"clapperboard":
+        label.includes("share")?"share-2":
+        label.includes("like")||label.includes("favorite")||label.includes("saved")||label.includes("save")?"heart":
+        label.includes("add")?"plus":
+        label.includes("back")?"arrow-left":label.includes("next")?"arrow-right":label.includes("previous")?"chevron-left":
+        label.includes("close")?"x":label.includes("edit")?"pencil":label.includes("delete")||label.includes("remove")?"trash-2":
+        label.includes("upload")?"upload-cloud":label.includes("refresh")?"refresh-cw":
+        label.includes("filter")?"sliders-horizontal":label.includes("sort")?"arrow-down-wide-n":
+        label.includes("settings")?"settings":null;
+      if(name) leading(n,name);
     });
     document.querySelectorAll(".social-links a,.social-icon a,[data-social]").forEach(n => {
       const label=((n.getAttribute("aria-label")||"")+" "+n.href).toLowerCase();
@@ -118,8 +129,21 @@
     if (window.lucide?.createIcons) window.lucide.createIcons({attrs:{"stroke-width":2}});
 
   };
-  // Run once only. A subtree MutationObserver here caused expensive repeated full-page scans
-  // while other scripts update the catalogue, which could freeze slower mobile browsers.
+  // Refresh icons for controls inserted later by catalogue, watch and admin scripts.
+  window.refreshAgasobanuyeIcons = refresh;
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", refresh, {once:true});
   else refresh();
+  let iconRefreshQueued = false;
+  const observer = new MutationObserver(records => {
+    const hasControls = records.some(record => [...record.addedNodes].some(node =>
+      node.nodeType === 1 && (node.matches?.("button,a,[role=button]") || node.querySelector?.("button,a,[role=button]"))
+    ));
+    if (!hasControls || iconRefreshQueued) return;
+    iconRefreshQueued = true;
+    requestAnimationFrame(() => {
+      iconRefreshQueued = false;
+      refresh();
+    });
+  });
+  observer.observe(document.body, {childList:true,subtree:true});
 })();
