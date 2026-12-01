@@ -129,3 +129,25 @@
 .new-episode-badge{top:65px;color:#fff;background:rgba(154,42,45,.96);border:1px solid rgba(255,130,130,.55)}
 .tmdb-tagline{color:#c8d4e2;font-style:italic;margin:0 0 10px}
 @media(max-width:620px){.translation-badge,.new-episode-badge{left:6px;padding:3px 5px;font-size:7px}.translation-badge{top:34px}.new-episode-badge{top:56px}}
+
+
+/* Homepage cinematic poster cards — inspired by the supplied reference */
+.poster-row{grid-auto-columns:clamp(176px,18vw,238px)!important;gap:clamp(12px,1.45vw,20px)!important;padding:4px 2px 16px!important}
+.poster-row>.poster-card{border-radius:17px!important;background:#080d14!important;border:1px solid rgba(133,164,197,.24)!important;box-shadow:0 10px 25px rgba(0,0,0,.34)!important}
+.poster-row>.poster-card:hover{transform:translateY(-3px)!important;border-color:rgba(151,183,216,.52)!important}
+.poster-row .poster-image{aspect-ratio:0.655!important;height:auto!important;position:relative!important;isolation:isolate!important;background:#0a111b!important}
+.poster-row .poster-image>img{position:absolute!important;inset:0!important;width:100%!important;height:100%!important;object-fit:cover!important;object-position:center!important}
+.poster-row .poster-image:after{content:""!important;position:absolute!important;inset:36% 0 0!important;z-index:1!important;background:linear-gradient(180deg,rgba(3,8,15,0) 0%,rgba(3,8,15,.35) 42%,rgba(3,8,15,.94) 100%)!important;pointer-events:none!important}
+.poster-top-badges{position:absolute;z-index:3;top:10px;left:10px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;max-width:calc(100% - 58px)}
+.poster-row .poster-label{position:static!important;display:inline-flex!important;align-items:center;max-width:100%!important;padding:5px 10px!important;border:1px solid rgba(151,183,216,.28)!important;border-radius:999px!important;background:rgba(27,52,78,.94)!important;color:#eaf2fb!important;font:800 10px/1.1 "DM Sans",sans-serif!important;letter-spacing:.015em!important;backdrop-filter:blur(9px)}
+.poster-year-badge{display:inline-flex;align-items:center;padding:5px 9px;border-radius:999px;background:rgba(5,11,19,.78);border:1px solid rgba(180,154,104,.3);color:#e3d2aa;font:700 10px/1 "DM Sans",sans-serif;backdrop-filter:blur(8px)}
+.poster-row .favorite-toggle{top:9px!important;right:9px!important;width:29px!important;height:29px!important;background:rgba(5,11,19,.72)!important}
+.poster-card-overlay{position:absolute;z-index:2;left:0;right:0;bottom:0;padding:34px 11px 12px;display:flex;flex-direction:column;gap:7px;pointer-events:none}
+.poster-card-overlay h3{margin:0!important;color:#f4f6fa!important;font:800 clamp(12px,1.03vw,15px)/1.22 "DM Sans",sans-serif!important;letter-spacing:-.02em!important;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;text-shadow:0 2px 9px rgba(0,0,0,.8)}
+.poster-translator{display:flex;align-items:center;gap:7px;min-width:0;color:#e0e7ef;font:600 11px/1.2 "DM Sans",sans-serif;text-shadow:0 1px 6px rgba(0,0,0,.9)}
+.poster-translator img{width:22px;height:22px;flex:0 0 22px;border-radius:50%;object-fit:cover;border:1px solid rgba(180,154,104,.62);background:#07111d}
+.poster-translator span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.poster-row .poster-info{display:none!important}
+.poster-row .new-episode-badge{top:10px!important;left:auto!important;right:45px!important;max-width:calc(100% - 95px)!important;background:rgba(29,65,99,.96)!important;border-color:rgba(142,183,224,.55)!important;color:#f2f7fd!important}
+@media(max-width:700px){.poster-row{grid-auto-columns:clamp(150px,42vw,190px)!important;gap:11px!important}.poster-row .poster-label{font-size:9px!important}.poster-card-overlay{padding:28px 9px 10px}.poster-card-overlay h3{font-size:12px!important}.poster-translator{font-size:10px}}
+@media(max-width:380px){.poster-row{grid-auto-columns:clamp(140px,44vw,165px)!important}}
