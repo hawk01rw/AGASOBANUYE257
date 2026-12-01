@@ -372,7 +372,7 @@
     state.editing=m;$("#contentId").value=m.id;$("#contentTmdbId").value=m.tmdb_id||"";$("#contentTmdbVoteAverage").value=m.tmdb_vote_average??"";$("#contentTmdbVoteCount").value=m.tmdb_vote_count??"";$("#contentTmdbMetadata").value=JSON.stringify(m.tmdb_metadata||{});state.tmdbMetadata=m.tmdb_metadata||null;$("#contentType").value=m.content_type||"movie";
     $("#contentTitle").value=m.title||"";$("#contentSlug").value=m.slug||"";
     $("#contentGenre").value=m.genre||"Drama";$("#contentYear").value=m.release_year||"";
-    $("#contentReleaseDate").value=m.release_date||"";$("#contentCountry").value=m.production_country||"";$("#contentTranslator").value=m.translator||"";$("#contentQuality").value=m.quality||"";
+    $("#contentReleaseDate").value=m.release_date||"";$("#contentCountry").value=m.production_country||"";$("#contentTranslator").value=m.translator||"";$("#contentQuality").value=({"720p HD":"HD","1080p Full HD":"FHD","2160p 4K":"4K","480p":"SD","HDRip":"HD","WEB-DL":"HD"}[m.quality]||m.quality||"");
     $("#contentLanguage").value=m.language||"Kinyarwanda";$("#contentDuration").value=m.duration_minutes||"";
     $("#contentSynopsis").value=m.synopsis||"";$("#contentTrailer").value=m.trailer_url||"";$("#contentWatchUrl").value=m.watch_url||"";$("#contentDownloadUrl").value=m.download_url||"";
     $("#seasonNumber").value=m.season_number||"";$("#episodeNumber").value=m.episode_number||"";
@@ -617,12 +617,10 @@
   $("#movieDownloadRows").addEventListener("click",e=>{const b=e.target.closest("[data-remove-dynamic]");if(!b)return;b.closest(".movie-download-row").remove();if(!$("#movieDownloadRows").children.length)$("#movieDownloadRows").innerHTML='<p class="admin-empty-row">No additional download links added yet.</p>';});
   $("#moviePartRows").addEventListener("click",e=>{const b=e.target.closest("[data-remove-dynamic]");if(!b)return;b.closest(".movie-part-row").remove();if(!$("#moviePartRows").querySelector(".movie-part-row"))$("#moviePartRows").innerHTML='<p class="admin-empty-row">No movie parts added. Add at least one complete part if the main Movie Watch URL is empty.</p>';});
   $("#videoFiles").addEventListener("change",()=>{
-    const files=Array.from($("#videoFiles").files||[]),preview=$("#moviePartsPreview"),status=$("#videoStatus");
-    if(files.length>26){status.textContent="You can select up to 26 files (Part A–Z).";$("#videoFiles").value="";preview.innerHTML='<span class="parts-empty">Selection cleared: maximum is 26 parts.</span>';return;}
-    if(files.some(file=>!file.type.startsWith("video/"))){status.textContent="Please select video files only.";$("#videoFiles").value="";preview.innerHTML='<span class="parts-empty">Selection cleared: choose video files.</span>';return;}
-    if(!files.length){status.textContent="Select one video or multiple movie parts.";preview.innerHTML='<span class="parts-empty">No video files selected yet.</span>';return;}
-    preview.innerHTML=files.map((file,index)=>'<div class="movie-part-chip"><b>PART '+String.fromCharCode(65+index)+'</b><span>'+esc(file.name)+'</span><small>'+Math.max(1,Math.round(file.size/1024/1024))+' MB</small></div>').join("");
-    status.textContent=files.length===1?"1 video selected. It will play as a normal movie.":files.length+" parts selected. Upload order: Part A → Part "+String.fromCharCode(64+files.length)+".";
+    const files=Array.from($("#videoFiles").files||[]),status=$("#videoStatus");
+    if(files.length>1){status.textContent="Choose one main movie video file. Add separate videos in Movie Parts below.";$("#videoFiles").value="";return;}
+    if(files.some(file=>!file.type.startsWith("video/"))){status.textContent="Please select a video file.";$("#videoFiles").value="";return;}
+    status.textContent=files.length?files[0].name+" · "+Math.max(1,Math.round(files[0].size/1024/1024))+" MB · Ready to upload.":"Optional. Upload a movie video now, or add a Watch URL later.";
   });
   $("#contentTitle").addEventListener("input",()=>{if(!$("#contentSlug").dataset.edited)$("#contentSlug").value=slugify($("#contentTitle").value);});
   $("#contentSlug").addEventListener("input",()=>$("#contentSlug").dataset.edited="true");
