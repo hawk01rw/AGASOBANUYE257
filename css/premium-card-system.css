@@ -165,3 +165,22 @@
 .catalog-grid>.poster-card .poster-translator span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .catalog-grid>.poster-card .poster-info{display:none!important}
 .catalog-grid>.poster-card .favorite-toggle{z-index:4!important}
+
+/* Final polish: compact translator signature and clean poster composition */
+.poster-translator{display:flex!important;align-items:center!important;gap:7px!important;min-height:22px!important;max-width:100%!important;overflow:hidden!important}
+.poster-translator img{display:none!important}
+.poster-translator .translator-mark{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 23px!important;width:23px!important;height:23px!important;max-width:23px!important;max-height:23px!important;border-radius:50%!important;border:1px solid rgba(184,155,103,.78)!important;background:linear-gradient(145deg,#132b43,#07111c)!important;color:#e4c98e!important;font:800 8px/1 "DM Sans",sans-serif!important;letter-spacing:-.04em!important;box-shadow:0 2px 7px rgba(0,0,0,.4)!important}
+.poster-translator>span:last-child{display:block!important;min-width:0!important;overflow:hidden!important;text-overflow:ellipsis!important;white-space:nowrap!important}
+.poster-row{scrollbar-width:none!important;-ms-overflow-style:none!important}
+.poster-row::-webkit-scrollbar{display:none!important;height:0!important}
+.poster-row{grid-auto-columns:clamp(158px,14.7vw,204px)!important;gap:clamp(11px,1.15vw,16px)!important;padding:5px 2px 12px!important}
+.poster-row>.poster-card{border-radius:15px!important;overflow:hidden!important;border:1px solid rgba(137,163,190,.2)!important;background:#080e16!important;box-shadow:0 7px 20px rgba(0,0,0,.28)!important}
+.poster-row .poster-image{aspect-ratio:2/3!important;border-radius:14px!important;overflow:hidden!important}
+.poster-row .poster-image>img{object-fit:cover!important;object-position:center top!important}
+.poster-row .poster-card-overlay{padding:42px 10px 11px!important;gap:6px!important;background:linear-gradient(180deg,transparent 0%,rgba(4,9,15,.16) 24%,rgba(4,9,15,.88) 100%)!important}
+.poster-row .poster-card-overlay h3{font-size:clamp(11px,.95vw,13px)!important;line-height:1.24!important;font-weight:750!important}
+.poster-row .poster-translator{font-size:10px!important;color:#dce5ef!important}
+.poster-row .poster-label{background:rgba(28,54,79,.94)!important;border-color:rgba(142,175,207,.34)!important;color:#edf4fb!important}
+.poster-row .poster-year-badge{background:rgba(5,10,17,.82)!important;color:#e4d2ac!important}
+.poster-row .favorite-toggle{width:28px!important;height:28px!important;box-shadow:0 3px 10px rgba(0,0,0,.32)!important}
+@media(max-width:700px){.poster-row{grid-auto-columns:clamp(142px,39vw,178px)!important;gap:10px!important}.poster-row .poster-card-overlay{padding:34px 8px 9px!important}.poster-row .poster-card-overlay h3{font-size:11px!important}}
