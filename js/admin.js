@@ -227,7 +227,7 @@
         <label class="full-field">Video File *<input type="file" accept="video/*" data-ep-file required><small>Select the actual episode video. Large files use resumable upload.</small></label>
         <label class="full-field">Thumbnail URL<input type="url" inputmode="url" data-ep-thumbnail placeholder="https://example.com/thumbnail.jpg" value="${esc(values.thumbnail||"")}"></label>
         <label class="full-field">Episode Watch URL<input type="text" inputmode="url" data-ep-watch placeholder="Optional custom watch URL" value="${esc(values.watch||"")}"></label>
-        <label class="full-field">Episode Download URL<input type="url" inputmode="url" data-ep-download placeholder="Optional download URL" value="${esc(values.download||"")}"></label>
+        <label class="full-field">Episode Download URL *<input type="url" inputmode="url" data-ep-download required placeholder="https://example.com/download" value="${esc(values.download||"")}"></label>
         <label class="full-field">Description<textarea rows="2" maxlength="5000" data-ep-description placeholder="Optional episode description">${esc(values.description||"")}</textarea></label>
       </div><p class="bulk-episode-status" data-ep-status>Pending</p>`;
     $("#bulkEpisodeRows").appendChild(wrap);
@@ -253,7 +253,7 @@
       if(!file.type.startsWith("video/"))throw new Error("Episode row "+(index+1)+" must contain a video file.");
       const watch=value("[data-ep-watch]").value.trim(),download=value("[data-ep-download]").value.trim(),thumbnail=value("[data-ep-thumbnail]").value.trim();
       const validUrl=(url,relative=false)=>{if(!url)return true;try{const u=new URL(url,location.href);return ["http:","https:"].includes(u.protocol)&&(relative?url.startsWith("/")||url.startsWith("./")||/^https?:\/\//i.test(url):/^https?:\/\//i.test(url));}catch(_){return false;}};
-      if(!validUrl(watch,true)||!validUrl(download)||!validUrl(thumbnail))throw new Error("Check the URL fields in episode row "+(index+1)+".");
+      if(!download)throw new Error("Add the required Download URL for episode row "+(index+1)+".");if(!validUrl(watch,true)||!validUrl(download)||!validUrl(thumbnail))throw new Error("Check the URL fields in episode row "+(index+1)+".");
       return {row,file,title,season,episodeNo,watch,download,thumbnail,duration:Number(value("[data-ep-duration]").value)||null,description:value("[data-ep-description]").value.trim()};
     });
     button.disabled=true;progress.innerHTML="";
