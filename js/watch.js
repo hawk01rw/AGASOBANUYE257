@@ -210,6 +210,15 @@ $("#commentsList").addEventListener("click",async e=>{const b=e.target.closest("
 $("#seriesEpisodes").addEventListener("click",async e=>{const b=e.target.closest("[data-episode-download]");if(!b)return;const old=b.textContent;b.disabled=true;b.textContent="Preparing…";try{const url=await window.AgasobanuyeDB.getVideoUrl(b.dataset.episodeDownload,true);const a=document.createElement("a");a.href=url;a.download="";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}catch(err){alert(err.message||"Download unavailable")}finally{b.disabled=false;b.textContent=old}});
 $("#watchNowButton").onclick=()=>{$("#watchPlayer").scrollIntoView({behavior:"smooth",block:"center"});const media=$("#watchPlayer video, #watchPlayer iframe");if(media)media.focus?.()};
 $("#watchlistButton").onclick=async()=>{if(!window.AgasobanuyeDB?.configured||!title?.id){alert("Sign in and connect your account to save titles.");return}try{await window.AgasobanuyeDB.toggleWatchlist(title.id,false);$("#watchlistButton").textContent="✓ Saved"}catch(e){alert(e.message||"Please sign in to save titles.")}};
+$("#shareTitleButton").onclick=async()=>{
+ const shareData={title:title?.title||$("#watchTitle").textContent,text:"Watch "+(title?.title||"this title")+" on AGASOBANUYE257",url:location.href};
+ const button=$("#shareTitleButton");
+ try{
+  if(navigator.share)await navigator.share(shareData);
+  else if(navigator.clipboard?.writeText){await navigator.clipboard.writeText(shareData.url);button.textContent="Link copied";setTimeout(()=>{button.textContent="Share";},1800);}
+  else{const field=document.createElement("textarea");field.value=shareData.url;field.style.position="fixed";field.style.opacity="0";document.body.appendChild(field);field.select();document.execCommand("copy");field.remove();button.textContent="Link copied";setTimeout(()=>{button.textContent="Share";},1800);}
+ }catch(error){if(error.name!=="AbortError")alert("Could not share this title. Please copy the page link.");}
+};
 async function init(){
  if(!window.AgasobanuyeDB?.configured){if(title)await showTitle(title);return}
  try{
