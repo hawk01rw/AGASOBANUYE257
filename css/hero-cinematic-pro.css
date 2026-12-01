@@ -144,3 +144,23 @@
 @media(prefers-reduced-motion:reduce){
  .hero-stack-card,.feature-buttons a{animation:none!important;transition:none!important}
 }
+
+/* Keep hero poster cards completely still and non-interactive on hover */
+.hero-poster-stage,
+.hero-cover-stack,
+.hero-stack-card,
+.hero-stack-card img{
+  pointer-events:none!important;
+}
+.hero-stack-card,
+.hero-stack-card:hover,
+.hero-stack-card:not(.is-current):hover,
+.hero-stack-card.is-current{
+  cursor:default!important;
+  transition:none!important;
+  animation:none!important;
+  transform:translate(-50%,-50%) translateX(var(--x)) scale(var(--scale)) rotateY(var(--rotation))!important;
+  filter:brightness(var(--brightness))!important;
+  opacity:var(--opacity)!important;
+}
+.hero-stack-card img{transition:none!important;transform:none!important}
