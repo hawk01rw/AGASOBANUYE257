@@ -105,7 +105,8 @@
     $("#seriesPickerWrap").hidden=!episode;
     $("#seasonWrap").hidden=!episode;
     $("#episodeWrap").hidden=!episode;
-    $("#videoUploadWrap").hidden=type==="series";
+    $("#playbackFields").hidden=type!=="movie";
+    $("#moviePartsSection").hidden=type!=="movie";
     $("#durationWrap").hidden=type==="series";
     $("#artworkFields").hidden=episode;
     $("#editorHeading").textContent=state.editing?"Edit "+type:"Add "+(type==="episode"?"episode":type==="series"?"new series":"new movie");
@@ -643,6 +644,7 @@
   }
   imagePreview($("#posterFile"),$("#posterPreview"),$("#posterStatus"),$("#posterUrl"));
   imagePreview($("#backdropFile"),$("#backdropPreview"),$("#backdropStatus"),$("#backdropUrl"));
+  imagePreview($("#thumbnailFile"),$("#thumbnailPreview"),$("#thumbnailStatus"),$("#thumbnailUrl"));
 
   $("#vipGrantForm").addEventListener("submit",async e=>{
     e.preventDefault();const button=$("#vipGrantButton");button.disabled=true;
