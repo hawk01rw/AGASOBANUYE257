@@ -525,7 +525,7 @@
   $("#addMovieButton").addEventListener("click",()=>{resetEditor();$("#contentType").value="movie";updateTypeFields();openEditor();});
   $("#addSeriesButton").addEventListener("click",()=>{resetEditor();$("#contentType").value="series";updateTypeFields();showView("movies");openEditor();});
   $("#addEpisodeButton").addEventListener("click",()=>{if(!state.selectedSeries)return;resetEditor();$("#contentType").value="episode";updateTypeFields();$("#seriesPicker").value=state.selectedSeries.id;showView("movies");openEditor();});
-  $("#bulkSeriesEpisodes").addEventListener("click",()=>{if(!state.selectedSeries)return;showView("bulk");$("#bulkType").value="episode";$("#bulkSeriesWrap").hidden=false;$("#bulkSeasonWrap").hidden=false;$("#bulkSeriesPicker").value=state.selectedSeries.id;});
+  $("#bulkSeriesEpisodes").addEventListener("click",()=>{if(!state.selectedSeries)return;showView("bulk");$("#bulkType").value="episode";$("#bulkSeriesPicker").value=state.selectedSeries.id;setBulkUploadMode();});
   $("#bulkType").addEventListener("change",setBulkUploadMode);
   $("#addBulkEpisodeRow")?.addEventListener("click",()=>createBulkEpisodeRow({episodeNo:$("#bulkEpisodeRows").children.length+1}));
   $("#bulkEpisodeRows")?.addEventListener("click",e=>{const button=e.target.closest("[data-remove-bulk-episode]");if(!button)return;const row=button.closest("[data-bulk-episode-row]");if(row)row.remove();Array.from($("#bulkEpisodeRows").children).forEach((item,index)=>{const title=item.querySelector(".bulk-episode-row-head strong");if(title)title.textContent="Episode "+(index+1);});});
