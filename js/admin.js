@@ -328,17 +328,45 @@
     msg($("#bulkMessage"),"Bulk upload finished: "+done+" successful, "+failed+" failed.",failed>0);button.disabled=false;
   }
 
+
+  function addMovieDownloadRow(item={}){
+    const wrap=document.createElement("div");wrap.className="admin-dynamic-row movie-download-row";
+    wrap.innerHTML='<div class="admin-dynamic-row-head"><strong>Download option</strong><button type="button" class="admin-button danger" data-remove-dynamic>Remove</button></div><div class="admin-dynamic-fields"><label>Button label<input type="text" maxlength="80" data-download-label placeholder="e.g. 1080p · Server 1" value="'+esc(item.label||"")+'"></label><label>Download URL *<input type="url" data-download-url required placeholder="https://..." value="'+esc(item.url||"")+'"></label></div>';
+    $("#movieDownloadRows").appendChild(wrap);return wrap;
+  }
+  function addMoviePartRow(item={}){
+    const count=$("#moviePartRows").querySelectorAll(".movie-part-row").length;
+    if(count>=5){msg($("#saveMessage"),"A movie can have a maximum of 5 parts.",true);return null;}
+    const label=item.part_label||("Part "+String.fromCharCode(65+count));
+    const wrap=document.createElement("div");wrap.className="admin-dynamic-row movie-part-row";
+    wrap.innerHTML='<div class="admin-dynamic-row-head"><strong>'+esc(label)+'</strong><button type="button" class="admin-button danger" data-remove-dynamic>Remove</button></div><div class="admin-dynamic-fields"><label>Part name<input type="text" maxlength="40" data-part-label value="'+esc(label)+'"></label><label>Part Watch URL<input type="text" inputmode="url" data-part-watch placeholder="https://... or /watch.html" value="'+esc(item.watch_url||"")+'"></label><label>Part Download URL<input type="url" data-part-download placeholder="https://..." value="'+esc(item.download_url||"")+'"></label><label class="part-video-field">Part Video File (Optional)<input type="file" accept="video/*" data-part-file><small>'+(item.video_path?"Existing uploaded video will be kept unless replaced.":"Optional if a Watch URL is provided.")+'</small></label></div><input type="hidden" data-existing-video value="'+esc(item.video_path||"")+'">';
+    $("#moviePartRows").appendChild(wrap);return wrap;
+  }
+  function resetMovieLinkRows(){
+    $("#movieDownloadRows").innerHTML='<p class="admin-empty-row">No additional download links added yet.</p>';
+    $("#moviePartRows").innerHTML='<p class="admin-empty-row">No movie parts added. Add at least one complete part if the main Movie Watch URL is empty.</p>';
+  }
+  async function loadMovieLinkRows(movieId){
+    resetMovieLinkRows();if(!movieId)return;
+    const results=await Promise.all([
+      db().from("movie_download_links").select("id,label,url,sort_order").eq("movie_id",movieId).order("sort_order",{ascending:true}),
+      db().from("movie_parts").select("id,part_label,video_path,watch_url,download_url,sort_order").eq("movie_id",movieId).order("sort_order",{ascending:true})
+    ]);
+    if(results[0].error)throw results[0].error;if(results[1].error)throw results[1].error;
+    if(results[0].data&&results[0].data.length){$("#movieDownloadRows").innerHTML="";results[0].data.forEach(addMovieDownloadRow);}
+    if(results[1].data&&results[1].data.length){$("#moviePartRows").innerHTML="";results[1].data.forEach(addMoviePartRow);}
+  }
   function resetEditor() {
     state.editing=null;$("#contentForm").reset();$("#contentId").value="";$("#contentTmdbId").value="";$("#contentTmdbVoteAverage").value="";$("#contentTmdbVoteCount").value="";$("#contentTmdbMetadata").value="";state.tmdbMetadata=null;$("#contentType").value="movie";$("#contentLanguage").value="Kinyarwanda";
-    $("#posterPreview").hidden=true;$("#backdropPreview").hidden=true;$("#posterUrl").value="";$("#backdropUrl").value="";
+    $("#posterPreview").hidden=true;$("#backdropPreview").hidden=true;$("#thumbnailPreview").hidden=true;$("#posterUrl").value="";$("#backdropUrl").value="";$("#thumbnailUrl").value="";$("#posterFile").value="";$("#backdropFile").value="";$("#thumbnailFile").value="";$("#videoFiles").value="";resetMovieLinkRows();
     $("#posterStatus").textContent="Upload an image or paste a direct image URL.";
-    $("#backdropStatus").textContent="Upload a wide image or paste a direct image URL."
+    $("#backdropStatus").textContent="Upload a wide image or paste a direct image URL.";$("#thumbnailStatus").textContent="Optional card thumbnail.";$("#videoStatus").textContent="Optional. Upload a movie video now, or add a Watch URL later."
     $("#videoStatus").textContent="Choose your authorized video. It will be uploaded to the private Supabase movie-videos bucket.";
     $("#saveContentButton").textContent="Save content";$("#editorHeading").textContent="Add new content";
     updateTypeFields();
   }
 
-  function editContent(id) {
+  async function editContent(id) {
     const m=state.catalogue.find(x=>x.id===id);if(!m)return;
     state.editing=m;$("#contentId").value=m.id;$("#contentTmdbId").value=m.tmdb_id||"";$("#contentTmdbVoteAverage").value=m.tmdb_vote_average??"";$("#contentTmdbVoteCount").value=m.tmdb_vote_count??"";$("#contentTmdbMetadata").value=JSON.stringify(m.tmdb_metadata||{});state.tmdbMetadata=m.tmdb_metadata||null;$("#contentType").value=m.content_type||"movie";
     $("#contentTitle").value=m.title||"";$("#contentSlug").value=m.slug||"";
@@ -350,8 +378,8 @@
     
     updateTypeFields();if(m.series_id)$("#seriesPicker").value=m.series_id;
     $("#videoStatus").textContent=m.video_path?"Current video: "+m.video_path+" (choose a file only to replace it).":"No video uploaded yet.";
-    $("#posterUrl").value=m.poster_url||m.thumbnail_url||"";if(m.poster_url||m.thumbnail_url){$("#posterPreview").src=m.poster_url||m.thumbnail_url;$("#posterPreview").hidden=false;$("#posterStatus").textContent="Current poster loaded. Upload a file or change the URL to replace it.";}
-    $("#backdropUrl").value=m.backdrop_url||"";if(m.backdrop_url){$("#backdropPreview").src=m.backdrop_url;$("#backdropPreview").hidden=false;$("#backdropStatus").textContent="Current backdrop loaded. Upload a file or change the URL to replace it.";}
+    $("#posterUrl").value=m.poster_url||"";if(m.poster_url){$("#posterPreview").src=m.poster_url;$("#posterPreview").hidden=false;$("#posterStatus").textContent="Current poster loaded.";}
+    $("#backdropUrl").value=m.backdrop_url||"";if(m.backdrop_url){$("#backdropPreview").src=m.backdrop_url;$("#backdropPreview").hidden=false;$("#backdropStatus").textContent="Current backdrop loaded.";}$("#thumbnailUrl").value=m.thumbnail_url||"";if(m.thumbnail_url){$("#thumbnailPreview").src=m.thumbnail_url;$("#thumbnailPreview").hidden=false;$("#thumbnailStatus").textContent="Current thumbnail loaded.";}$("#videoStatus").textContent=m.video_path?"Current main video: "+m.video_path+" (select a file to replace it).":"No main video file uploaded.";loadMovieLinkRows(m.id).catch(error=>msg($("#saveMessage"),"Could not load existing links or parts: "+error.message,true));
     $("#saveContentButton").textContent="Save changes";$("#editorHeading").textContent="Edit "+(m.content_type||"movie");
     openEditor();
   }
@@ -423,68 +451,88 @@
     return path;
   }
 
-  async function saveContent(e) {
+
+  async function saveContent(e){
     e.preventDefault();const button=$("#saveContentButton");button.disabled=true;msg($("#saveMessage"),"Saving your content...");
-    try {
+    try{
       const type=$("#contentType").value,title=$("#contentTitle").value.trim(),slug=slugify($("#contentSlug").value||title);
-      if(!title||!slug)throw new Error("Enter a title and valid URL slug.");
+      if(!title||!slug)throw new Error("Enter a title.");
+      $("#contentSlug").value=slug;
       const duplicate=findDuplicateTitle(title,state.editing?.id||null);
-      if(duplicate)throw new Error("This name is already used by \""+duplicate.title+"\". Choose a different title.");
+      if(duplicate)throw new Error('This name is already used by "'+duplicate.title+'". Choose a different title.');
       const seriesId=type==="episode"?$("#seriesPicker").value:null;
       if(type==="episode"&&!seriesId)throw new Error("Choose the series this episode belongs to.");
       if(type==="episode"&&(!Number($("#seasonNumber").value)||!Number($("#episodeNumber").value)))throw new Error("Enter both season and episode numbers.");
-      const videoFiles=type==="series"?[]:Array.from($("#videoFiles").files||[]);
-      if(videoFiles.length>26)throw new Error("A movie can have up to 26 parts (A–Z).");
-      if(videoFiles.length>1&&type!=="movie")throw new Error("Multi-part uploads are for movies. Upload series episodes separately.");
-      if(videoFiles.some(file=>!file.type.startsWith("video/")))throw new Error("Choose valid video files only.");
-      const posterFile=$("#posterFile").files[0],backdropFile=$("#backdropFile").files[0],posterUrl=$("#posterUrl").value.trim(),backdropUrl=$("#backdropUrl").value.trim();
-      const validImageUrl=value=>{if(!value)return true;try{const u=new URL(value);return u.protocol==="https:"||u.protocol==="http:";}catch(_){return false;}};
-       const watchUrl=$("#contentWatchUrl").value.trim();
-       const validWatchUrl=value=>{if(!value)return true;try{const u=new URL(value,location.href);return (u.protocol==="https:"||u.protocol==="http:")&&(value.startsWith("/")||value.startsWith("./")||/^https?:\/\//i.test(value));}catch(_){return false;}};
-       if(!validWatchUrl(watchUrl))throw new Error("Enter a valid http://, https:// or same-site relative Watch URL.");
-      if(!validImageUrl(posterUrl)||!validImageUrl(backdropUrl))throw new Error("Enter a valid http:// or https:// image URL.");
+      const videoFiles=type==="movie"?Array.from($("#videoFiles").files||[]):[];
+      if(videoFiles.length>1)throw new Error("Upload one main movie video here. Use Movie Parts to add up to 5 separate parts.");
+      if(videoFiles.some(file=>!file.type.startsWith("video/")))throw new Error("Choose a valid video file.");
+      const partRows=type==="movie"?Array.from($("#moviePartRows").querySelectorAll(".movie-part-row")):[];
+      if(partRows.length>5)throw new Error("A movie can have a maximum of 5 parts.");
+      const validUrl=(value,relative=false)=>{
+        if(!value)return true;
+        try{const u=new URL(value,location.href);const web=u.protocol==="http:"||u.protocol==="https:";
+          const absolute=value.startsWith("http://")||value.startsWith("https://");
+          return web&&(relative?(value.startsWith("/")||value.startsWith("./")||absolute):absolute);
+        }catch(_){return false;}
+      };
+      const parts=partRows.map((row,index)=>{
+        const get=s=>row.querySelector(s),label=get("[data-part-label]").value.trim()||("Part "+String.fromCharCode(65+index));
+        const watch=get("[data-part-watch]").value.trim(),download=get("[data-part-download]").value.trim(),file=get("[data-part-file]").files[0]||null,existing=get("[data-existing-video]").value||null;
+        if(!watch&&!file&&!existing)throw new Error(label+" needs a Watch URL or video file.");
+        if(!validUrl(watch,true)||!validUrl(download))throw new Error("Check the Watch or Download URL for "+label+".");
+        if(file&&!file.type.startsWith("video/"))throw new Error("Choose a valid video file for "+label+".");
+        return {label,watch,download,file,video_path:existing,sort_order:index+1};
+      });
+      const downloadRows=type==="movie"?Array.from($("#movieDownloadRows").querySelectorAll(".movie-download-row")):[];
+      const downloads=downloadRows.map((row,index)=>({label:row.querySelector("[data-download-label]").value.trim()||("Download "+(index+1)),url:row.querySelector("[data-download-url]").value.trim(),sort_order:index+1}));
+      for(let i=0;i<downloads.length;i++){if(!validUrl(downloads[i].url))throw new Error("Enter a valid URL for additional download "+(i+1)+".");}
+      const posterFile=$("#posterFile").files[0],backdropFile=$("#backdropFile").files[0],thumbnailFile=$("#thumbnailFile").files[0];
+      const posterUrl=$("#posterUrl").value.trim(),backdropUrl=$("#backdropUrl").value.trim(),thumbnailUrl=$("#thumbnailUrl").value.trim();
+      const watchUrl=$("#contentWatchUrl").value.trim(),downloadUrl=$("#contentDownloadUrl").value.trim();
+      if(!validUrl(posterUrl)||!validUrl(backdropUrl)||!validUrl(thumbnailUrl)||!validUrl(downloadUrl))throw new Error("Enter valid http:// or https:// URLs.");
+      if(!validUrl(watchUrl,true))throw new Error("Enter a valid http://, https:// or same-site relative Watch URL.");
       const poster=await uploadArtwork(posterFile,posterUrl,"/agasobanuye257/posters",$("#posterStatus"),state.editing?.poster_url,state.editing?.imagekit_file_id,slug+"-poster");
       const backdrop=await uploadArtwork(backdropFile,backdropUrl,"/agasobanuye257/backdrops",$("#backdropStatus"),state.editing?.backdrop_url,state.editing?.backdrop_imagekit_file_id,slug+"-backdrop");
-      const video=videoFiles.length===1?await uploadVideo(videoFiles[0],type,slug):null;
+      const thumbnail=await uploadArtwork(thumbnailFile,thumbnailUrl,"/agasobanuye257/thumbnails",$("#thumbnailStatus"),state.editing?.thumbnail_url,null,slug+"-thumbnail");
+      const video=videoFiles.length?await uploadVideo(videoFiles[0],"movie",slug):null;
       const record={
         title,slug,content_type:type,tmdb_id:$("#contentTmdbId").value?Number($("#contentTmdbId").value):null,
         tmdb_vote_average:$("#contentTmdbVoteAverage").value?Number($("#contentTmdbVoteAverage").value):null,
         tmdb_vote_count:$("#contentTmdbVoteCount").value?Number($("#contentTmdbVoteCount").value):null,
         tmdb_metadata:$("#contentTmdbMetadata").value?JSON.parse($("#contentTmdbMetadata").value):{},
         synopsis:$("#contentSynopsis").value.trim(),genre:$("#contentGenre").value,
-        release_year:$("#contentYear").value?Number($("#contentYear").value):null,
-        release_date:$("#contentReleaseDate").value||null,production_country:$("#contentCountry").value.trim()||null,
-        translator:$("#contentTranslator").value.trim()||null,quality:$("#contentQuality").value||null,
-        language:$("#contentLanguage").value.trim()||"Kinyarwanda",
+        release_year:$("#contentYear").value?Number($("#contentYear").value):null,release_date:$("#contentReleaseDate").value||null,
+        production_country:$("#contentCountry").value.trim()||null,translator:$("#contentTranslator").value.trim()||null,
+        quality:$("#contentQuality").value||null,language:$("#contentLanguage").value.trim()||"Kinyarwanda",
         duration_minutes:type==="series"||!$("#contentDuration").value?null:Number($("#contentDuration").value),
-        trailer_url:$("#contentTrailer").value.trim()||null,watch_url:watchUrl||null,download_url:$("#contentDownloadUrl").value.trim()||null,
-        featured:false,published:true,
-        series_id:seriesId,season_number:type==="episode"?Number($("#seasonNumber").value):null,
+        trailer_url:$("#contentTrailer").value.trim()||null,watch_url:watchUrl||null,download_url:downloadUrl||null,
+        featured:false,published:true,series_id:seriesId,season_number:type==="episode"?Number($("#seasonNumber").value):null,
         episode_number:type==="episode"?Number($("#episodeNumber").value):null,episode_title:type==="episode"?title:null
       };
       if(poster){record.poster_url=poster.url;record.imagekit_file_id=poster.fileId;}else if(state.editing?.poster_url){record.poster_url=state.editing.poster_url;record.imagekit_file_id=state.editing.imagekit_file_id||null;}else{record.poster_url=null;record.imagekit_file_id=null;}
       if(backdrop){record.backdrop_url=backdrop.url;record.backdrop_imagekit_file_id=backdrop.fileId;}else if(state.editing?.backdrop_url){record.backdrop_url=state.editing.backdrop_url;record.backdrop_imagekit_file_id=state.editing.backdrop_imagekit_file_id||null;}else{record.backdrop_url=null;record.backdrop_imagekit_file_id=null;}
-      record.thumbnail_url=record.poster_url||state.editing?.thumbnail_url||null;
-      if(video)record.video_path=video;else if(videoFiles.length>1)record.video_path=null;else if(state.editing?.video_path)record.video_path=state.editing.video_path;
+      record.thumbnail_url=thumbnail?.url||poster?.url||record.poster_url||state.editing?.thumbnail_url||null;
+      if(video)record.video_path=video;else if(state.editing?.video_path)record.video_path=state.editing.video_path;
       let savedId=state.editing?.id||null;
-      if(state.editing){const {error}=await db().from("movies").update(record).eq("id",savedId);if(error)throw error;}
-      else{record.created_by=state.session.user.id;const {data,error}=await db().from("movies").insert(record).select("id").single();if(error)throw error;savedId=data.id;}
-      if(videoFiles.length>1){
-        const uploaded=[];
-        for(let i=0;i<videoFiles.length;i++){
-          const label=String.fromCharCode(65+i),file=videoFiles[i];
-          $("#videoStatus").textContent="Uploading Part "+label+" ("+(i+1)+"/"+videoFiles.length+")…";
-          const path=await uploadVideo(file,"movie",slug+"-part-"+label.toLowerCase());
-          uploaded.push({movie_id:savedId,part_label:"Part "+label,video_path:path,sort_order:i+1});
+      if(state.editing){const result=await db().from("movies").update(record).eq("id",savedId);if(result.error)throw result.error;}
+      else{record.created_by=state.session.user.id;const result=await db().from("movies").insert(record).select("id").single();if(result.error)throw result.error;savedId=result.data.id;}
+      if(type==="movie"){
+        const prepared=[];
+        for(let i=0;i<parts.length;i++){
+          const part=parts[i];let path=part.video_path;
+          if(part.file){$("#saveMessage").textContent="Uploading "+part.label+" ("+(i+1)+"/"+parts.length+")…";path=await uploadVideo(part.file,"movie",slug+"-"+slugify(part.label));}
+          prepared.push({movie_id:savedId,part_label:part.label,video_path:path||null,watch_url:part.watch||null,download_url:part.download||null,sort_order:part.sort_order});
         }
-        const {error:removeError}=await db().from("movie_parts").delete().eq("movie_id",savedId);if(removeError)throw removeError;
-        const {error:partsError}=await db().from("movie_parts").insert(uploaded);if(partsError)throw partsError;
-        $("#videoStatus").textContent=uploaded.length+" parts uploaded successfully.";
-      }else if(videoFiles.length===1){const {error}=await db().from("movie_parts").delete().eq("movie_id",savedId);if(error)throw error;}
+        let result=await db().from("movie_parts").delete().eq("movie_id",savedId);if(result.error)throw result.error;
+        if(prepared.length){result=await db().from("movie_parts").insert(prepared);if(result.error)throw result.error;}
+        result=await db().from("movie_download_links").delete().eq("movie_id",savedId);if(result.error)throw result.error;
+        if(downloads.length){result=await db().from("movie_download_links").insert(downloads.map(x=>({movie_id:savedId,label:x.label,url:x.url,sort_order:x.sort_order})));if(result.error)throw result.error;}
+      }
       await loadCatalogue();resetEditor();msg($("#saveMessage"),"Content saved successfully.");
     }catch(error){msg($("#saveMessage"),error.message||"Could not save content.",true);}
     finally{button.disabled=false;}
   }
+
   async function deleteContent(id) {
     const m=state.catalogue.find(x=>x.id===id);if(!m)return;
     const prompt=m.content_type==="series"?"Delete this series and all its episodes? This cannot be undone.":"Delete this content? This cannot be undone.";
@@ -563,6 +611,10 @@
   $("#tmdbSearchResults").addEventListener("click",e=>{const b=e.target.closest("[data-tmdb-select]");if(b){b.disabled=true;b.textContent="Loading…";chooseTmdbResult(b.dataset.tmdbSelect).catch(err=>msg($("#tmdbSearchMessage"),err.message||"Could not load details.",true));}});
   $("#contentForm").addEventListener("submit",saveContent);
   $("#contentType").addEventListener("change",updateTypeFields);
+  $("#addMovieDownload").addEventListener("click",()=>{if(!$("#movieDownloadRows").querySelector(".movie-download-row"))$("#movieDownloadRows").innerHTML="";addMovieDownloadRow();});
+  $("#addMoviePart").addEventListener("click",()=>{if(!$("#moviePartRows").querySelector(".movie-part-row"))$("#moviePartRows").innerHTML="";addMoviePartRow();});
+  $("#movieDownloadRows").addEventListener("click",e=>{const b=e.target.closest("[data-remove-dynamic]");if(!b)return;b.closest(".movie-download-row").remove();if(!$("#movieDownloadRows").children.length)$("#movieDownloadRows").innerHTML='<p class="admin-empty-row">No additional download links added yet.</p>';});
+  $("#moviePartRows").addEventListener("click",e=>{const b=e.target.closest("[data-remove-dynamic]");if(!b)return;b.closest(".movie-part-row").remove();if(!$("#moviePartRows").querySelector(".movie-part-row"))$("#moviePartRows").innerHTML='<p class="admin-empty-row">No movie parts added. Add at least one complete part if the main Movie Watch URL is empty.</p>';});
   $("#videoFiles").addEventListener("change",()=>{
     const files=Array.from($("#videoFiles").files||[]),preview=$("#moviePartsPreview"),status=$("#videoStatus");
     if(files.length>26){status.textContent="You can select up to 26 files (Part A–Z).";$("#videoFiles").value="";preview.innerHTML='<span class="parts-empty">Selection cleared: maximum is 26 parts.</span>';return;}
