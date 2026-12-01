@@ -33,3 +33,9 @@ body:has(.watch-main) .watch-main{width:calc(100% - (var(--aga-page-gutter)*2))!
   :root{--aga-page-gutter:10px}
   .catalog-grid,.member-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
 }
+
+/* Home shelves and hero extend close to both viewport edges */
+body:has(.poster-row) main{width:calc(100% - clamp(10px,1.1vw,18px))!important;max-width:none!important;margin-left:auto!important;margin-right:auto!important}
+body:has(.poster-row) .feature-hero,body:has(.poster-row) .cineva-section{width:100%!important;max-width:none!important}
+body:has(.poster-row) .cineva-section{padding-left:clamp(5px,.55vw,9px)!important;padding-right:clamp(5px,.55vw,9px)!important}
+body:has(.poster-row) .poster-row{width:100%!important}
