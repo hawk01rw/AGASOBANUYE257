@@ -179,7 +179,7 @@ body.admin-page .pro-main .pro-card{min-width:0}
 /* Screenshot-matched Add New Movie layout */
 .pro-upload-form .movie-details-section .form-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 .pro-upload-form .movie-details-section .form-grid label:first-child{grid-column:1/-1}
-.pro-upload-form .artwork-grid-three{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:12px!important}
+.pro-upload-form .artwork-grid-three{grid-template-columns:1fr!important;gap:12px!important}
 .pro-upload-form .artwork-grid-three .upload-card{display:flex;flex-direction:column;gap:9px;padding:13px!important}
 .pro-upload-form .device-upload-title{display:block;padding:13px 10px;border:1px dashed rgba(160,122,220,.45);border-radius:10px;background:rgba(92,48,145,.12);color:#eee2ff;font-size:11px;font-weight:700}
 .pro-upload-form .artwork-grid-three input[type=file]{min-height:38px!important;padding:5px!important}
