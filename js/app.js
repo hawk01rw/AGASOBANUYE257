@@ -304,8 +304,9 @@ renderRows();
 renderFeature();
 // Auto-rotate featured titles like a streaming-service hero carousel.
 window.setInterval(() => {
-  const hero = $("#featureHero");
-  if (!hero || featurePaused || document.hidden || hero.matches(":hover") || hero.contains(document.activeElement)) return;
+  // Keep autoplay running even while the pointer is over the hero.
+  // Only an explicit Pause button or a hidden browser tab stops rotation.
+  if (featurePaused || document.hidden) return;
   advanceFeature(1);
 }, 4000);
 window.addEventListener("hashchange", () => {
