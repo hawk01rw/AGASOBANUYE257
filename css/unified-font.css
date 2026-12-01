@@ -5,3 +5,26 @@ html,body,body *,body *::before,body *::after,
 html body :where(input,textarea,select,button,option,optgroup){
   font-family:var(--aga-font-family)!important;
 }
+
+/* Final typography authority: Playfair Display on every visible text surface,
+   including brand/header labels, navigation, buttons, forms and admin UI. */
+html body *:not(svg):not(path):not(use):not(symbol){
+  font-family:"Playfair Display",Georgia,serif!important;
+}
+html body input::placeholder,
+html body textarea::placeholder{
+  font-family:"Playfair Display",Georgia,serif!important;
+}
+html body .cineva-brand b,
+html body .pro-brand b,
+html body .watch-brand b,
+html body .member-brand b,
+html body .premium-header *,
+html body .top-links *,
+html body .admin-page *,
+html body .admin-page input,
+html body .admin-page select,
+html body .admin-page textarea,
+html body .admin-page button{
+  font-family:"Playfair Display",Georgia,serif!important;
+}
