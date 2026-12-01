@@ -1,0 +1,35 @@
+/* AGASOBANUYE257 — full-viewport responsive layout system
+   Uses the available screen width while keeping safe, consistent gutters. */
+:root{--aga-content:100%;--aga-page-gutter:clamp(12px,1.35vw,24px)}
+html,body{width:100%;max-width:100%;overflow-x:clip}
+body{margin:0!important}
+body>main,main,.catalog-main,.member-main,.watch-main,.pro-main{
+  width:calc(100% - (var(--aga-page-gutter)*2))!important;
+  max-width:none!important;
+  margin-left:auto!important;margin-right:auto!important;
+  box-sizing:border-box!important;
+}
+.feature-hero,.cineva-section,.catalog-section,.member-section,.catalog-main,.member-main,.watch-main,.agas-footer-inner,.cineva-footer .footer-main,.cineva-footer .footer-bottom{
+  max-width:none!important;
+}
+.feature-hero{width:calc(100% - (var(--aga-page-gutter)*2))!important}
+.cineva-section,.catalog-section,.member-section{width:calc(100% - (var(--aga-page-gutter)*2))!important}
+.catalog-main,.member-main{padding-left:0!important;padding-right:0!important}
+.catalog-grid,.member-grid{width:100%;grid-template-columns:repeat(auto-fill,minmax(min(100%,155px),1fr))}
+.watch-main{padding-left:0!important;padding-right:0!important}
+.watch-layout{grid-template-columns:minmax(0,1fr) minmax(240px,22vw)!important;gap:clamp(14px,1.7vw,26px)!important}
+.watch-player,.watch-title-block,.series-episode-strip{max-width:none!important;width:100%!important}
+.watch-player{margin-left:0!important;margin-right:0!important}
+.watch-title-block,.series-episode-strip{margin-left:0!important;margin-right:0!important}
+.watch-player-section{min-width:0!important}
+.watch-sidebar{min-width:0}
+.pro-main{padding-left:clamp(12px,1.5vw,26px)!important;padding-right:clamp(12px,1.5vw,26px)!important}
+.agas-footer-inner{width:calc(100% - (var(--aga-page-gutter)*2))!important}
+@media(max-width:900px){
+  .watch-layout{grid-template-columns:minmax(0,1fr)!important}
+  .watch-sidebar{width:100%!important}
+}
+@media(max-width:600px){
+  :root{--aga-page-gutter:10px}
+  .catalog-grid,.member-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+}
