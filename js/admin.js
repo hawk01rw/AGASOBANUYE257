@@ -340,7 +340,7 @@
     if(count>=5){msg($("#saveMessage"),"A movie can have a maximum of 5 parts.",true);return null;}
     const label=item.part_label||("Part "+String.fromCharCode(65+count));
     const wrap=document.createElement("div");wrap.className="admin-dynamic-row movie-part-row";
-    wrap.innerHTML='<div class="admin-dynamic-row-head"><strong>'+esc(label)+'</strong><button type="button" class="admin-button danger" data-remove-dynamic>Remove</button></div><div class="admin-dynamic-fields"><label>Part name<input type="text" maxlength="40" data-part-label value="'+esc(label)+'"></label><label>Part Watch URL<input type="text" inputmode="url" data-part-watch placeholder="https://... or /watch.html" value="'+esc(item.watch_url||"")+'"></label><label>Part Download URL<input type="url" data-part-download placeholder="https://..." value="'+esc(item.download_url||"")+'"></label><label class="part-video-field">Part Video File (Optional)<input type="file" accept="video/*" data-part-file><small>'+(item.video_path?"Existing uploaded video will be kept unless replaced.":"Optional if a Watch URL is provided.")+'</small></label></div><input type="hidden" data-existing-video value="'+esc(item.video_path||"")+'">';
+    wrap.innerHTML='<div class="admin-dynamic-row-head"><strong>'+esc(label)+'</strong><button type="button" class="admin-button danger" data-remove-dynamic>Remove</button></div><div class="admin-dynamic-fields"><label>Part name<input type="text" maxlength="40" data-part-label value="'+esc(label)+'"></label><label>Part Watch URL<input type="text" inputmode="url" data-part-watch placeholder="https://... or /watch.html" value="'+esc(item.watch_url||"")+'"></label><label>Part Download URL<input type="url" data-part-download placeholder="https://..." value="'+esc(item.download_url||"")+'"></label><label class="part-video-field">Part Video File (Optional)<input type="file" accept="video/*" data-part-file><small>'+(item.video_path?"Existing uploaded video will be kept unless replaced.":"Optional. A part can be saved with only its Download URL.")+'</small></label></div><input type="hidden" data-existing-video value="'+esc(item.video_path||"")+'">';
     $("#moviePartRows").appendChild(wrap);return wrap;
   }
   function resetMovieLinkRows(){
@@ -479,7 +479,7 @@
       const parts=partRows.map((row,index)=>{
         const get=s=>row.querySelector(s),label=get("[data-part-label]").value.trim()||("Part "+String.fromCharCode(65+index));
         const watch=get("[data-part-watch]").value.trim(),download=get("[data-part-download]").value.trim(),file=get("[data-part-file]").files[0]||null,existing=get("[data-existing-video]").value||null;
-        if(!watch&&!file&&!existing)throw new Error(label+" needs a Watch URL or video file.");
+        // Watch URL and video file are both optional; a part may be download-only.
         if(!validUrl(watch,true)||!validUrl(download))throw new Error("Check the Watch or Download URL for "+label+".");
         if(file&&!file.type.startsWith("video/"))throw new Error("Choose a valid video file for "+label+".");
         return {label,watch,download,file,video_path:existing,sort_order:index+1};
