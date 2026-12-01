@@ -100,3 +100,11 @@ drop policy if exists "Admins view newsletter subscribers" on public.newsletter_
 create policy "Admins view newsletter subscribers"
   on public.newsletter_subscribers for select to authenticated
   using (public.is_site_admin());
+
+-- Explicit API privileges; row-level security remains the access-control boundary.
+grant select on public.movie_parts to anon, authenticated;
+grant insert, update, delete on public.movie_parts to authenticated;
+grant select on public.movie_download_links to anon, authenticated;
+grant insert, update, delete on public.movie_download_links to authenticated;
+grant insert on public.newsletter_subscribers to anon, authenticated;
+grant select on public.newsletter_subscribers to authenticated;
