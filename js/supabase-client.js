@@ -86,5 +86,18 @@
     },
     async removeComment(commentId){if(!client)throw new Error("Supabase is not configured yet.");const {error}=await client.from("comments").delete().eq("id",commentId);if(error)throw error;}
   };
+  api.subscribeToCatalogueChanges=function(onChange){
+    if(!client||typeof onChange!=="function")return()=>{};
+    const channel=client.channel("agasobanuye-public-catalogue")
+      .on("postgres_changes",{event:"*",schema:"public",table:"movies"},payload=>{
+        moviesCache=null;
+        moviesCacheAt=0;
+        onChange(payload);
+      })
+      .subscribe(status=>{
+        if(status==="CHANNEL_ERROR"||status==="TIMED_OUT")console.warn("Live catalogue updates are temporarily unavailable; periodic refresh remains active.");
+      });
+    return()=>{client.removeChannel(channel).catch(error=>console.warn("Realtime cleanup:",error));};
+  };
   window.AgasobanuyeDB=api;
 })();
