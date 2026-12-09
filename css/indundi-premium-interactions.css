@@ -57,3 +57,11 @@
 
 .poster-access-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:4px 7px;border:1px solid rgba(119,59,255,.45);border-radius:999px;background:rgba(12,10,28,.9);color:#c6b5ff;font-size:9px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.3)}
 .poster-top-badges{gap:5px;flex-wrap:wrap}
+
+
+/* Consistent tactile response for every public and admin form. */
+body form:not(.search-form){perspective:1050px}
+body form:not(.search-form) :is(input,textarea,select){transition:transform .22s cubic-bezier(.2,.8,.2,1),box-shadow .22s,border-color .22s}
+body form:not(.search-form) :is(input,textarea,select):focus-visible{transform:translateY(-2px) translateZ(4px);box-shadow:0 0 0 3px rgba(101,230,208,.12),0 9px 22px rgba(0,0,0,.2);border-color:#65e6d0}
+body form:not(.search-form) button{transition:transform .22s cubic-bezier(.2,.8,.2,1),filter .22s,box-shadow .22s}
+body form:not(.search-form) button:active{transform:translateY(1px) scale(.99)}
