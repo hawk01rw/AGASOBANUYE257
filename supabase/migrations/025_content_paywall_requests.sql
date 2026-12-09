@@ -12,6 +12,7 @@ create table if not exists public.content_purchase_requests(
  user_id uuid not null references auth.users(id) on delete cascade,
  content_id uuid not null references public.movies(id) on delete cascade,
  content_title text not null,
+ customer_email text,
  price_amount numeric(12,2) not null check(price_amount>=0),
  price_currency text not null default 'BIF',
  payment_method text not null default 'whatsapp_manual',
