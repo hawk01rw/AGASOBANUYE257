@@ -13,9 +13,9 @@
       if(!force&&moviesCache&&now-moviesCacheAt<30000)return moviesCache;
       if(moviesRequest)return moviesRequest;
       moviesRequest=(async()=>{
-        const {data,error}=await client.from("public_catalogue").select(MOVIE_FIELDS).neq("content_type","episode").order("featured",{ascending:false}).order("created_at",{ascending:false});
+        const {data,error}=await client.rpc("get_public_catalogue");
         if(error)throw error;
-        moviesCache=(data||[]).map(mapMovie);
+        moviesCache=(data||[]).filter(row=>row.content_type!=="episode").map(mapMovie).sort((a,b)=>Number(b.featured)-Number(a.featured)||String(b.createdAt).localeCompare(String(a.createdAt)));
         const seriesIds=moviesCache.filter(item=>item.type==="series").map(item=>item.id);
         if(seriesIds.length){
           const {data:episodeRows,error:episodeError}=await client.from("movies").select("series_id,created_at").eq("published",true).eq("content_type","episode").in("series_id",seriesIds).order("created_at",{ascending:false});
@@ -35,13 +35,13 @@
       const isUUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
       const isSlug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(value);
       if(!isUUID&&!isSlug)return null;
-      let query=client.from("public_catalogue").select(MOVIE_FIELDS);
-      query=isUUID?query.eq("id",value):query.eq("slug",value);
-      const {data,error}=await query.maybeSingle();
+      const {data,error}=await client.rpc("get_public_catalogue");
       if(error)throw error;
-      if(!data)return null;
-      const item=mapMovie(data);
-      const playback=await client.rpc("get_content_playback",{target_content_id:data.id});
+      const rows=data||[];
+      const dataRow=rows.find(row=>isUUID?row.id===value:row.slug===value);
+      if(!dataRow)return null;
+      const item=mapMovie(dataRow);
+      const playback=await client.rpc("get_content_playback",{target_content_id:dataRow.id});
       if(playback.error)throw playback.error;
       if(playback.data){item.watchUrl=playback.data.watch_url||"";item.downloadUrl=playback.data.download_url||"";item.videoPath=playback.data.video_path||"";}
       return item;
@@ -79,9 +79,9 @@
     },
     async getEpisodes(seriesId){
       if(!client||!seriesId)return [];
-      let result=await client.from("public_catalogue").select(MOVIE_FIELDS).eq("series_id",seriesId).order("season_number",{ascending:true}).order("episode_number",{ascending:true});
+      const result=await client.rpc("get_public_catalogue");
       if(result.error)throw result.error;
-      let rows=result.data||[];
+      let rows=(result.data||[]).filter(row=>row.series_id===seriesId).sort((a,b)=>(Number(a.season_number||0)-Number(b.season_number||0))||(Number(a.episode_number||0)-Number(b.episode_number||0)));
       // Accept legacy episode rows that may not have content_type populated consistently.
       rows=rows.filter(row=>row.content_type==="episode"||row.series_id===seriesId);
       return Promise.all(rows.map(async row=>{
