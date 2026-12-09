@@ -86,7 +86,12 @@
     $("#viewTitle").textContent="Public Content Catalogue";
     const top=$("#view-movies .pro-card-head");
     if(top){const p=top.querySelector("p");if(p)p.textContent="Browse all published INDUNDIFILMS titles. Sign in with an authorized administrator account to manage content.";}
-    await loadCatalogue();
+    $("#catalogueType").value="all";
+    msg($("#catalogueMessage"),"Loading public catalogue…");
+    const {data,error}=await db().from("movies").select("id,title,slug,genre,release_year,content_type,series_id,season_number,episode_number,episode_title,published,is_locked,price_amount,price_currency,created_at").eq("published",true).order("created_at",{ascending:false}).limit(5000);
+    if(error)throw error;
+    state.catalogue=data||[];renderCatalogue();
+    msg($("#catalogueMessage"),state.catalogue.length+" published titles available to browse.");
   }
 
   async function requireAdmin() {
@@ -97,7 +102,7 @@
     const {data:profile,error:profileError}=await db().from("profiles").select("is_admin").eq("id",session.user.id).maybeSingle();
     if(profileError) throw new Error("Admin profile check failed: "+profileError.message);
     if(profile?.is_admin!==true) throw new Error("This signed-in account does not have administrator permission.");
-    state.session=session;
+    state.session=session;state.publicReadOnly=false;document.body.classList.remove("admin-readonly");
     $("#adminEmail").textContent=session.user.email||"Administrator";
     $("#sidebarUser").textContent=(session.user.email||"admin").split("@")[0];$("#sidebarEmail").textContent=session.user.email||"";
     $("#dashboardDate").textContent=new Intl.DateTimeFormat("en",{weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date());
