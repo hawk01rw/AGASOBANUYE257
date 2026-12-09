@@ -15,7 +15,7 @@
         }
       })
     : null;
-  const state = { catalogue: [], editing: null, session: null, selectedSeries: null, categories: [], translators: [], announcements: [], tmdbResults: [], tmdbMetadata: null, vipMembers: [] };
+  const state = { catalogue: [], editing: null, session: null, selectedSeries: null, categories: [], translators: [], announcements: [], tmdbResults: [], tmdbMetadata: null, vipMembers: [], publicReadOnly: false };
   const db = () => adminClient || window.AgasobanuyeDB?.client;
   const msg = (node, value, error=false) => { node.textContent=value; node.classList.toggle("error",error); };
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -78,6 +78,17 @@
   }
 
 
+  async function showPublicCatalogue(){
+    state.publicReadOnly=true;
+    document.body.classList.add("admin-readonly");
+    $("#loginPanel").hidden=true;$("#studioPanel").hidden=false;$("#signOutButton").hidden=true;
+    document.querySelectorAll(".pro-view").forEach(v=>v.classList.toggle("active",v.id==="view-movies"));
+    $("#viewTitle").textContent="Public Content Catalogue";
+    const top=$("#view-movies .pro-card-head");
+    if(top){const p=top.querySelector("p");if(p)p.textContent="Browse all published INDUNDIFILMS titles. Sign in with an authorized administrator account to manage content.";}
+    await loadCatalogue();
+  }
+
   async function requireAdmin() {
     if (!db()) throw new Error("Supabase is not configured. Check the public Supabase configuration.");
     const {data:{session},error}=await db().auth.getSession();
@@ -97,6 +108,7 @@
     await loadTranslators();
     await loadAnnouncements();
     await loadVipMembers();
+    await loadPurchaseRequests();
     return true;
   }
 
@@ -122,7 +134,7 @@
 
   async function loadCatalogue() {
     msg($("#catalogueMessage"),"Loading catalogue...");
-    const {data,error}=await db().from("movies").select("id,title,slug,synopsis,genre,release_year,release_date,production_country,translator,quality,thumbnail_url,poster_url,backdrop_url,imagekit_file_id,backdrop_imagekit_file_id,video_path,download_url,trailer_url,duration_minutes,language,featured,published,content_type,series_id,season_number,episode_number,episode_title,watch_url,created_at").order("created_at",{ascending:false}).limit(5000);
+    const {data,error}=await db().from("movies").select("id,title,slug,synopsis,genre,release_year,release_date,production_country,translator,quality,thumbnail_url,poster_url,backdrop_url,imagekit_file_id,backdrop_imagekit_file_id,video_path,download_url,trailer_url,duration_minutes,language,featured,published,content_type,series_id,season_number,episode_number,episode_title,watch_url,is_locked,price_amount,price_currency,created_at").order("created_at",{ascending:false}).limit(5000);
     if(error) throw error;
     state.catalogue=data||[];
     $("#statMovies").textContent=state.catalogue.filter(x=>x.content_type==="movie"||!x.content_type).length;
@@ -135,6 +147,12 @@
     msg($("#catalogueMessage"),"");
   }
 
+  async function loadPurchaseRequests(){
+    const host=$("#contentPurchaseRequests");if(!host||!state.session)return;
+    const {data,error}=await db().from("content_purchase_requests").select("id,user_id,content_id,content_title,price_amount,price_currency,payment_reference,status,created_at").order("created_at",{ascending:false}).limit(300);
+    if(error)throw error;
+    host.innerHTML=(data||[]).length?(data||[]).map(x=>'<article class="catalogue-item"><div class="catalogue-copy"><strong>'+esc(x.content_title)+'</strong><small>'+esc(Number(x.price_amount).toLocaleString())+' '+esc(x.price_currency)+' · '+esc(x.payment_reference||"No reference")+' · '+esc(new Date(x.created_at).toLocaleString())+'</small><span class="status-pill '+(x.status==="approved"?"published":"")+'">'+esc(x.status.toUpperCase())+'</span></div><div class="catalogue-actions">'+(x.status==="pending"?'<button class="admin-button primary" data-purchase-approve="'+esc(x.id)+'">Approve</button><button class="admin-button danger" data-purchase-reject="'+esc(x.id)+'">Reject</button>':'')+'</div></article>').join(""):'<p class="admin-hint">No content payment requests yet.</p>';
+  }
   async function loadVipMembers(){
     msg($("#vipMessage"),"Loading VIP members...");
     const {data,error}=await db().rpc("admin_studio_list_vip_members");
@@ -171,7 +189,7 @@
     const rows=state.catalogue.filter(m=>(type==="all"||m.content_type===type||(!m.content_type&&type==="movie"))&&(!query||[m.title,m.genre,m.slug].join(" ").toLowerCase().includes(query)));
     $("#catalogueList").innerHTML=rows.length?rows.map(m=>{
       const kind=m.content_type||"movie", extra=kind==="episode"?" · S"+m.season_number+" E"+m.episode_number+" · "+(seriesById.get(m.series_id)||"Series"):kind.toUpperCase();
-      return '<article class="catalogue-item"><div class="catalogue-copy"><strong>'+esc(m.title)+'</strong><small>'+esc(extra)+' · '+esc(m.release_year||"Year not set")+(m.video_path?" · Video uploaded":" · No video")+'</small><span class="status-pill '+(m.published?"published":"")+'">'+(m.published?"Published":"Draft")+'</span></div><div class="catalogue-actions"><button class="admin-button subtle" data-action="edit" data-id="'+esc(m.id)+'" type="button">Edit</button><button class="admin-button subtle" data-action="publish" data-id="'+esc(m.id)+'" type="button">'+(m.published?"Unpublish":"Publish")+'</button><button class="admin-button danger" data-action="delete" data-id="'+esc(m.id)+'" type="button">Delete</button></div></article>';
+      return '<article class="catalogue-item"><div class="catalogue-copy"><strong>'+esc(m.title)+'</strong><small>'+esc(extra)+' · '+esc(m.release_year||"Year not set")+(m.video_path?" · Video uploaded":" · No video")+'</small><span class="status-pill '+(m.published?"published":"")+'">'+(m.published?"Published":"Draft")+'</span><small>'+(m.is_locked?'🔒 Locked · ':'Free · ')+esc(Number(m.price_amount||0).toLocaleString())+' '+esc(m.price_currency||'BIF')+'</small></div><div class="catalogue-actions">'+(state.publicReadOnly?'':'<button class="admin-button subtle" data-action="lock" data-id="'+esc(m.id)+'" type="button">'+(m.is_locked?'Unlock':'Lock')+'</button><button class="admin-button subtle" data-action="edit" data-id="'+esc(m.id)+'" type="button">Edit</button><button class="admin-button subtle" data-action="publish" data-id="'+esc(m.id)+'" type="button">'+(m.published?"Unpublish":"Publish")+'</button><button class="admin-button danger" data-action="delete" data-id="'+esc(m.id)+'" type="button">Delete</button>')+'</div></article>';
     }).join(""):'<p class="admin-hint">No matching content in your catalogue.</p>';
   }
 
@@ -358,7 +376,7 @@
     if(results[1].data&&results[1].data.length){$("#moviePartRows").innerHTML="";results[1].data.forEach(addMoviePartRow);}
   }
   function resetEditor() {
-    state.editing=null;$("#contentForm").reset();$("#contentId").value="";$("#contentTmdbId").value="";$("#contentTmdbVoteAverage").value="";$("#contentTmdbVoteCount").value="";$("#contentTmdbMetadata").value="";state.tmdbMetadata=null;$("#contentType").value="movie";$("#contentLanguage").value="Kinyarwanda";$("#contentActive").checked=true;$("#contentFeatured").checked=false;
+    state.editing=null;$("#contentForm").reset();$("#contentId").value="";$("#contentTmdbId").value="";$("#contentTmdbVoteAverage").value="";$("#contentTmdbVoteCount").value="";$("#contentTmdbMetadata").value="";state.tmdbMetadata=null;$("#contentType").value="movie";$("#contentLanguage").value="Kinyarwanda";$("#contentActive").checked=true;$("#contentFeatured").checked=false;$("#contentLocked").checked=false;$("#contentPrice").value="0";$("#contentPriceCurrency").value="BIF";
     $("#posterPreview").hidden=true;$("#backdropPreview").hidden=true;$("#thumbnailPreview").hidden=true;$("#posterUrl").value="";$("#backdropUrl").value="";$("#thumbnailUrl").value="";$("#posterFile").value="";$("#backdropFile").value="";$("#thumbnailFile").value="";$("#videoFiles").value="";resetMovieLinkRows();
     $("#posterStatus").textContent="Upload an image or paste a direct image URL.";
     $("#backdropStatus").textContent="Upload a wide image or paste a direct image URL.";$("#thumbnailStatus").textContent="Optional card thumbnail.";$("#videoStatus").textContent="Optional. Upload a movie video now, or add a Watch URL later."
@@ -370,7 +388,7 @@
   async function editContent(id) {
     const m=state.catalogue.find(x=>x.id===id);if(!m)return;
     state.editing=m;$("#contentId").value=m.id;$("#contentTmdbId").value=m.tmdb_id||"";$("#contentTmdbVoteAverage").value=m.tmdb_vote_average??"";$("#contentTmdbVoteCount").value=m.tmdb_vote_count??"";$("#contentTmdbMetadata").value=JSON.stringify(m.tmdb_metadata||{});state.tmdbMetadata=m.tmdb_metadata||null;$("#contentType").value=m.content_type||"movie";
-    $("#contentTitle").value=m.title||"";$("#contentSlug").value=m.slug||"";$("#contentActive").checked=!!m.published;$("#contentFeatured").checked=!!m.featured;
+    $("#contentTitle").value=m.title||"";$("#contentSlug").value=m.slug||"";$("#contentActive").checked=!!m.published;$("#contentFeatured").checked=!!m.featured;$("#contentLocked").checked=!!m.is_locked;$("#contentPrice").value=Number(m.price_amount||0);$("#contentPriceCurrency").value=m.price_currency||"BIF";
     $("#contentGenre").value=m.genre||"Drama";$("#contentYear").value=m.release_year||"";
     $("#contentReleaseDate").value=m.release_date||"";$("#contentCountry").value=m.production_country||"";$("#contentTranslator").value=m.translator||"";$("#contentQuality").value=({"720p HD":"HD","1080p Full HD":"FHD","2160p 4K":"4K","480p":"SD","HDRip":"HD","WEB-DL":"HD"}[m.quality]||m.quality||"");
     $("#contentLanguage").value=m.language||"Kinyarwanda";$("#contentDuration").value=m.duration_minutes||"";
@@ -507,7 +525,7 @@
         quality:$("#contentQuality").value||null,language:$("#contentLanguage").value.trim()||"Kinyarwanda",
         duration_minutes:type==="series"||!$("#contentDuration").value?null:Number($("#contentDuration").value),
         trailer_url:$("#contentTrailer").value.trim()||null,watch_url:watchUrl||null,download_url:downloadUrl||null,
-        featured:$("#contentFeatured").checked,published:$("#contentActive").checked,series_id:seriesId,season_number:type==="episode"?Number($("#seasonNumber").value):null,
+        featured:$("#contentFeatured").checked,published:$("#contentActive").checked,is_locked:$("#contentLocked").checked,price_amount:Math.max(0,Number($("#contentPrice").value||0)),price_currency:$("#contentPriceCurrency").value||"BIF",series_id:seriesId,season_number:type==="episode"?Number($("#seasonNumber").value):null,
         episode_number:type==="episode"?Number($("#episodeNumber").value):null,episode_title:type==="episode"?title:null
       };
       if(poster){record.poster_url=poster.url;record.imagekit_file_id=poster.fileId;}else if(state.editing?.poster_url){record.poster_url=state.editing.poster_url;record.imagekit_file_id=state.editing.imagekit_file_id||null;}else{record.poster_url=null;record.imagekit_file_id=null;}
@@ -631,9 +649,11 @@
   $("#catalogueList").addEventListener("click",e=>{
     const b=e.target.closest("button[data-action]");if(!b)return;
     const id=b.dataset.id;
+    if(state.publicReadOnly)return;
     if(b.dataset.action==="edit")editContent(id);
     if(b.dataset.action==="delete")deleteContent(id);
     if(b.dataset.action==="publish")setPublished(id);
+    if(b.dataset.action==="lock"){const item=state.catalogue.find(x=>x.id===id);if(item)db().from("movies").update({is_locked:!item.is_locked}).eq("id",id).then(({error})=>{if(error)msg($("#catalogueMessage"),error.message,true);else loadCatalogue();});}
   });
   function imagePreview(input,preview,status,urlInput){
     input.addEventListener("change",()=>{const file=input.files?.[0];if(!file)return;if(!file.type.startsWith("image/")||file.size>15*1024*1024){msg(status,"Choose an image up to 15 MB.",true);input.value="";return;}urlInput.value="";preview.src=URL.createObjectURL(file);preview.hidden=false;status.textContent=file.name+" ready to upload.";});
@@ -644,6 +664,15 @@
   imagePreview($("#backdropFile"),$("#backdropPreview"),$("#backdropStatus"),$("#backdropUrl"));
   imagePreview($("#thumbnailFile"),$("#thumbnailPreview"),$("#thumbnailStatus"),$("#thumbnailUrl"));
 
+  $("#purchaseRequestsRefresh")?.addEventListener("click",()=>loadPurchaseRequests().catch(e=>msg($("#purchaseRequestsMessage"),e.message,true)));
+  $("#contentPurchaseRequests")?.addEventListener("click",async e=>{
+    const b=e.target.closest("[data-purchase-approve],[data-purchase-reject]");if(!b)return;
+    const approve=!!b.dataset.purchaseApprove,id=b.dataset.purchaseApprove||b.dataset.purchaseReject;
+    if(!confirm((approve?"Approve payment and unlock":"Reject")+" this content purchase request?"))return;
+    b.disabled=true;
+    try{const {error}=await db().from("content_purchase_requests").update({status:approve?"approved":"rejected",reviewed_by:state.session.user.id,reviewed_at:new Date().toISOString(),updated_at:new Date().toISOString()}).eq("id",id);if(error)throw error;msg($("#purchaseRequestsMessage"),approve?"Payment approved. Access is now granted.":"Request rejected.");await loadPurchaseRequests();}
+    catch(error){msg($("#purchaseRequestsMessage"),error.message,true);b.disabled=false;}
+  });
   $("#vipGrantForm").addEventListener("submit",async e=>{
     e.preventDefault();const button=$("#vipGrantButton");button.disabled=true;
     try{
@@ -692,14 +721,17 @@
     catch(error){msg($("#adminMessage"),error.message,true);}
   });
   const yearNode=$("#year");if(yearNode)yearNode.textContent=new Date().getFullYear();updateTypeFields();setBulkUploadMode();
-  // A fresh page load always starts at the sign-in screen. The isolated
-  // sessionStorage auth client prevents this from signing out public-site users.
+  // The panel is public for read-only catalogue browsing. All editing and
+  // payment approvals remain behind the verified administrator profile.
   if (!db()) {
     msg($("#loginMessage"),"Supabase is not configured. Check the public Supabase configuration.",true);
   } else {
-    $("#loginPanel").hidden=false;
-    $("#studioPanel").hidden=true;
-    $("#signOutButton").hidden=true;
-    msg($("#loginMessage"),"Sign in to open Admin Studio.");
+    $("#loginPanel").hidden=false;$("#studioPanel").hidden=true;$("#signOutButton").hidden=true;
+    db().auth.getSession().then(({data,error})=>{
+      if(error)throw error;
+      if(data.session){requireAdmin().catch(err=>{msg($("#loginMessage"),err.message||"Admin verification failed.",true);showPublicCatalogue().catch(e=>msg($("#catalogueMessage"),e.message,true));});}
+      else showPublicCatalogue().catch(e=>msg($("#catalogueMessage"),e.message,true));
+    }).catch(error=>{msg($("#loginMessage"),error.message||"Could not load catalogue.",true);});
+    msg($("#loginMessage"),"Admin sign-in is available below. Public visitors can browse published titles.");
   }
 })();
