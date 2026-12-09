@@ -48,3 +48,9 @@
 .admin-form label,.comment-form>*{transform-style:preserve-3d}
 @media(max-width:650px){.content-purchase-gate{grid-template-columns:auto 1fr;padding:15px}.content-purchase-gate>strong{grid-column:2;grid-row:2}#requestContentPurchase{grid-column:1 / -1;width:100%}#purchaseGateWhatsApp{grid-column:1 / -1}.agas-footer-brand img{width:52px;height:52px;flex-basis:52px}}
 @media(prefers-reduced-motion:reduce){.member-auth-dialog input,.member-auth-dialog button,.admin-form input,.admin-form select,.admin-form textarea,.comment-form input,.comment-form textarea{transition:none!important}.member-auth-submit:hover,.admin-form button:hover,.comment-form button:hover{transform:none}}
+
+.admin-login-brand{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 18px}
+.admin-login-brand img{width:58px;height:58px;object-fit:contain;border-radius:50%;box-shadow:0 8px 25px rgba(0,0,0,.35),0 0 24px rgba(101,230,208,.16)}
+.admin-login-brand strong{font-size:14px;font-weight:800;letter-spacing:.08em;color:#f4f7fa}
+.purchase-reference-field{grid-column:1/-1;display:grid;gap:6px;color:#cbd5e1;font-size:11px}
+.purchase-reference-field input{width:100%;padding:11px 13px;border:1px solid rgba(101,230,208,.2);border-radius:10px;background:#101321;color:#f4f7fa}
