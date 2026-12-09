@@ -172,3 +172,37 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 #view-overview>.content-grid{grid-template-columns:minmax(0,1fr)}
 @media(max-height:760px) and (min-width:761px){.sidebar{overflow-y:auto}.sidebar-bottom{margin-top:20px}}
 @media(max-width:760px){.sidebar{overflow-y:auto}.sidebar-quick{margin-top:17px}.sidebar-bottom{margin-top:20px}}
+
+/* Studio reference layout: dense management tables and guided upload workflows */
+.parts-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.parts-count{color:var(--muted);font:700 9px Manrope,Arial,sans-serif}
+.parts-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.part-card-head{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.part-name{flex:1}
+.part-remove{display:grid;place-items:center;width:30px;height:30px;flex:none;border:1px solid rgba(240,128,141,.2);border-radius:8px;background:rgba(240,128,141,.08);color:#f08b98;cursor:pointer}
+.part-remove svg{width:14px}
+.part-entry input[data-part-label]{min-height:34px}
+.episode-single-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;grid-column:1/-1}
+.bulk-episode-panel{grid-column:1/-1;padding:16px;border:1px solid rgba(114,223,208,.2);border-radius:13px;background:linear-gradient(145deg,rgba(18,36,50,.9),rgba(9,19,30,.96))}
+.bulk-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:12px}
+.bulk-head b{font:800 12px Manrope,Arial,sans-serif;color:#eaf7f5}
+.bulk-head p,.bulk-help{margin:5px 0 0;color:var(--muted);font:500 9px/1.6 Manrope,Arial,sans-serif}
+.bulk-chip{padding:5px 8px;border:1px solid rgba(114,223,208,.2);border-radius:30px;color:var(--mint);font:800 8px Manrope,Arial,sans-serif;letter-spacing:.08em}
+.bulk-drop{display:flex;align-items:center;flex-direction:column;gap:6px;padding:20px;border:1px dashed rgba(114,223,208,.38);border-radius:10px;background:rgba(114,223,208,.035);text-align:center;cursor:pointer}
+.bulk-drop>svg{width:23px;height:23px;color:var(--mint)}
+.bulk-drop b{font:800 10px Manrope,Arial,sans-serif}
+.bulk-drop small{color:var(--muted);font:500 9px Manrope,Arial,sans-serif}
+.bulk-drop input{width:100%;max-width:320px;margin-top:5px;font-size:9px}
+.bulk-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:12px 0}
+.bulk-options label{display:flex;flex-direction:column;gap:6px;color:#c7d3e1;font:700 9px Manrope,Arial,sans-serif}
+.bulk-options input{width:100%;min-height:38px;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:#091421;color:#fff}
+.bulk-file-list{display:grid;gap:5px;max-height:150px;overflow:auto;margin:10px 0}
+.bulk-file-list>div{display:flex;justify-content:space-between;gap:12px;padding:7px 9px;border-radius:7px;background:#ffffff06;color:#cbd8e6;font:500 9px Manrope,Arial,sans-serif}
+.bulk-file-list>div span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bulk-file-list small{flex:none;color:var(--muted)}
+.bulk-progress{margin:12px 0}
+.bulk-progress>div:first-child{display:flex;justify-content:space-between;gap:10px;color:#c9d8e5;font:700 9px Manrope,Arial,sans-serif}
+.bulk-progress-track{height:7px;margin-top:7px;overflow:hidden;border-radius:10px;background:#ffffff12}
+.bulk-progress-track i{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#3bb9aa,#86e5d7);transition:width .2s}
+.bulk-episode-panel>.primary-button{margin-top:10px}
+@media(max-width:760px){.parts-grid,.episode-single-grid{grid-template-columns:1fr}.bulk-options{grid-template-columns:1fr}.bulk-head{flex-direction:column}}
