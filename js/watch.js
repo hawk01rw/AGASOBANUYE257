@@ -153,6 +153,48 @@ async function showTitle(m){
  $("#watchRating").textContent=score>0?"TMDB Rating: ★ "+score.toFixed(1)+"/10 · "+Number(m.voteCount||tmdb.vote_count||0).toLocaleString()+" votes":"TMDB Rating: Not rated";
  renderTmdbCredits(tmdb);
  refreshTmdbDetails(m,tmdb);
+ let parentSeries=null;
+ if(m.type==="episode"&&m.seriesId&&window.AgasobanuyeDB?.getTitleById){
+  try{parentSeries=await window.AgasobanuyeDB.getTitleById(m.seriesId);}catch(_){}
+ }
+ const lockedTarget=parentSeries?.isLocked?parentSeries:m;
+ const isPaywalled=!!(m.isLocked||parentSeries?.isLocked);
+ const gate=$("#contentPurchaseGate");
+ if(gate){
+  gate.hidden=true;
+  if(isPaywalled&&window.AgasobanuyeDB?.getContentPurchaseStatus){
+   let access={signedIn:false,approved:false,pending:false};
+   try{access=await window.AgasobanuyeDB.getContentPurchaseStatus(m.id,parentSeries?.id||null);}catch(error){console.warn("Purchase status unavailable:",error);}
+   if(!access.approved){
+    gate.hidden=false;
+    $("#purchaseGatePrice").textContent=Number(lockedTarget.priceAmount||0).toLocaleString()+" "+(lockedTarget.priceCurrency||"BIF");
+    $("#purchaseGateDescription").textContent=access.pending?"Your payment request is waiting for administrator verification.":"Create or sign in to your account, contact the administrator and complete payment to unlock this title.";
+    const request=$("#requestContentPurchase"),wa=$("#purchaseGateWhatsApp"),status=$("#purchaseGateMessage");
+    request.textContent=access.pending?"Request pending":"Request payment";
+    request.disabled=!!access.pending;
+    wa.hidden=!access.pending;
+    const message="Hello INDUNDIFILMS, I want access to "+lockedTarget.title+" for "+Number(lockedTarget.priceAmount||0).toLocaleString()+" "+(lockedTarget.priceCurrency||"BIF")+". My account email is: ";
+    wa.href="https://wa.me/25767443807?text="+encodeURIComponent(message);
+    request.onclick=async()=>{
+     if(!window.AgasobanuyeDB?.getSession){status.textContent="Please sign in to request access.";return;}
+     try{
+      const session=await window.AgasobanuyeDB.getSession();
+      if(!session){status.textContent="Sign in or create an account first.";window.AgasobanuyeAuth?.open();return;}
+      request.disabled=true;status.textContent="Submitting your request…";
+      await window.AgasobanuyeDB.requestContentPurchase({id:lockedTarget.id,title:lockedTarget.title,priceAmount:lockedTarget.priceAmount,priceCurrency:lockedTarget.priceCurrency});
+      status.textContent="Request submitted. Contact the admin on WhatsApp and send your payment reference. Access opens after admin approval.";
+      wa.hidden=false;request.textContent="Request submitted";
+     }catch(error){status.textContent=error.message||"Could not submit request.";request.disabled=false;}
+    };
+    $("#watchPlayer").innerHTML='<div class="player-placeholder"><div class="play-large">🔒</div><h2>Paid access required</h2><p>Complete payment and wait for admin approval to unlock this title.</p></div>';
+    $("#watchNowButton").hidden=true;$("#movieDownloadButton").hidden=true;
+    $("#moviePartsSection").hidden=true;$("#movieDownloadsSection").hidden=true;
+    $("#seriesEpisodesSection").hidden=true;$("#seriesEpisodeStrip").hidden=true;
+    $("#commentsSection").hidden=false;await loadComments();return;
+   }
+  }
+ }
+ $("#watchNowButton").hidden=false;
  const dl=$("#movieDownloadButton");dl.hidden=true;dl.removeAttribute("href");dl.removeAttribute("download");
  const downloadsSection=$("#movieDownloadsSection"),downloadsList=$("#movieDownloadsList");
  if(downloadsSection&&downloadsList){downloadsSection.hidden=true;downloadsList.replaceChildren();if(m.type==="movie"&&window.AgasobanuyeDB?.configured){try{const links=await window.AgasobanuyeDB.getMovieDownloadLinks(m.id);const safe=links.filter(item=>{try{return ["https:","http:"].includes(new URL(item.url).protocol)}catch(_){return false}});if(safe.length){downloadsList.innerHTML=safe.map(item=>'<a class="movie-download-option" href="'+esc(item.url)+'" target="_blank" rel="noopener noreferrer"><span>↓</span><strong>'+esc(item.label||"Download")+'</strong></a>').join("");downloadsSection.hidden=false;}}catch(error){console.warn("Additional downloads unavailable:",error);}}}
