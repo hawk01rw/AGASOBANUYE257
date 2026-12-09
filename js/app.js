@@ -1,7 +1,7 @@
 // Legacy homepage hash links now open their dedicated pages.
 const legacyPages = {"#movies":"movies.html","#series":"series.html","#favorite":"favorite.html","#vip":"vip.html"};
 if (location.pathname.endsWith("/") && legacyPages[location.hash]) location.replace(legacyPages[location.hash]);
-// AGASOBANUYE257 homepage catalogue
+// INDUNDIFILMS homepage catalogue
 // Demo entries are text-only until real titles and ImageKit artwork are added.
 let movies = [];
 let activeFilter = "All";
@@ -23,7 +23,7 @@ function imageKitURL(value, transform = "w-420,h-630,fo-auto,q-82") {
   if (!value) return "";
   try {
     const url = new URL(value, window.location.href);
-    const config = window.AGASOBANUYE257_CONFIG || {};
+    const config = window.INDUNDIFILMS_CONFIG || {};
     const endpoint = config.imagekitUrlEndpoint || "";
     const endpointHost = endpoint ? new URL(endpoint).hostname : "";
     const allowed = url.protocol === "https:" &&
@@ -50,7 +50,7 @@ function card(movie) {
   const newEpisode = movie.type === "series" && !!movie.hasNewEpisode;
   const artwork = poster
     ? '<img src="' + escapeHTML(poster) + '" alt="' + title + ' poster" loading="lazy" decoding="async">'
-    : '<div class="poster-placeholder" aria-hidden="true"><span>AGASOBANUYE<span>257</span></span></div>';
+    : '<div class="poster-placeholder" aria-hidden="true"><span>INDUNDIFILMS</span></div>';
   const isSaved = savedIds.has(String(movie.id));
   return '<article class="poster-card" data-id="' + escapeHTML(movie.id) +
     '" tabindex="0" role="button" aria-label="Open ' + title + '">' +
@@ -134,8 +134,8 @@ function renderFeature() {
   if (!movies.length) {
     if (titleNode) titleNode.textContent = "Discover your next favourite story";
     if (descriptionNode) descriptionNode.textContent = "New movies and series will appear here as soon as they are published.";
-    if (tagsNode) tagsNode.innerHTML = "<span>AGASOBANUYE257</span><span>Movies & Series</span>";
-    if (stackNode) stackNode.innerHTML = '<div class="hero-stack-empty">AGASOBANUYE<span>257</span></div>';
+    if (tagsNode) tagsNode.innerHTML = "<span>INDUNDIFILMS</span><span>Movies & Series</span>";
+    if (stackNode) stackNode.innerHTML = '<div class="hero-stack-empty">INDUNDIFILMS</div>';
     if (progressNode) progressNode.innerHTML = "";
     if (countNode) countNode.textContent = "00 / 00";
     const timerFill = $("#heroTimerFill");
@@ -151,7 +151,7 @@ function renderFeature() {
   if (hero) hero.classList.add("hero-changing");
 
   if (titleNode) titleNode.textContent = movie.title || "Discover your next favourite";
-  if (descriptionNode) descriptionNode.textContent = movie.description || "Discover this title on AGASOBANUYE257.";
+  if (descriptionNode) descriptionNode.textContent = movie.description || "Discover this title on INDUNDIFILMS.";
   if (tagsNode) tagsNode.innerHTML =
     "<span>" + escapeHTML(movie.genre || (movie.type === "series" ? "Series" : "Movie")) +
     "</span><span>" + escapeHTML(movie.year || "—") + "</span>";
@@ -173,7 +173,7 @@ function renderFeature() {
         (src ? '<img src="' + escapeHTML(src) + '" alt="' + escapeHTML(item.title || "Movie poster") +
         '" loading="' + (offset === 0 ? 'eager' : 'lazy') + '"' +
         (offset === 0 ? ' fetchpriority="high"' : '') + ' decoding="async">' :
-        '<span class="hero-stack-fallback">AGASOBANUYE<span>257</span></span>') +
+        '<span class="hero-stack-fallback">INDUNDIFILMS</span>') +
         '</button>';
     }).join("");
     stackNode.querySelectorAll("[data-hero-index]").forEach(button => {
@@ -293,7 +293,7 @@ $("#newsletterForm").onsubmit = async event => {
     const {error}=await client.from("newsletter_subscribers").insert({email});
     if(error?.code==="23505"){status.textContent="This email is already on the update list.";return;}
     if(error)throw error;
-    status.textContent="You're subscribed. Thanks for joining the AGASOBANUYE257 update list.";
+    status.textContent="You're subscribed. Thanks for joining the INDUNDIFILMS update list.";
     form.reset();
   }catch(error){
     console.error("Newsletter subscription:",error);
