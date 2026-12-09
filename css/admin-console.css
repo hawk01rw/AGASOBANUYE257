@@ -206,3 +206,25 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
 .bulk-progress-track i{display:block;width:0;height:100%;border-radius:10px;background:linear-gradient(90deg,#3bb9aa,#86e5d7);transition:width .2s}
 .bulk-episode-panel>.primary-button{margin-top:10px}
 @media(max-width:760px){.parts-grid,.episode-single-grid{grid-template-columns:1fr}.bulk-options{grid-template-columns:1fr}.bulk-head{flex-direction:column}}
+
+/* CINEVA-inspired admin arrangement — keep all existing workspace tools */
+@media(min-width:761px){
+ .sidebar{width:232px;padding:22px 14px 16px}
+ .main-area{margin-left:232px}
+ .brand-lockup{padding-bottom:25px}
+ .workspace{width:100%;max-width:1660px;padding:25px clamp(18px,2.8vw,38px) 38px}
+}
+.nav-caption{margin-top:16px}
+.side-nav{gap:5px}
+.nav-item{min-height:40px;padding:0 11px}
+.topbar{min-height:70px}
+.view-heading{align-items:center}
+.table-panel{border:1px solid rgba(151,178,207,.13);box-shadow:0 12px 34px rgba(0,0,0,.14)}
+.table-scroll{max-height:68vh;scrollbar-width:thin;scrollbar-color:rgba(114,223,208,.28) transparent}
+th{position:sticky;top:0;z-index:1}
+td{padding:13px 14px}
+.row-actions{align-items:center;flex-wrap:wrap}
+.row-actions button{width:auto;min-width:30px;padding:0 9px}
+#contentTable tr:hover td{background:rgba(114,223,208,.035)}
+.parts-editor>p{max-width:650px}
+@media(max-width:760px){.table-scroll{max-height:unset}.row-actions{min-width:130px}}
