@@ -44,7 +44,8 @@
 
     const form = new FormData();
     form.append("file", file);
-    form.append("fileName", options.fileName || file.name);
+    const defaultFileName = isRemoteUrl ? (new URL(file).pathname.split("/").pop() || "remote-image") : file.name;
+    form.append("fileName", options.fileName || defaultFileName);
     form.append("publicKey", config.imagekitPublicKey);
     form.append("token", auth.token);
     form.append("expire", String(auth.expire));
