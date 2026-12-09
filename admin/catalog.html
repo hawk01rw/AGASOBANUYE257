@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#080d15"><meta name="robots" content="index,follow">
+<title>Public Content Catalogue · INDUNDIFILMS</title>
+<link rel="icon" href="/assets/indundi-official-logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/css/admin-console.css"><link rel="stylesheet" href="/css/indundi-global-pro.css?v=20261209-1"><link rel="stylesheet" href="/css/admin-public-catalog.css?v=20261209-1">
+</head><body class="public-admin-catalog">
+<header class="public-catalog-top"><a class="catalog-brand" href="/"><img src="/assets/indundi-official-logo.svg" alt="INDUNDIFILMS"><span><b>INDUNDI<span>FILMS</span></b><small>PUBLIC CONTENT STUDIO</small></span></a><div class="catalog-top-actions"><span class="catalog-public-label"><i></i> Public catalogue</span><a class="catalog-login-link" href="/admin/login">Administrator sign in</a></div></header>
+<main class="public-catalog-main">
+<section class="catalog-intro"><div><p class="catalog-kicker">INDUNDIFILMS · CONTENT DIRECTORY</p><h1>Explore the <em>library.</em></h1><p>Browse published movies, series and episodes. Locked titles display their price and access requirements.</p></div><div class="catalog-count"><strong id="catalogCount">—</strong><span>published titles</span></div></section>
+<section class="catalog-controls"><label class="catalog-search"><i data-lucide="search"></i><input id="catalogSearch" type="search" placeholder="Search the library…" autocomplete="off"></label><select id="catalogType" aria-label="Filter content type"><option value="">All content</option><option value="movie">Movies</option><option value="series">Series</option><option value="episode">Episodes</option></select><select id="catalogGenre" aria-label="Filter category"><option value="">All categories</option></select></section>
+<div id="catalogStatus" class="catalog-status" role="status">Loading published catalogue…</div>
+<section id="catalogGrid" class="public-catalog-grid" aria-label="Published content"></section>
+</main>
+<footer class="public-catalog-footer"><a class="catalog-footer-brand" href="/"><img src="/assets/indundi-official-logo.svg" alt="INDUNDIFILMS logo"><span>INDUNDIFILMS</span></a><span>© <span id="catalogYear"></span> · Made By IT HAWK RW</span><a href="/">Return to website ↗</a></footer>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="/supabase-config.js"></script><script defer src="/js/admin-public-catalog.js?v=20261209-1"></script><script defer src="https://unpkg.com/lucide@latest"></script>
+</body></html>
