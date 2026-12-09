@@ -458,3 +458,18 @@ body.admin-page,
   .admin-page #vipGrantForm .form-grid{grid-template-columns:minmax(0,1fr)!important}
   .admin-page .pro-card-head{flex-wrap:wrap!important}
 }
+
+
+/* Reliable editor visibility and modal stacking */
+.admin-page .pro-upload-studio.editor-open{
+  display:block!important;
+  visibility:visible!important;
+  opacity:1!important;
+  pointer-events:auto!important;
+  z-index:120!important;
+}
+.admin-page.editor-modal-open:after{z-index:110!important}
+.admin-page .pro-upload-studio:not(.editor-open){display:none!important}
+.admin-page .pro-view.active{visibility:visible!important;pointer-events:auto!important}
+.admin-page .pro-nav [data-view],.admin-page .quick-actions button,
+.admin-page button.admin-button{position:relative;z-index:1;pointer-events:auto!important}
