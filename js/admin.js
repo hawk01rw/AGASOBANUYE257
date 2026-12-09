@@ -257,6 +257,24 @@
     $("#bulkEpisodeRows").appendChild(wrap);
     return wrap;
   }
+  function addEpisodeFilesToQueue(files){
+    const selected=Array.from(files||[]);
+    if(!selected.length)return;
+    const start=Math.max(1,Number($("#bulkEpisodeStart").value)||1);
+    const existing=Array.from($("#bulkEpisodeRows").querySelectorAll("[data-bulk-episode-row]")).length;
+    selected.forEach((file,index)=>{
+      if(!file.type.startsWith("video/"))return;
+      const number=start+existing+index;
+      const base=file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
+      const row=createBulkEpisodeRow({episodeNo:number,title:base,season:Number($("#bulkSeason").value)||1});
+      const input=row.querySelector("[data-ep-file]");
+      try{const transfer=new DataTransfer();transfer.items.add(file);input.files=transfer.files;}catch(_){}
+      row.querySelector("[data-ep-status]").textContent="Ready · "+file.name+" · add a download URL";
+    });
+    const summary=$("#bulkQueueSummary");
+    if(summary)summary.textContent=selected.length+" file(s) added · "+$("#bulkEpisodeRows").children.length+" episode rows in queue.";
+  }
+
   function setBulkUploadMode(){
     const episode=$("#bulkType").value==="episode";
     $("#bulkSeriesWrap").hidden=!episode;$("#bulkSeasonWrap").hidden=!episode;
@@ -611,6 +629,7 @@
   $("#addBulkEpisodeRow")?.addEventListener("click",()=>createBulkEpisodeRow({episodeNo:$("#bulkEpisodeRows").children.length+1}));
   $("#bulkEpisodeRows")?.addEventListener("click",e=>{const button=e.target.closest("[data-remove-bulk-episode]");if(!button)return;const row=button.closest("[data-bulk-episode-row]");if(row)row.remove();Array.from($("#bulkEpisodeRows").children).forEach((item,index)=>{const title=item.querySelector(".bulk-episode-row-head strong");if(title)title.textContent="Episode "+(index+1);});});
   $("#bulkUploadForm").addEventListener("submit",bulkUpload);
+  $("#bulkEpisodeFiles")?.addEventListener("change",e=>addEpisodeFilesToQueue(e.target.files));
   $("#closeBulkUpload")?.addEventListener("click",()=>{showView(state.selectedSeries?"series":"overview");$("#bulkUploadForm").reset();$("#bulkProgress").innerHTML="";msg($("#bulkMessage"),"");});
   $("#seriesCatalogueList").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.openSeries||b.dataset.editSeries;if(!id)return;if(b.dataset.openSeries)openSeriesManager(id);else{showView("movies");editContent(id);}});
   $("#seriesEpisodeList").addEventListener("click",async e=>{const b=e.target.closest("button");if(!b)return;const id=b.dataset.editEpisode||b.dataset.toggleEpisode||b.dataset.deleteEpisode;if(!id)return;if(b.dataset.editEpisode){showView("movies");editContent(id);return;}if(b.dataset.toggleEpisode)await setPublished(id);if(b.dataset.deleteEpisode)await deleteContent(id);openSeriesManager(state.selectedSeries.id);});
