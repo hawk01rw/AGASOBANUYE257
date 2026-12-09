@@ -1,10 +1,5 @@
-/* INDUNDIFILMS — enforce Georgia after every page stylesheet. */
-:root{--indundi-font-family:Georgia,"Times New Roman",serif}
-html,html body,html body * ,html body *::before,html body *::after{
-  font-family:Georgia,"Times New Roman",serif!important;
-}
-html body :is(input,textarea,select,button)::placeholder{font-family:Georgia,"Times New Roman",serif!important}
-html body :is(h1,h2,h3,h4,h5,h6,.cineva-brand b,.pro-brand b,.watch-brand b,.agas-footer-brand span){
-  font-family:Georgia,"Times New Roman",serif!important;
-  font-weight:700;
-}
+/* INDUNDIFILMS typography tokens — one recognisable family system across every page. */
+:root{--indundi-font-family:"Manrope",Arial,sans-serif;--indundi-display-font:"Cormorant Garamond",Georgia,serif}
+html,body,body * ,body *::before,body *::after{font-family:"Manrope",Arial,sans-serif!important}
+html body :is(h1,h2,h3,h4,h5,h6,.cineva-brand b,.pro-brand b,.watch-brand b,.agas-footer-brand>span,.feature-copy h1,.member-auth-dialog h2){font-family:"Cormorant Garamond",Georgia,serif!important;font-weight:600;letter-spacing:-.025em}
+html body :is(input,textarea,select,button)::placeholder{font-family:"Manrope",Arial,sans-serif!important}
