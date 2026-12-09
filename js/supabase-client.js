@@ -69,22 +69,27 @@
     },
     async getMovieDownloadLinks(movieId){
       if(!client||!movieId)return [];
-      const {data,error}=await client.from("movie_download_links").select("id,movie_id,label,url,sort_order").eq("movie_id",movieId).order("sort_order",{ascending:true});
-      if(error)throw error;return data||[];
+      const {data,error}=await client.rpc("get_content_playback",{target_content_id:movieId});
+      if(error)throw error;return data?.download_links||[];
     },
     async getMovieParts(movieId){
       if(!client||!movieId)return [];
-      const {data,error}=await client.from("movie_parts").select("id,movie_id,part_label,video_path,watch_url,download_url,sort_order").eq("movie_id",movieId).order("sort_order",{ascending:true});
-      if(error)throw error;return data||[];
+      const {data,error}=await client.rpc("get_content_playback",{target_content_id:movieId});
+      if(error)throw error;return data?.movie_parts||[];
     },
     async getEpisodes(seriesId){
       if(!client||!seriesId)return [];
-      let result=await client.from("movies").select(MOVIE_FIELDS).eq("series_id",seriesId).eq("published",true).order("season_number",{ascending:true}).order("episode_number",{ascending:true});
+      let result=await client.from("public_catalogue").select(MOVIE_FIELDS).eq("series_id",seriesId).order("season_number",{ascending:true}).order("episode_number",{ascending:true});
       if(result.error)throw result.error;
       let rows=result.data||[];
       // Accept legacy episode rows that may not have content_type populated consistently.
       rows=rows.filter(row=>row.content_type==="episode"||row.series_id===seriesId);
-      return rows.map(mapMovie);
+      return Promise.all(rows.map(async row=>{
+        const item=mapMovie(row);
+        const playback=await client.rpc("get_content_playback",{target_content_id:row.id});
+        if(!playback.error&&playback.data){item.watchUrl=playback.data.watch_url||"";item.downloadUrl=playback.data.download_url||"";item.videoPath=playback.data.video_path||"";}
+        return item;
+      }));
     },
     async getVideoUrl(path,download=false){if(!client||!path)throw new Error("No video file has been configured for this title.");const {data,error}=await client.storage.from("movie-videos").createSignedUrl(path,21600,download?{download:true}:{});if(error)throw error;return data.signedUrl;},
     async getComments(target){
