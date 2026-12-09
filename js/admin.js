@@ -604,8 +604,24 @@
   menuToggle?.addEventListener("click",()=>{const open=document.body.classList.toggle("admin-nav-open");menuToggle.setAttribute("aria-expanded",String(open));menuToggle.setAttribute("aria-label",open?"Close navigation":"Open navigation");});
   document.addEventListener("click",e=>{if(document.body.classList.contains("admin-nav-open")&&!e.target.closest(".pro-sidebar")&&!e.target.closest("#adminMenuToggle")){document.body.classList.remove("admin-nav-open");menuToggle?.setAttribute("aria-expanded","false");}});
   document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{showView(b.dataset.view);document.body.classList.remove("admin-nav-open");menuToggle?.setAttribute("aria-expanded","false");}));
-  function openEditor(){ $("#contentEditorCard").classList.add("editor-open"); document.body.classList.add("editor-modal-open"); }
-  function closeEditor(){ $("#contentEditorCard").classList.remove("editor-open"); document.body.classList.remove("editor-modal-open"); }
+  function openEditor(){
+    const editor=$("#contentEditorCard");
+    if(!editor)return;
+    editor.hidden=false;
+    editor.classList.add("editor-open");
+    editor.style.setProperty("display","block","important");
+    document.body.classList.add("editor-modal-open");
+    editor.setAttribute("aria-hidden","false");
+    requestAnimationFrame(()=>editor.querySelector("input:not([type=hidden]),select,textarea")?.focus({preventScroll:true}));
+  }
+  function closeEditor(){
+    const editor=$("#contentEditorCard");
+    if(!editor)return;
+    editor.classList.remove("editor-open");
+    editor.style.removeProperty("display");
+    editor.setAttribute("aria-hidden","true");
+    document.body.classList.remove("editor-modal-open");
+  }
   document.addEventListener("keydown",event=>{
     if(event.key==="Escape"){
       if($("#contentEditorCard")?.classList.contains("editor-open"))closeEditor();
