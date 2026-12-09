@@ -61,6 +61,15 @@ export default {
       return applySecurityAndCacheHeaders(response, url.pathname);
     }
 
+    // Friendly admin route: always serve the login-protected admin application.
+    // Keep query parameters (including cache-busting values) intact.
+    if (url.pathname === "/admin" || url.pathname === "/admin/") {
+      const adminUrl = new URL("/admin.html" + url.search, url.origin);
+      const adminRequest = new Request(adminUrl.toString(), request);
+      const response = await env.ASSETS.fetch(adminRequest);
+      return applySecurityAndCacheHeaders(response, "/admin.html");
+    }
+
     const response = await env.ASSETS.fetch(request);
     return applySecurityAndCacheHeaders(response, url.pathname);
   }
