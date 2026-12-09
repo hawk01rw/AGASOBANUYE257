@@ -154,9 +154,9 @@
 
   async function loadPurchaseRequests(){
     const host=$("#contentPurchaseRequests");if(!host||!state.session)return;
-    const {data,error}=await db().from("content_purchase_requests").select("id,user_id,content_id,content_title,price_amount,price_currency,payment_reference,status,created_at").order("created_at",{ascending:false}).limit(300);
+    const {data,error}=await db().from("content_purchase_requests").select("id,user_id,customer_email,content_id,content_title,price_amount,price_currency,payment_reference,status,created_at").order("created_at",{ascending:false}).limit(300);
     if(error)throw error;
-    host.innerHTML=(data||[]).length?(data||[]).map(x=>'<article class="catalogue-item"><div class="catalogue-copy"><strong>'+esc(x.content_title)+'</strong><small>'+esc(Number(x.price_amount).toLocaleString())+' '+esc(x.price_currency)+' · '+esc(x.payment_reference||"No reference")+' · '+esc(new Date(x.created_at).toLocaleString())+'</small><span class="status-pill '+(x.status==="approved"?"published":"")+'">'+esc(x.status.toUpperCase())+'</span></div><div class="catalogue-actions">'+(x.status==="pending"?'<button class="admin-button primary" data-purchase-approve="'+esc(x.id)+'">Approve</button><button class="admin-button danger" data-purchase-reject="'+esc(x.id)+'">Reject</button>':'')+'</div></article>').join(""):'<p class="admin-hint">No content payment requests yet.</p>';
+    host.innerHTML=(data||[]).length?(data||[]).map(x=>'<article class="catalogue-item"><div class="catalogue-copy"><strong>'+esc(x.content_title)+'</strong><small>'+esc(x.customer_email||x.user_id)+' · '+esc(Number(x.price_amount).toLocaleString())+' '+esc(x.price_currency)+' · '+esc(x.payment_reference||"No reference")+' · '+esc(new Date(x.created_at).toLocaleString())+'</small><span class="status-pill '+(x.status==="approved"?"published":"")+'">'+esc(x.status.toUpperCase())+'</span></div><div class="catalogue-actions">'+(x.status==="pending"?'<button class="admin-button primary" data-purchase-approve="'+esc(x.id)+'">Approve</button><button class="admin-button danger" data-purchase-reject="'+esc(x.id)+'">Reject</button>':'')+'</div></article>').join(""):'<p class="admin-hint">No content payment requests yet.</p>';
   }
   async function loadVipMembers(){
     msg($("#vipMessage"),"Loading VIP members...");
@@ -631,6 +631,7 @@
     finally{button.disabled=false;}
   });
   $("#signOutButton").addEventListener("click",async()=>{await db()?.auth.signOut();location.reload();});
+  $("#publicAdminSignIn")?.addEventListener("click",()=>{document.body.classList.remove("admin-readonly");$("#studioPanel").hidden=true;$("#loginPanel").hidden=false;msg($("#loginMessage"),"Sign in with an authorized administrator account.");});
   $("#tmdbSearchForm").addEventListener("submit",searchTmdb);
   $("#tmdbSearchResults").addEventListener("click",e=>{const b=e.target.closest("[data-tmdb-select]");if(b){b.disabled=true;b.textContent="Loading…";chooseTmdbResult(b.dataset.tmdbSelect).catch(err=>msg($("#tmdbSearchMessage"),err.message||"Could not load details.",true));}});
   $("#contentForm").addEventListener("submit",saveContent);
