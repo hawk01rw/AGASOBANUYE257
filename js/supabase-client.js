@@ -38,7 +38,13 @@
       let query=client.from("public_catalogue").select(MOVIE_FIELDS);
       query=isUUID?query.eq("id",value):query.eq("slug",value);
       const {data,error}=await query.maybeSingle();
-      if(error)throw error;return data?mapMovie(data):null;
+      if(error)throw error;
+      if(!data)return null;
+      const item=mapMovie(data);
+      const playback=await client.rpc("get_content_playback",{target_content_id:data.id});
+      if(playback.error)throw playback.error;
+      if(playback.data){item.watchUrl=playback.data.watch_url||"";item.downloadUrl=playback.data.download_url||"";item.videoPath=playback.data.video_path||"";}
+      return item;
     },
     async signUp(email,password,displayName){if(!client)throw new Error("Supabase is not configured yet.");const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:displayName}}});if(error)throw error;return data;},
     async signIn(email,password){if(!client)throw new Error("Supabase is not configured yet.");const {data,error}=await client.auth.signInWithPassword({email,password});if(error)throw error;return data;},
