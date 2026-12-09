@@ -12,7 +12,7 @@ function publicConfig(env) {
   };
 }
 
-function applySecurityAndCacheHeaders(response, pathname) {
+function applySecurityAndCacheHeaders(response, pathname, requestUrl) {
   const headers = new Headers(response.headers);
   headers.set("X-Content-Type-Options", "nosniff");
   headers.set("X-Frame-Options", "DENY");
@@ -42,7 +42,7 @@ function applySecurityAndCacheHeaders(response, pathname) {
   } else if (/\.(?:html?)$/i.test(pathname) || pathname === "/") {
     headers.set("Cache-Control", "no-cache, max-age=0, must-revalidate");
   } else if (/\.(?:css|js|mjs|json|webmanifest)$/i.test(pathname)) {
-    const versioned = new URL(request.url).searchParams.has("v");
+    const versioned = requestUrl ? new URL(requestUrl).searchParams.has("v") : false;
     headers.set("Cache-Control", versioned
       ? "public, max-age=31536000, s-maxage=31536000, immutable"
       : "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
@@ -78,7 +78,7 @@ export default {
           "X-Content-Type-Options": "nosniff"
         }
       });
-      return applySecurityAndCacheHeaders(response, url.pathname);
+      return applySecurityAndCacheHeaders(response, url.pathname, request.url);
     }
 
     // Friendly admin route: always serve the login-protected admin application.
@@ -87,7 +87,7 @@ export default {
       const adminUrl = new URL("/admin.html" + url.search, url.origin);
       const adminRequest = new Request(adminUrl.toString(), request);
       const response = await env.ASSETS.fetch(adminRequest);
-      return applySecurityAndCacheHeaders(response, "/admin.html");
+      return applySecurityAndCacheHeaders(response, "/admin.html", request.url);
     }
 
     const response = await env.ASSETS.fetch(request);
