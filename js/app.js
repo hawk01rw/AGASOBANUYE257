@@ -52,10 +52,11 @@ function card(movie) {
     ? '<img src="' + escapeHTML(poster) + '" alt="' + title + ' poster" loading="lazy" decoding="async">'
     : '<div class="poster-placeholder" aria-hidden="true"><span>INDUNDIFILMS</span></div>';
   const isSaved = savedIds.has(String(movie.id));
+  const accessBadge = movie.isLocked ? '<span class="poster-access-badge">🔒 ' + Number(movie.priceAmount||0).toLocaleString() + ' ' + escapeHTML(movie.priceCurrency||"BIF") + '</span>' : "";
   return '<article class="poster-card" data-id="' + escapeHTML(movie.id) +
     '" tabindex="0" role="button" aria-label="Open ' + title + '">' +
     '<div class="poster-image">' + artwork +
-    '<div class="poster-top-badges"><span class="poster-label">' + genre + '</span><span class="poster-year-badge">' + year + '</span></div>' +
+    '<div class="poster-top-badges"><span class="poster-label">' + genre + '</span><span class="poster-year-badge">' + year + '</span>' + accessBadge + '</div>' +
     (newEpisode ? '<span class="new-episode-badge">NEW EP</span>' : '') +
     '<button class="favorite-toggle' + (isSaved ? ' is-saved' : '') + '" data-favorite-id="' + escapeHTML(movie.id) +
     '" type="button" aria-label="' + (isSaved ? 'Remove from' : 'Add to') + ' favorites" aria-pressed="' + isSaved + '">♥</button>' +
