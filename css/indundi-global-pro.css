@@ -32,3 +32,11 @@ button,input,select,textarea{font-family:var(--if-font-ui)!important}
 @media(max-width:760px){.lock-price-button{padding:7px 8px}}
 
 .poster-access-badge{display:inline-flex!important;align-items:center;gap:4px;margin:0 0 0 5px;padding:5px 7px;border:1px solid rgba(238,197,125,.28);border-radius:6px;background:rgba(10,12,17,.88);color:#f0d49a!important;font:800 8px Manrope,Arial,sans-serif!important;letter-spacing:.025em;box-shadow:0 4px 12px rgba(0,0,0,.2)}
+
+/* Signature lamp glow and gentle 3D lift for sign-in, sign-up and form panels */
+:where(.member-auth-dialog,.login-card,.login-panel,.admin-page .editor-modal,.newsletter,.vip-page-card)::before{animation:indundiLampPulse 7s ease-in-out infinite}
+@keyframes indundiLampPulse{0%,100%{opacity:.55;filter:blur(18px);transform:translateX(-50%) scale(.94)}50%{opacity:.95;filter:blur(25px);transform:translateX(-50%) scale(1.08)}}
+@media(hover:hover){
+ .member-auth-dialog[open]:hover,.login-card:hover,.login-panel:hover,.admin-page .editor-modal:hover,.newsletter:hover,.vip-page-card:hover{transform:translateY(-3px) rotateX(.7deg) rotateY(-.4deg)}
+}
+:where(.member-auth-submit,.member-google-button,.login-card button,.login-panel button,.admin-page .editor-modal button,.newsletter button,.comment-form button):active{transform:translateY(0) scale(.985)!important}
