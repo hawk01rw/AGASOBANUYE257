@@ -181,7 +181,7 @@ async function showTitle(m){
       const session=await window.AgasobanuyeDB.getSession();
       if(!session){status.textContent="Sign in or create an account first.";window.AgasobanuyeAuth?.open();return;}
       request.disabled=true;status.textContent="Submitting your request…";
-      await window.AgasobanuyeDB.requestContentPurchase({id:lockedTarget.id,title:lockedTarget.title,priceAmount:lockedTarget.priceAmount,priceCurrency:lockedTarget.priceCurrency});
+      await window.AgasobanuyeDB.requestContentPurchase({id:lockedTarget.id,title:lockedTarget.title,priceAmount:lockedTarget.priceAmount,priceCurrency:lockedTarget.priceCurrency,paymentReference:$("#purchaseGateReference")?.value||""});
       status.textContent="Request submitted. Contact the admin on WhatsApp and send your payment reference. Access opens after admin approval.";
       wa.hidden=false;request.textContent="Request submitted";
      }catch(error){status.textContent=error.message||"Could not submit request.";request.disabled=false;}
