@@ -1,14 +1,4 @@
--- Enforce paid-content visibility and playback access at the database layer.
-create or replace view public.public_catalogue
-with (security_barrier = true)
-as
-select id,title,slug,synopsis,genre,release_year,release_date,production_country,translator,quality,
-       poster_url,backdrop_url,thumbnail_url,tmdb_id,tmdb_vote_average,tmdb_vote_count,tmdb_metadata,
-       duration_minutes,language,featured,content_type,series_id,season_number,episode_number,episode_title,
-       is_locked,price_amount,price_currency,created_at
-from public.movies where published=true;
-grant select on public.public_catalogue to anon,authenticated;
-
+-- Database-enforced paid content visibility and playback access.
 create or replace function private.can_access_movie(p_movie_id uuid,p_series_id uuid,p_is_locked boolean)
 returns boolean language sql stable security definer set search_path=''
 as $$
@@ -18,6 +8,39 @@ as $$
 $$;
 revoke all on function private.can_access_movie(uuid,uuid,boolean) from public;
 grant execute on function private.can_access_movie(uuid,uuid,boolean) to anon,authenticated;
+
+create or replace function private.get_public_catalogue()
+returns table(
+ id uuid,title text,slug text,synopsis text,genre text,release_year integer,release_date date,
+ production_country text,translator text,quality text,poster_url text,backdrop_url text,thumbnail_url text,
+ tmdb_id bigint,tmdb_vote_average numeric,tmdb_vote_count integer,tmdb_metadata jsonb,duration_minutes integer,
+ language text,featured boolean,content_type text,series_id uuid,season_number integer,episode_number integer,
+ episode_title text,is_locked boolean,price_amount numeric,price_currency text,created_at timestamptz
+)
+language sql stable security definer set search_path=''
+as $$
+ select m.id,m.title,m.slug,m.synopsis,m.genre,m.release_year,m.release_date,m.production_country,m.translator,m.quality,
+        m.poster_url,m.backdrop_url,m.thumbnail_url,m.tmdb_id,m.tmdb_vote_average,m.tmdb_vote_count,m.tmdb_metadata,
+        m.duration_minutes,m.language,m.featured,m.content_type,m.series_id,m.season_number,m.episode_number,
+        m.episode_title,m.is_locked,m.price_amount,m.price_currency,m.created_at
+ from public.movies m where m.published=true order by m.created_at desc;
+$$;
+revoke all on function private.get_public_catalogue() from public;
+grant usage on schema private to anon,authenticated;
+grant execute on function private.get_public_catalogue() to anon,authenticated;
+
+create or replace function public.get_public_catalogue()
+returns table(
+ id uuid,title text,slug text,synopsis text,genre text,release_year integer,release_date date,
+ production_country text,translator text,quality text,poster_url text,backdrop_url text,thumbnail_url text,
+ tmdb_id bigint,tmdb_vote_average numeric,tmdb_vote_count integer,tmdb_metadata jsonb,duration_minutes integer,
+ language text,featured boolean,content_type text,series_id uuid,season_number integer,episode_number integer,
+ episode_title text,is_locked boolean,price_amount numeric,price_currency text,created_at timestamptz
+)
+language sql stable security invoker set search_path=public
+as $$ select * from private.get_public_catalogue(); $$;
+revoke all on function public.get_public_catalogue() from public;
+grant execute on function public.get_public_catalogue() to anon,authenticated;
 
 drop policy if exists "Published movies are public" on public.movies;
 drop policy if exists "Public can read free or purchased content" on public.movies;
