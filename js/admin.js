@@ -606,11 +606,23 @@
   document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{showView(b.dataset.view);document.body.classList.remove("admin-nav-open");menuToggle?.setAttribute("aria-expanded","false");}));
   function openEditor(){ $("#contentEditorCard").classList.add("editor-open"); document.body.classList.add("editor-modal-open"); }
   function closeEditor(){ $("#contentEditorCard").classList.remove("editor-open"); document.body.classList.remove("editor-modal-open"); }
+  document.addEventListener("keydown",event=>{
+    if(event.key==="Escape"){
+      if($("#contentEditorCard")?.classList.contains("editor-open"))closeEditor();
+      if(document.body.classList.contains("admin-nav-open")){document.body.classList.remove("admin-nav-open");menuToggle?.setAttribute("aria-expanded","false");}
+    }
+  });
+  window.addEventListener("hashchange",()=>{const view=location.hash.slice(1);if(view)showView(view);});
   function showView(name){
+    const validViews=["overview","movies","series","bulk","categories","newsletter","translators","announcements","vip","superadmin","analytics","settings"];
+    if(!validViews.includes(name))name="overview";
     document.querySelectorAll(".pro-view").forEach(v=>v.classList.toggle("active",v.id==="view-"+name));
     document.querySelectorAll(".pro-nav [data-view]").forEach(v=>v.classList.toggle("active",v.dataset.view===name));
     $("#viewTitle").textContent=({overview:"Overview",movies:"Movies",series:"Series",bulk:"Bulk Upload",categories:"Categories",superadmin:"Super Admin",analytics:"Analytics",settings:"Settings",translators:"Translators",announcements:"Announcements",vip:"VIP Members"})[name]||"Overview";
     if(name==="series")renderSeriesCatalogue();
+    document.title=({overview:"Overview",movies:"Movies",series:"Series",bulk:"Bulk Upload",categories:"Categories",newsletter:"Newsletter",translators:"Translators",announcements:"Announcements",vip:"VIP Members",superadmin:"Super Admin",analytics:"Analytics",settings:"Settings"})[name]+" — INDUNDIFILMS Admin";
+    if(location.hash!=="#"+name)history.replaceState(null,"","#"+name);
+    document.querySelectorAll(".pro-nav [data-view]").forEach(link=>link.setAttribute("aria-current",link.dataset.view===name?"page":"false"));
   }
   $("#addMovieButton").addEventListener("click",()=>{resetEditor();$("#contentType").value="movie";updateTypeFields();openEditor();});
   $("#addSeriesButton").addEventListener("click",()=>{resetEditor();$("#contentType").value="series";updateTypeFields();showView("movies");openEditor();});
