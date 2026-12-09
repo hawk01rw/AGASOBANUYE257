@@ -54,3 +54,6 @@
 .admin-login-brand strong{font-size:14px;font-weight:800;letter-spacing:.08em;color:#f4f7fa}
 .purchase-reference-field{grid-column:1/-1;display:grid;gap:6px;color:#cbd5e1;font-size:11px}
 .purchase-reference-field input{width:100%;padding:11px 13px;border:1px solid rgba(101,230,208,.2);border-radius:10px;background:#101321;color:#f4f7fa}
+
+.poster-access-badge{display:inline-flex;align-items:center;gap:4px;max-width:100%;padding:4px 7px;border:1px solid rgba(119,59,255,.45);border-radius:999px;background:rgba(12,10,28,.9);color:#c6b5ff;font-size:9px;font-weight:800;line-height:1;white-space:nowrap;box-shadow:0 4px 12px rgba(0,0,0,.3)}
+.poster-top-badges{gap:5px;flex-wrap:wrap}
