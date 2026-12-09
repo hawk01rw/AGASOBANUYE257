@@ -81,13 +81,17 @@ export default {
       return applySecurityAndCacheHeaders(response, url.pathname, request.url);
     }
 
-    // Friendly admin route: always serve the login-protected admin application.
-    // Keep query parameters (including cache-busting values) intact.
-    if (url.pathname === "/admin" || url.pathname === "/admin/") {
-      const adminUrl = new URL("/admin.html" + url.search, url.origin);
-      const adminRequest = new Request(adminUrl.toString(), request);
-      const response = await env.ASSETS.fetch(adminRequest);
-      return applySecurityAndCacheHeaders(response, "/admin.html", request.url);
+    // The admin dashboard has been retired. Preserve public content and
+    // administrator records in Supabase; do not expose the former admin UI.
+    if (url.pathname === "/admin" || url.pathname === "/admin/" || url.pathname === "/admin.html") {
+      return new Response("Not Found", {
+        status: 404,
+        headers: {
+          "Content-Type": "text/plain; charset=utf-8",
+          "Cache-Control": "no-store",
+          "X-Content-Type-Options": "nosniff"
+        }
+      });
     }
 
     const response = await env.ASSETS.fetch(request);
