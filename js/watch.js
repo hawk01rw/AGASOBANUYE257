@@ -110,9 +110,9 @@ function renderTmdbCredits(meta){
 }
 
 function updateWatchSeo(movie){
- const clean=String(movie.description||"Watch "+movie.title+" on AGASOBANUYE257.").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,300);
+ const clean=String(movie.description||"Watch "+movie.title+" on INDUNDIFILMS.").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,300);
  const canonical=location.origin+location.pathname+location.search;
- document.title=movie.title+" — Watch on AGASOBANUYE257";
+ document.title=movie.title+" — Watch on INDUNDIFILMS";
  const set=(kind,key,value)=>{let el=document.head.querySelector('meta['+kind+'="'+key+'"]');if(!el){el=document.createElement("meta");el.setAttribute(kind,key);document.head.appendChild(el);}el.setAttribute("content",value);};
  set("name","description",clean);set("property","og:title",document.title);set("property","og:description",clean);set("property","og:url",canonical);set("name","twitter:title",document.title);set("name","twitter:description",clean);
  const link=document.querySelector('link[rel="canonical"]');if(link)link.href=canonical;
@@ -139,7 +139,7 @@ async function refreshTmdbDetails(movie,meta){
 async function showTitle(m){
  if(!m)return;title=m;updateWatchSeo(m);
  const tmdb=m.tmdbMetadata||{};
- $("#watchTitle").textContent=m.title;const crumb=$("#watchBreadcrumbTitle");if(crumb)crumb.textContent=m.title;$("#watchDescription").textContent=m.description||tmdb.overview||"Watch this title on AGASOBANUYE257.";
+ $("#watchTitle").textContent=m.title;const crumb=$("#watchBreadcrumbTitle");if(crumb)crumb.textContent=m.title;$("#watchDescription").textContent=m.description||tmdb.overview||"Watch this title on INDUNDIFILMS.";
  $("#watchSynopsis").textContent=m.description||tmdb.overview||"No synopsis has been added yet.";
  const kind=m.type==="series"?"SERIES":m.type==="episode"?"EPISODE":"MOVIE";
  $("#watchMeta").textContent=kind+" · "+(m.genre||"Entertainment")+" · "+(m.year||"");
@@ -200,7 +200,7 @@ function renderRelated(){
  related=related.slice(0,8);
  const host=$("#relatedRow");
  if(!host)return;
- host.innerHTML=related.map(m=>'<article class="watch-recommendation-card" data-id="'+esc(m.id)+'" tabindex="0" role="button" aria-label="Watch '+esc(m.title)+'"><div class="watch-recommendation-poster"><img src="'+esc(imageKitAsset(m.poster)||"assets/agasobanuye257-logo.svg")+'" alt="" loading="lazy" decoding="async"><span class="watch-recommendation-genre">'+esc((m.genre||"Movie").split(/[,/&|]/)[0])+'</span><span class="watch-recommendation-year">'+esc(m.year||"")+'</span>'+(Number(m.partsCount||0)>1?'<span class="watch-recommendation-parts">'+Number(m.partsCount)+' parts</span>':'')+'</div><div class="watch-recommendation-info"><strong>'+esc(m.title)+'</strong><small>'+esc(m.language||"AGASOBANUYE257")+'</small></div></article>').join("")||'<p class="comments-empty">More titles will appear here as the catalogue grows.</p>';
+ host.innerHTML=related.map(m=>'<article class="watch-recommendation-card" data-id="'+esc(m.id)+'" tabindex="0" role="button" aria-label="Watch '+esc(m.title)+'"><div class="watch-recommendation-poster"><img src="'+esc(imageKitAsset(m.poster)||"assets/agasobanuye257-logo.svg")+'" alt="" loading="lazy" decoding="async"><span class="watch-recommendation-genre">'+esc((m.genre||"Movie").split(/[,/&|]/)[0])+'</span><span class="watch-recommendation-year">'+esc(m.year||"")+'</span>'+(Number(m.partsCount||0)>1?'<span class="watch-recommendation-parts">'+Number(m.partsCount)+' parts</span>':'')+'</div><div class="watch-recommendation-info"><strong>'+esc(m.title)+'</strong><small>'+esc(m.language||"INDUNDIFILMS")+'</small></div></article>').join("")||'<p class="comments-empty">More titles will appear here as the catalogue grows.</p>';
  const openCard=c=>{if(!c)return;const m=allTitles.find(x=>String(x.id)===c.dataset.id);if(m){sessionStorage.setItem("agasobanuyeSelectedTitle",JSON.stringify(m));location.href="watch.html?id="+encodeURIComponent(m.slug||m.id)}};
  host.onclick=e=>openCard(e.target.closest("[data-id]"));
  host.onkeydown=e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches("[data-id]")){e.preventDefault();openCard(e.target)}};
@@ -211,7 +211,7 @@ $("#seriesEpisodes").addEventListener("click",async e=>{const b=e.target.closest
 $("#watchNowButton").onclick=()=>{$("#watchPlayer").scrollIntoView({behavior:"smooth",block:"center"});const media=$("#watchPlayer video, #watchPlayer iframe");if(media)media.focus?.()};
 $("#watchlistButton").onclick=async()=>{if(!window.AgasobanuyeDB?.configured||!title?.id){alert("Sign in and connect your account to save titles.");return}try{await window.AgasobanuyeDB.toggleWatchlist(title.id,false);$("#watchlistButton").textContent="✓ Saved"}catch(e){alert(e.message||"Please sign in to save titles.")}};
 $("#shareTitleButton").onclick=async()=>{
- const shareData={title:title?.title||$("#watchTitle").textContent,text:"Watch "+(title?.title||"this title")+" on AGASOBANUYE257",url:location.href};
+ const shareData={title:title?.title||$("#watchTitle").textContent,text:"Watch "+(title?.title||"this title")+" on INDUNDIFILMS",url:location.href};
  const button=$("#shareTitleButton");
  try{
   if(navigator.share)await navigator.share(shareData);
