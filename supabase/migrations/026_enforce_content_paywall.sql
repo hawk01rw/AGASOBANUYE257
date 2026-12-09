@@ -1,3 +1,4 @@
+drop view if exists public.public_catalogue;
 -- Database-enforced paid content visibility and playback access.
 create or replace function private.can_access_movie(p_movie_id uuid,p_series_id uuid,p_is_locked boolean)
 returns boolean language sql stable security definer set search_path=''
