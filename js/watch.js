@@ -113,10 +113,23 @@ function renderTmdbCredits(meta){
 function updateWatchSeo(movie){
  const clean=String(movie.description||"Watch "+movie.title+" on INDUNDIFILMS.").replace(/<[^>]*>/g," ").replace(/\s+/g," ").trim().slice(0,300);
  const canonical=location.origin+location.pathname+location.search;
- document.title=movie.title+" — Watch on INDUNDIFILMS";
+ const pageTitle=String(movie.title||"Title")+" — Watch on INDUNDIFILMS";
+ document.title=pageTitle;
  const set=(kind,key,value)=>{let el=document.head.querySelector('meta['+kind+'="'+key+'"]');if(!el){el=document.createElement("meta");el.setAttribute(kind,key);document.head.appendChild(el);}el.setAttribute("content",value);};
- set("name","description",clean);set("property","og:title",document.title);set("property","og:description",clean);set("property","og:url",canonical);set("name","twitter:title",document.title);set("name","twitter:description",clean);
+ set("name","description",clean);set("name","robots","index,follow,max-image-preview:large");
+ set("property","og:type","video.movie");set("property","og:title",pageTitle);set("property","og:description",clean);set("property","og:url",canonical);
+ set("name","twitter:title",pageTitle);set("name","twitter:description",clean);
+ const poster=String(movie.poster||"").trim();
+ if(poster){set("property","og:image",poster);set("name","twitter:image",poster);}
  const link=document.querySelector('link[rel="canonical"]');if(link)link.href=canonical;
+ const schema={ "@context":"https://schema.org","@type":movie.type==="series"?"TVSeries":movie.type==="episode"?"TVEpisode":"Movie",
+   "name":String(movie.title||"Title"),"description":clean,"url":canonical,
+   "image":poster||undefined,"genre":movie.genre||undefined,"inLanguage":movie.language||undefined,
+   "datePublished":movie.releaseDate||undefined,"countryOfOrigin":movie.country||undefined,
+   "aggregateRating":Number(movie.voteAverage)>0?{"@type":"AggregateRating","ratingValue":Number(movie.voteAverage),"bestRating":10,"ratingCount":Number(movie.voteCount)||undefined}:undefined
+ };
+ let ld=document.getElementById("watchStructuredData");if(!ld){ld=document.createElement("script");ld.id="watchStructuredData";ld.type="application/ld+json";document.head.appendChild(ld);}
+ ld.textContent=JSON.stringify(schema);
 }
 
 async function refreshTmdbDetails(movie,meta){
