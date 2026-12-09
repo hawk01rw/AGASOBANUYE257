@@ -261,23 +261,27 @@
     return wrap;
   }
   function addEpisodeFilesToQueue(files){
-    const selected=Array.from(files||[]);
+    const selected=Array.from(files||[]).filter(file=>file.type.startsWith("video/"));
     if(!selected.length)return;
-    const start=Math.max(1,Number($("#bulkEpisodeStart").value)||1);
-    const existing=Array.from($("#bulkEpisodeRows").querySelectorAll("[data-bulk-episode-row]")).length;
+    const startNumber=Math.max(1,Number($("#bulkEpisodeStart").value)||1);
+    let rows=Array.from($("#bulkEpisodeRows").querySelectorAll("[data-bulk-episode-row]"));
     selected.forEach((file,index)=>{
-      if(!file.type.startsWith("video/"))return;
-      const number=start+existing+index;
       const base=file.name.replace(/\.[^.]+$/,"").replace(/[_-]+/g," ").trim();
-      const row=createBulkEpisodeRow({episodeNo:number,title:base,season:Number($("#bulkSeason").value)||1});
+      let row=rows.find(item=>!item.querySelector("[data-ep-title]").value.trim()&&!item.querySelector("[data-ep-file]").files.length&&!item.querySelector("[data-ep-download]").value.trim()&&!item.querySelector("[data-ep-watch]").value.trim());
+      if(!row){
+        const number=startNumber+rows.length;
+        row=createBulkEpisodeRow({episodeNo:number,title:base,season:Number($("#bulkSeason").value)||1});
+        rows.push(row);
+      }else{
+        row.querySelector("[data-ep-title]").value=base;
+      }
       const input=row.querySelector("[data-ep-file]");
       try{const transfer=new DataTransfer();transfer.items.add(file);input.files=transfer.files;}catch(_){}
-      row.querySelector("[data-ep-status]").textContent="Ready · "+file.name+" · add a download URL";
+      row.querySelector("[data-ep-status]").textContent="Ready · "+file.name+" · add the required download URL";
     });
     const summary=$("#bulkQueueSummary");
-    if(summary)summary.textContent=selected.length+" file(s) added · "+$("#bulkEpisodeRows").children.length+" episode rows in queue.";
+    if(summary)summary.textContent=selected.length+" file(s) added · "+rows.length+" episode rows in queue.";
   }
-
   function setBulkUploadMode(){
     const episode=$("#bulkType").value==="episode";
     $("#bulkSeriesWrap").hidden=!episode;$("#bulkSeasonWrap").hidden=!episode;
