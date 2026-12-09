@@ -11,9 +11,9 @@ function genreMatch(m,g){const a=String(m.genre||"").split(/[,/&|]/).map(x=>x.tr
 function card(m){
  const id=String(m.id),title=esc(m.title||"Untitled"),poster=imageURL(m.poster);
  const art=poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy" decoding="async">':'<div class="poster-placeholder"><span>INDUNDIFILMS</span></div>';
- const yes=saved.has(id),translator=String(m.translator||"").trim(),genre=String(m.genre||"Uncategorised").split(/[,/&|]/)[0].trim();
+ const yes=saved.has(id),translator=String(m.translator||"").trim(),genre=String(m.genre||"Uncategorised").split(/[,/&|]/)[0].trim(),accessBadge=m.isLocked?'<span class="poster-access-badge">🔒 '+Number(m.priceAmount||0).toLocaleString()+' '+esc(m.priceCurrency||"BIF")+"</span>":"";
  return '<article class="poster-card catalog-card" data-id="'+esc(id)+'" tabindex="0" role="button" aria-label="Watch '+title+'"><div class="poster-image">'+art+
- '<div class="poster-top-badges"><span class="poster-label">'+esc(genre)+'</span><span class="poster-year-badge">'+esc(m.year||"—")+'</span></div>'+
+ '<div class="poster-top-badges"><span class="poster-label">'+esc(genre)+'</span><span class="poster-year-badge">'+esc(m.year||"—")+'</span>'+accessBadge+'</div>'+
  (m.type==="series"&&m.hasNewEpisode?'<span class="new-episode-badge">NEW EP</span>':"")+
  '<button class="favorite-toggle '+(yes?"is-saved":"")+'" data-save="'+esc(id)+'" aria-label="Toggle favorite" aria-pressed="'+yes+'">♥</button>'+
  '<div class="poster-card-overlay"><h3>'+title+'</h3>'+(translator?'<div class="poster-translator"><span class="translator-mark" aria-hidden="true">AG</span><span>'+esc(translator)+'</span></div>':"")+'</div></div>'+
