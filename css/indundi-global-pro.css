@@ -21,3 +21,12 @@ button,input,select,textarea{font-family:var(--if-font-ui)!important}
 :where(.member-auth-submit,.login-card button,.login-panel button,.admin-page .editor-modal button,.newsletter button,.comment-form button):hover{transform:translateY(-2px);filter:brightness(1.06)}
 @media(max-width:600px){.agas-footer-brand img{width:48px!important;height:48px!important;min-width:48px!important;min-height:48px!important;flex-basis:48px!important}.agas-footer-brand>span{font-size:16px!important}}
 @media(prefers-reduced-motion:reduce){:where(.member-auth-dialog,.login-card,.login-panel,.admin-page .editor-modal,.newsletter,.vip-page-card),:where(.member-auth-dialog *, .login-card *, .login-panel *, .admin-page .editor-modal *, .newsletter *, .comment-form *){transition:none!important;animation:none!important}.member-auth-dialog,.login-card,.login-panel,.admin-page .editor-modal,.newsletter,.vip-page-card{transform:none!important}}
+
+/* Public panel entry and admin lock-price controls */
+.public-catalog-shortcut{display:inline-flex;justify-content:center;width:100%;margin:16px 0 0;padding:11px 13px;border:1px solid rgba(112,220,202,.22);border-radius:10px;color:#9ce9dc;text-decoration:none;font:700 10px var(--if-font-ui);background:rgba(112,220,202,.045);transition:.2s}
+.public-catalog-shortcut:hover{background:rgba(112,220,202,.1);border-color:rgba(112,220,202,.45)}
+.lock-price-button{display:inline-flex;align-items:center;gap:5px;margin-top:6px;padding:6px 8px;border:1px solid rgba(239,203,131,.25);border-radius:7px;background:rgba(239,203,131,.07);color:#ecd39d;font:700 8px Manrope,Arial,sans-serif;white-space:nowrap;cursor:pointer}
+.lock-price-button svg{width:12px;height:12px}
+.status-pill.locked-access{background:rgba(230,183,99,.1);color:#efce91;border-color:rgba(230,183,99,.23)}
+.status-pill.free-access{background:rgba(113,224,207,.08);color:#88ddcf;border-color:rgba(113,224,207,.2)}
+@media(max-width:760px){.lock-price-button{padding:7px 8px}}
