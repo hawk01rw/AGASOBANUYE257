@@ -10,7 +10,7 @@ function imageURL(v,transform="w-420,h-630,fo-auto,q-82"){if(!v)return"";try{con
 function genreMatch(m,g){const a=String(m.genre||"").split(/[,/&|]/).map(x=>x.trim().toLowerCase());if(g==="Others")return !a.some(x=>["action","drama","animation","erotic","romance","horror","comedy","highschool"].includes(x));return a.some(x=>x===g.toLowerCase()||x.includes(g.toLowerCase()));}
 function card(m){
  const id=String(m.id),title=esc(m.title||"Untitled"),poster=imageURL(m.poster);
- const art=poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy" decoding="async">':'<div class="poster-placeholder"><span>AGASOBANUYE<span>257</span></span></div>';
+ const art=poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy" decoding="async">':'<div class="poster-placeholder"><span>INDUNDIFILMS</span></div>';
  const yes=saved.has(id),translator=String(m.translator||"").trim(),genre=String(m.genre||"Uncategorised").split(/[,/&|]/)[0].trim();
  return '<article class="poster-card catalog-card" data-id="'+esc(id)+'" tabindex="0" role="button" aria-label="Watch '+title+'"><div class="poster-image">'+art+
  '<div class="poster-top-badges"><span class="poster-label">'+esc(genre)+'</span><span class="poster-year-badge">'+esc(m.year||"—")+'</span></div>'+
