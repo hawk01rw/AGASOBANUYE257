@@ -15,7 +15,7 @@
         }
       })
     : null;
-  const state = { catalogue: [], editing: null, session: null, selectedSeries: null, categories: [], translators: [], announcements: [], tmdbResults: [], tmdbMetadata: null, vipMembers: [], publicReadOnly: false };
+  const state = { catalogue: [], editing: null, session: null, selectedSeries: null, categories: [], translators: [], announcements: [], tmdbResults: [], tmdbMetadata: null, vipMembers: [] };
   const db = () => adminClient || window.AgasobanuyeDB?.client;
   const msg = (node, value, error=false) => { node.textContent=value; node.classList.toggle("error",error); };
   const esc = value => String(value ?? "").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -78,22 +78,6 @@
   }
 
 
-  async function showPublicCatalogue(){
-    state.publicReadOnly=true;
-    document.body.classList.add("admin-readonly");
-    $("#loginPanel").hidden=true;$("#studioPanel").hidden=false;$("#signOutButton").hidden=true;
-    document.querySelectorAll(".pro-view").forEach(v=>v.classList.toggle("active",v.id==="view-movies"));
-    $("#viewTitle").textContent="Public Content Catalogue";
-    const top=$("#view-movies .pro-card-head");
-    if(top){const p=top.querySelector("p");if(p)p.textContent="Browse all published INDUNDIFILMS titles. Sign in with an authorized administrator account to manage content.";}
-    $("#catalogueType").value="all";
-    msg($("#catalogueMessage"),"Loading public catalogue…");
-    const {data,error}=await db().rpc("get_public_catalogue");
-    if(error)throw error;
-    state.catalogue=(data||[]).sort((a,b)=>String(b.created_at).localeCompare(String(a.created_at)));renderCatalogue();
-    msg($("#catalogueMessage"),state.catalogue.length+" published titles available to browse.");
-  }
-
   async function requireAdmin() {
     if (!db()) throw new Error("Supabase is not configured. Check the public Supabase configuration.");
     const {data:{session},error}=await db().auth.getSession();
@@ -102,7 +86,7 @@
     const {data:profile,error:profileError}=await db().from("profiles").select("is_admin").eq("id",session.user.id).maybeSingle();
     if(profileError) throw new Error("Admin profile check failed: "+profileError.message);
     if(profile?.is_admin!==true) throw new Error("This signed-in account does not have administrator permission.");
-    state.session=session;state.publicReadOnly=false;document.body.classList.remove("admin-readonly");
+    state.session=session;document.body.classList.remove("admin-readonly");
     $("#adminEmail").textContent=session.user.email||"Administrator";
     $("#sidebarUser").textContent=(session.user.email||"admin").split("@")[0];$("#sidebarEmail").textContent=session.user.email||"";
     $("#dashboardDate").textContent=new Intl.DateTimeFormat("en",{weekday:"long",month:"long",day:"numeric",year:"numeric"}).format(new Date());
@@ -753,17 +737,37 @@
     catch(error){msg($("#adminMessage"),error.message,true);}
   });
   const yearNode=$("#year");if(yearNode)yearNode.textContent=new Date().getFullYear();updateTypeFields();setBulkUploadMode();
-  // The panel is public for read-only catalogue browsing. All editing and
-  // payment approvals remain behind the verified administrator profile.
+  // Always keep the dashboard private until an authenticated admin is verified.
+  $("#loginPanel").hidden=false;
+  $("#studioPanel").hidden=true;
+  $("#signOutButton").hidden=true;
+  document.body.classList.remove("admin-readonly");
   if (!db()) {
     msg($("#loginMessage"),"Supabase is not configured. Check the public Supabase configuration.",true);
   } else {
-    $("#loginPanel").hidden=false;$("#studioPanel").hidden=true;$("#signOutButton").hidden=true;
-    db().auth.getSession().then(({data,error})=>{
+    db().auth.getSession().then(async ({data,error})=>{
       if(error)throw error;
-      if(data.session){requireAdmin().catch(err=>{msg($("#loginMessage"),err.message||"Admin verification failed.",true);showPublicCatalogue().catch(e=>msg($("#catalogueMessage"),e.message,true));});}
-      else showPublicCatalogue().catch(e=>msg($("#catalogueMessage"),e.message,true));
-    }).catch(error=>{msg($("#loginMessage"),error.message||"Could not load catalogue.",true);});
-    msg($("#loginMessage"),"Admin sign-in is available below. Public visitors can browse published titles.");
+      if(!data.session){
+        $("#loginPanel").hidden=false;
+        $("#studioPanel").hidden=true;
+        msg($("#loginMessage"),"Sign in with an authorized administrator account.");
+        return;
+      }
+      try {
+        const authorized=await requireAdmin();
+        if(!authorized)throw new Error("Please sign in with an administrator account.");
+      } catch(authError) {
+        await db().auth.signOut();
+        state.session=null;
+        $("#loginPanel").hidden=false;
+        $("#studioPanel").hidden=true;
+        $("#signOutButton").hidden=true;
+        msg($("#loginMessage"),authError.message||"Administrator verification failed. Please sign in with an authorized account.",true);
+      }
+    }).catch(error=>{
+      $("#loginPanel").hidden=false;
+      $("#studioPanel").hidden=true;
+      msg($("#loginMessage"),error.message||"Could not verify administrator access.",true);
+    });
   }
 })();
