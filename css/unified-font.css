@@ -1,6 +1,6 @@
-/* INDUNDIFILMS signature typography — Manrope: modern, clean and legible. */
-:root{--indundi-font:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif}
+/* INDUNDIFILMS signature typography — Georgia across the entire site. */
+:root{--indundi-font:"Georgia","Times New Roman",serif}
 html,body,body *,body *::before,body *::after{font-family:var(--indundi-font)!important}
 html body input::placeholder,html body textarea::placeholder{font-family:var(--indundi-font)!important}
-html body :is(h1,h2,h3,h4,.cineva-brand b,.pro-brand b,.watch-brand b,.agas-footer-brand span){font-family:var(--indundi-font)!important;font-weight:800;letter-spacing:-.035em}
+html body :is(h1,h2,h3,h4,.cineva-brand b,.pro-brand b,.watch-brand b,.agas-footer-brand span){font-family:var(--indundi-font)!important;font-weight:700;letter-spacing:-.025em}
 html body :is(input,textarea,select,button){font-family:var(--indundi-font)!important}
