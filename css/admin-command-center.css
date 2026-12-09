@@ -396,3 +396,65 @@ body.admin-page,
  .admin-page .bulk-episode-fields .full-field{grid-column:auto}
 }
 @media(prefers-reduced-motion:reduce){.admin-page .pro-view.active{animation:none}}
+
+
+/* 2026-12-09 — repair admin content being clipped behind the fixed sidebar */
+.admin-page,
+.admin-page .pro-shell{width:100%;min-width:0;overflow-x:clip}
+.admin-page .pro-sidebar{width:252px!important;box-sizing:border-box!important}
+.admin-page .pro-main{
+  position:relative!important;
+  display:block!important;
+  width:calc(100% - 252px)!important;
+  max-width:calc(100% - 252px)!important;
+  min-width:0!important;
+  margin-left:252px!important;
+  padding:0 26px 46px!important;
+  box-sizing:border-box!important;
+  overflow-x:clip!important;
+}
+.admin-page .pro-view,
+.admin-page .pro-view.active,
+.admin-page .pro-card,
+.admin-page .pro-card-head,
+.admin-page #vipGrantForm{
+  min-width:0!important;
+  max-width:100%!important;
+  box-sizing:border-box!important;
+}
+.admin-page .pro-card-head{
+  display:flex!important;
+  justify-content:space-between!important;
+  align-items:flex-start!important;
+  gap:18px!important;
+}
+.admin-page .pro-card-head>div{flex:1 1 auto!important;min-width:0!important}
+.admin-page #vipGrantForm .form-grid{
+  display:grid!important;
+  width:100%!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:16px!important;
+  margin:0!important;
+}
+.admin-page #vipGrantForm .form-grid>label{
+  width:100%!important;min-width:0!important;max-width:100%!important;
+  box-sizing:border-box!important;overflow-wrap:anywhere!important;
+}
+.admin-page #vipGrantForm .form-grid>label>*{max-width:100%!important}
+.admin-page #vipGrantForm .pro-head-buttons{margin-top:18px!important}
+@media(max-width:1100px){
+  .admin-page .pro-sidebar{width:220px!important}
+  .admin-page .pro-main{
+    width:calc(100% - 220px)!important;max-width:calc(100% - 220px)!important;
+    margin-left:220px!important;padding:0 18px 38px!important;
+  }
+}
+@media(max-width:760px){
+  .admin-page .pro-sidebar{width:252px!important}
+  .admin-page .pro-main{
+    width:100%!important;max-width:100%!important;margin-left:0!important;
+    padding:0 12px 30px!important;
+  }
+  .admin-page #vipGrantForm .form-grid{grid-template-columns:minmax(0,1fr)!important}
+  .admin-page .pro-card-head{flex-wrap:wrap!important}
+}
