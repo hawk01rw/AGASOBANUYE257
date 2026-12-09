@@ -105,3 +105,8 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .panel{padding:15px}
  .topbar h1{font-size:17px}
 }
+
+/* Compact access controls in the content library */
+#contentTable td{vertical-align:middle}
+#contentTable .status-pill{white-space:nowrap}
+#contentTable .lock-price-button{display:inline-flex}
