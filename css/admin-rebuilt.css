@@ -176,3 +176,14 @@ body.admin-page{margin:0;min-height:100vh;background:radial-gradient(ellipse at 
 }
 @media(max-width:430px){.pro-stats,.pro-stats.compact,.quick-actions{grid-template-columns:repeat(2,minmax(0,1fr))}.pro-welcome{align-items:flex-start;flex-direction:column}.catalogue-item{align-items:flex-start;flex-wrap:wrap}.catalogue-actions{width:100%;justify-content:flex-start}.login-panel{padding:22px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+
+/* Shared states used by catalogue, episode and payment management */
+.status-pill,.status-badge,.content-lock-badge{display:inline-flex;align-items:center;gap:5px;width:max-content;max-width:100%;padding:4px 8px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.045);color:#cbd7e7;font-size:9px;font-weight:700}
+.status-pill.published,.status-badge.success{border-color:rgba(79,211,165,.24);background:rgba(79,211,165,.09);color:#74e6bc}
+.status-pill.draft,.status-badge.warning{border-color:rgba(242,200,121,.24);background:rgba(242,200,121,.08);color:var(--warning)}
+.status-pill.inactive,.status-badge.danger{border-color:rgba(255,129,149,.24);background:rgba(255,129,149,.08);color:var(--danger)}
+.catalogue-item .admin-button.danger,.admin-button.danger{border-color:rgba(255,129,149,.25);background:rgba(255,129,149,.08);color:#ff9aaa}
+.pro-table .admin-button{white-space:nowrap}
+.pro-card .empty-state,.catalogue-list .empty-state{padding:24px;text-align:center;color:var(--muted)}
+.admin-page .pro-view:target{scroll-margin-top:95px}
+@media print{.pro-sidebar,.pro-topbar,.admin-button{display:none!important}.pro-main{width:100%;margin:0;padding:0}.pro-view{display:block!important}}
