@@ -19,15 +19,35 @@ function applySecurityAndCacheHeaders(response, pathname) {
   headers.set("Referrer-Policy", "strict-origin-when-cross-origin");
   headers.set("Permissions-Policy", "camera=(), microphone=(), geolocation=(), payment=()");
   headers.set("Strict-Transport-Security", "max-age=31536000; includeSubDomains");
+  headers.set("X-Permitted-Cross-Domain-Policies", "none");
+  headers.set("Cross-Origin-Opener-Policy", "same-origin-allow-popups");
+  headers.set("Content-Security-Policy", [
+    "default-src 'self'",
+    "base-uri 'self'",
+    "object-src 'none'",
+    "frame-ancestors 'none'",
+    "form-action 'self' https:",
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data: blob: https:",
+    "font-src 'self' data:",
+    "connect-src 'self' https://owpmwujpvtdfbcagffcm.supabase.co wss://owpmwujpvtdfbcagffcm.supabase.co https://ik.imagekit.io https://upload.imagekit.io",
+    "media-src 'self' blob: https:",
+    "frame-src https:",
+    "upgrade-insecure-requests"
+  ].join("; "));
 
   if (pathname === "/supabase-config.js") {
     headers.set("Cache-Control", "no-store");
   } else if (/\.(?:html?)$/i.test(pathname) || pathname === "/") {
     headers.set("Cache-Control", "no-cache, max-age=0, must-revalidate");
   } else if (/\.(?:css|js|mjs|json|webmanifest)$/i.test(pathname)) {
-    headers.set("Cache-Control", "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
+    const versioned = new URL(request.url).searchParams.has("v");
+    headers.set("Cache-Control", versioned
+      ? "public, max-age=31536000, s-maxage=31536000, immutable"
+      : "public, max-age=3600, s-maxage=86400, stale-while-revalidate=604800");
   } else if (/\.(?:avif|webp|png|jpe?g|gif|svg|ico|woff2?|ttf|otf)$/i.test(pathname)) {
-    headers.set("Cache-Control", "public, max-age=86400, s-maxage=604800, stale-while-revalidate=2592000");
+    headers.set("Cache-Control", "public, max-age=2592000, s-maxage=31536000, stale-while-revalidate=2592000");
   }
   return new Response(response.body, {
     status: response.status,
