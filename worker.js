@@ -81,9 +81,13 @@ export default {
       return applySecurityAndCacheHeaders(response, url.pathname, request.url);
     }
 
-    // Route the new admin portal to its login screen. Dashboard data remains
-    // protected by Supabase authentication and administrator-only RLS policies.
+    // Public read-only catalogue at /admin; management remains behind Supabase admin auth.
     if (url.pathname === "/admin" || url.pathname === "/admin/") {
+      const target = new URL("/admin/catalog.html" + url.search, url.origin);
+      const response = await env.ASSETS.fetch(new Request(target.toString(), request));
+      return applySecurityAndCacheHeaders(response, "/admin/catalog.html", request.url);
+    }
+    if (url.pathname === "/admin/login" || url.pathname === "/admin/login/") {
       const target = new URL("/admin/index.html" + url.search, url.origin);
       const response = await env.ASSETS.fetch(new Request(target.toString(), request));
       return applySecurityAndCacheHeaders(response, "/admin/index.html", request.url);
