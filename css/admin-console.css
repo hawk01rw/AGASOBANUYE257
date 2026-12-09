@@ -152,3 +152,23 @@ button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,te
  .check-row{align-items:flex-start;flex-direction:column;gap:7px}
  .check-label{white-space:normal}
 }
+
+
+/* Quick actions integrated into the Admin Studio sidebar flow */
+.sidebar-quick{margin-top:22px;padding-top:17px;border-top:1px solid var(--line)}
+.sidebar-quick .nav-caption{padding-bottom:5px}
+.sidebar-quick-copy{margin:0 10px 10px;color:#74869c;font:500 9px/1.5 Manrope,Arial,sans-serif}
+.sidebar-quick-action{display:flex;align-items:center;gap:9px;width:100%;min-width:0;padding:9px 8px;border:1px solid transparent;border-radius:9px;background:transparent;color:#dce7f4;text-align:left;transition:background .18s,border-color .18s}
+.sidebar-quick-action:hover{border-color:rgba(114,223,208,.16);background:rgba(114,223,208,.055)}
+.sidebar-quick-action>span:nth-child(2){min-width:0;flex:1}
+.sidebar-quick-action b,.sidebar-quick-action small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-quick-action b{font:800 9px/1.4 Manrope,Arial,sans-serif}
+.sidebar-quick-action small{margin-top:3px;color:#8192a8;font:500 8px/1.4 Manrope,Arial,sans-serif}
+.sidebar-quick-action>svg{width:13px;height:13px;flex:none;color:#71849a}
+.sidebar-quick-icon{display:grid;place-items:center;width:29px;height:29px;flex:none;border:1px solid rgba(114,223,208,.12);border-radius:8px;background:rgba(114,223,208,.1);color:var(--mint)}
+.sidebar-quick-icon svg{width:14px;height:14px}
+.sidebar-quick-icon.violet-bg{background:#9278f51c;color:#b19cff}
+.sidebar-quick-icon.blue-bg{background:#68a9ed1c;color:#83b9ef}
+#view-overview>.content-grid{grid-template-columns:minmax(0,1fr)}
+@media(max-height:760px) and (min-width:761px){.sidebar{overflow-y:auto}.sidebar-bottom{margin-top:20px}}
+@media(max-width:760px){.sidebar{overflow-y:auto}.sidebar-quick{margin-top:17px}.sidebar-bottom{margin-top:20px}}
