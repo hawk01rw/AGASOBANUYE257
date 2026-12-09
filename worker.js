@@ -81,17 +81,20 @@ export default {
       return applySecurityAndCacheHeaders(response, url.pathname, request.url);
     }
 
-    // The admin dashboard has been retired. Preserve public content and
-    // administrator records in Supabase; do not expose the former admin UI.
-    if (url.pathname === "/admin" || url.pathname === "/admin/" || url.pathname === "/admin.html") {
-      return new Response("Not Found", {
-        status: 404,
-        headers: {
-          "Content-Type": "text/plain; charset=utf-8",
-          "Cache-Control": "no-store",
-          "X-Content-Type-Options": "nosniff"
-        }
-      });
+    // Route the new admin portal to its login screen. Dashboard data remains
+    // protected by Supabase authentication and administrator-only RLS policies.
+    if (url.pathname === "/admin" || url.pathname === "/admin/") {
+      const target = new URL("/admin/index.html" + url.search, url.origin);
+      const response = await env.ASSETS.fetch(new Request(target.toString(), request));
+      return applySecurityAndCacheHeaders(response, "/admin/index.html", request.url);
+    }
+    if (url.pathname === "/admin/dashboard") {
+      const target = new URL("/admin/dashboard.html" + url.search, url.origin);
+      const response = await env.ASSETS.fetch(new Request(target.toString(), request));
+      return applySecurityAndCacheHeaders(response, "/admin/dashboard.html", request.url);
+    }
+    if (url.pathname === "/admin.html") {
+      return Response.redirect(new URL("/admin/", url.origin), 302);
     }
 
     const response = await env.ASSETS.fetch(request);
