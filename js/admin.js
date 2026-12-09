@@ -88,7 +88,7 @@
     if(top){const p=top.querySelector("p");if(p)p.textContent="Browse all published INDUNDIFILMS titles. Sign in with an authorized administrator account to manage content.";}
     $("#catalogueType").value="all";
     msg($("#catalogueMessage"),"Loading public catalogue…");
-    const {data,error}=await db().from("movies").select("id,title,slug,genre,release_year,content_type,series_id,season_number,episode_number,episode_title,published,is_locked,price_amount,price_currency,created_at").eq("published",true).order("created_at",{ascending:false}).limit(5000);
+    const {data,error}=await db().from("public_catalogue").select("id,title,slug,genre,release_year,content_type,series_id,season_number,episode_number,episode_title,published,is_locked,price_amount,price_currency,created_at").order("created_at",{ascending:false}).limit(5000);
     if(error)throw error;
     state.catalogue=data||[];renderCatalogue();
     msg($("#catalogueMessage"),state.catalogue.length+" published titles available to browse.");
