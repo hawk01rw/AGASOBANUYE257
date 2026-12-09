@@ -234,3 +234,29 @@ td{padding:13px 14px}
 .episodes-action svg{width:13px;height:13px}
 #contentModal.bulk-episode-focus .bulk-episode-panel{border-color:rgba(112,219,204,.55);box-shadow:0 0 0 3px rgba(112,219,204,.07),0 16px 44px rgba(0,0,0,.22)}
 #contentModal.bulk-episode-focus .bulk-head b{font-size:14px}
+
+/* Structured bulk episode form — independent from file-based content editor */
+.bulk-episode-builder{padding:18px!important;background:linear-gradient(150deg,rgba(15,29,43,.98),rgba(9,16,27,.99))!important}
+.bulk-episode-builder .bulk-head{align-items:flex-start;margin-bottom:14px}
+.bulk-episode-builder .bulk-head b{font-size:15px}
+.bulk-episode-builder .bulk-head p{max-width:700px;font-size:10px}
+.bulk-row-toolbar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid rgba(150,180,205,.13);color:#9db2c7;font:700 10px Manrope,Arial,sans-serif}
+.bulk-episode-rows{display:grid;gap:12px;max-height:62vh;overflow:auto;padding:2px 5px 5px 0;scrollbar-width:thin}
+.bulk-episode-row{padding:13px;border:1px solid rgba(135,164,192,.18);border-radius:11px;background:rgba(6,14,24,.75)}
+.bulk-episode-row-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:11px}
+.bulk-episode-row-head>div{display:flex;align-items:center;gap:9px}
+.bulk-episode-row-name{color:#f0f6fb;font:800 11px Manrope,Arial,sans-serif}
+.bulk-episode-status{padding:4px 8px;border-radius:30px;background:rgba(160,177,195,.10);color:#aabbd0;font:700 8px Manrope,Arial,sans-serif}
+.bulk-episode-status.success{background:rgba(57,191,145,.12);color:#71dbb2}
+.bulk-episode-status.error{background:rgba(237,103,121,.12);color:#ff9ca8}
+.bulk-episode-status.working{background:rgba(105,172,238,.12);color:#9bcaff}
+.bulk-remove-row{border:1px solid rgba(239,119,135,.22);border-radius:7px;background:rgba(239,119,135,.07);color:#f09aa5;padding:6px 10px;font:700 9px Manrope,Arial,sans-serif;cursor:pointer}
+.bulk-episode-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 12px}
+.bulk-episode-fields label{display:flex;flex-direction:column;gap:6px;color:#c6d4e1;font:700 9px Manrope,Arial,sans-serif}
+.bulk-episode-fields input,.bulk-episode-fields textarea{width:100%;min-width:0;min-height:36px;padding:8px 10px;border:1px solid rgba(137,166,193,.2);border-radius:7px;background:#081321;color:#f2f7fb;font:500 10px Manrope,Arial,sans-serif}
+.bulk-episode-fields input:focus,.bulk-episode-fields textarea:focus{outline:none;border-color:#64cbbb;box-shadow:0 0 0 3px rgba(100,203,187,.1)}
+.bulk-episode-fields textarea{resize:vertical;min-height:56px}
+.bulk-field-wide{grid-column:1/-1}
+.bulk-footer-actions{display:flex;justify-content:flex-end;gap:9px;padding-top:13px;border-top:1px solid rgba(150,180,205,.13)}
+.bulk-episode-builder .bulk-help{margin-top:10px}
+@media(max-width:720px){.bulk-episode-fields{grid-template-columns:1fr}.bulk-field-wide{grid-column:auto}.bulk-row-toolbar{align-items:flex-start;flex-direction:column}.bulk-episode-rows{max-height:unset}.bulk-footer-actions{flex-direction:column}.bulk-footer-actions button{width:100%}}
