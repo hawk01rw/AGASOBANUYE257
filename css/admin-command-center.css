@@ -114,7 +114,7 @@ body.admin-page{
 }
 @media(max-width:760px){
  body.admin-page .pro-sidebar{transform:translateX(-102%);transition:transform .22s ease;z-index:100}
- body.admin-page .pro-sidebar.open{transform:translateX(0)}
+ body.admin-page.admin-nav-open .pro-sidebar{transform:translateX(0)}
  body.admin-page main.pro-main{margin-left:0!important;padding:0 12px 30px!important}
  body.admin-page .pro-topbar{margin:0 -12px 14px!important;padding:10px 12px!important;min-height:66px!important}
  body.admin-page .pro-mobile-menu{display:inline-grid!important;place-items:center;width:36px;height:36px;border:1px solid var(--ac-line);border-radius:9px;background:#151a29;color:#e9efff}
