@@ -15,13 +15,13 @@
       moviesRequest=(async()=>{
         const {data,error}=await client.rpc("get_public_catalogue");
         if(error)throw error;
-        moviesCache=(data||[]).filter(row=>row.content_type!=="episode").map(mapMovie).sort((a,b)=>Number(b.featured)-Number(a.featured)||String(b.createdAt).localeCompare(String(a.createdAt)));
+        const catalogueRows=data||[];
+        moviesCache=catalogueRows.filter(row=>row.content_type!=="episode").map(mapMovie).sort((a,b)=>Number(b.featured)-Number(a.featured)||String(b.createdAt).localeCompare(String(a.createdAt)));
         const seriesIds=moviesCache.filter(item=>item.type==="series").map(item=>item.id);
         if(seriesIds.length){
-          const {data:episodeRows,error:episodeError}=await client.from("movies").select("series_id,created_at").eq("published",true).eq("content_type","episode").in("series_id",seriesIds).order("created_at",{ascending:false});
-          if(episodeError)console.warn("Recent series episodes could not be checked:",episodeError);
+          const episodeRows=catalogueRows.filter(row=>row.content_type==="episode"&&seriesIds.includes(row.series_id)).sort((a,b)=>String(b.created_at||"").localeCompare(String(a.created_at||"")));
           const latestBySeries=new Map(),countBySeries=new Map(),cutoff=Date.now()-21*24*60*60*1000;
-          (episodeRows||[]).forEach(row=>{const key=String(row.series_id),stamp=row.created_at||"";if(!latestBySeries.has(key))latestBySeries.set(key,stamp);if(stamp&&new Date(stamp).getTime()>=cutoff)countBySeries.set(key,(countBySeries.get(key)||0)+1);});
+          episodeRows.forEach(row=>{const key=String(row.series_id),stamp=row.created_at||"";if(!latestBySeries.has(key))latestBySeries.set(key,stamp);if(stamp&&new Date(stamp).getTime()>=cutoff)countBySeries.set(key,(countBySeries.get(key)||0)+1);});
           moviesCache.forEach(item=>{if(item.type==="series"){item.latestEpisodeAt=latestBySeries.get(String(item.id))||"";item.newEpisodeCount=countBySeries.get(String(item.id))||0;item.hasNewEpisode=item.newEpisodeCount>0;}});
         }
         moviesCacheAt=Date.now();
