@@ -1,0 +1,50 @@
+/* INDUNDIFILMS premium interaction layer: circular brand, public catalogue, 3D lamp forms. */
+.agas-footer-main{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.agas-footer-brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none;color:var(--if-text,#f4f7fa)}
+.agas-footer-brand img{width:62px;height:62px;flex:0 0 62px;object-fit:contain;border-radius:50%;box-shadow:0 8px 24px rgba(0,0,0,.35),0 0 24px rgba(101,230,208,.12)}
+.agas-footer-brand span{display:flex;flex-direction:column;gap:4px;font-size:18px;font-weight:800;letter-spacing:-.04em}
+.agas-footer-brand small{font-size:8px;letter-spacing:.16em;color:var(--if-muted,#aeb5c8)}
+.indundi-site-logo,.indundi-loader-logo,.indundi-admin-logo{border-radius:50%;overflow:hidden}
+.content-purchase-gate{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:14px;margin:16px 0;padding:20px;border:1px solid rgba(119,59,255,.38);border-radius:18px;background:radial-gradient(ellipse at 12% 0,rgba(101,230,208,.13),transparent 45%),linear-gradient(145deg,#171a2b,#090b16);box-shadow:0 18px 46px rgba(0,0,0,.28),inset 0 1px rgba(255,255,255,.05)}
+.content-purchase-gate[hidden]{display:none}
+.purchase-gate-icon{width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(145deg,rgba(101,230,208,.18),rgba(119,59,255,.22));color:#65e6d0;font-size:24px}
+.purchase-gate-copy h2{margin:3px 0 5px;font-size:18px}.purchase-gate-copy p{margin:0;color:#aeb5c8;font-size:12px;line-height:1.5}
+#purchaseGatePrice{color:#65e6d0;font-size:17px;white-space:nowrap}
+#purchaseGateWhatsApp{grid-column:2 / 4;width:max-content}
+#purchaseGateMessage{grid-column:1 / -1;margin:0;color:#b8c4d7;font-size:11px;line-height:1.5}
+.paywall-fields{align-items:center}
+.paywall-lock-option{display:flex!important;align-items:center;gap:10px;padding:12px;border:1px solid rgba(119,59,255,.35);border-radius:12px;background:rgba(119,59,255,.08)}
+.paywall-lock-option input{width:18px;height:18px;accent-color:#773bff}
+.paywall-lock-option span{display:flex;flex-direction:column;gap:4px}
+.paywall-lock-option small{font-size:10px;color:#aeb5c8}
+.catalogue-copy>small:last-child{color:#65e6d0}
+.admin-readonly{min-height:100vh}
+.admin-readonly .pro-sidebar{display:none!important}
+.admin-readonly .pro-main{width:100%!important;margin:0!important}
+.admin-readonly .pro-topbar{position:sticky;top:0;z-index:10}
+.admin-readonly .pro-view:not(#view-movies){display:none!important}
+.admin-readonly #view-movies .pro-card:not(:first-child){display:none!important}
+.admin-readonly #addMovieButton,.admin-readonly #view-movies [data-view="bulk"],.admin-readonly #tmdbSearchCard,.admin-readonly #contentEditorCard,.admin-readonly .catalogue-actions{display:none!important}
+.admin-readonly #publicAdminSignIn{display:inline-flex!important}
+.admin-readonly .pro-welcome,.admin-readonly #adminStats{display:none!important}
+.admin-readonly #view-movies .pro-card-head{margin-bottom:12px}
+.admin-readonly #catalogueType{display:inline-block}
+.admin-readonly #refreshCatalogue{display:none}
+.admin-readonly .catalogue-item{cursor:default}
+.admin-readonly .catalogue-item .status-pill{display:inline-flex}
+.admin-readonly .pro-table-wrap button{display:none!important}
+/* Soft 3D tilt, layered fields and a warm/cool lamp glow on every auth/form surface. */
+.member-auth-dialog{position:relative;overflow:hidden;isolation:isolate;perspective:1100px}
+.member-auth-dialog:before{content:"";position:absolute;z-index:-1;top:-85px;left:50%;width:240px;height:210px;transform:translateX(-50%);background:radial-gradient(ellipse,rgba(101,230,208,.24),rgba(119,59,255,.12) 38%,transparent 72%);filter:blur(14px);pointer-events:none}
+.member-auth-dialog:after{content:"";position:absolute;z-index:-1;top:0;left:50%;width:70px;height:3px;transform:translateX(-50%);border-radius:50%;background:#65e6d0;box-shadow:0 0 12px #65e6d0,0 0 34px #773bff,0 20px 55px 25px rgba(119,59,255,.1);pointer-events:none}
+.member-auth-dialog input,.member-auth-dialog button,.admin-form input,.admin-form select,.admin-form textarea,.comment-form input,.comment-form textarea{transition:transform .24s cubic-bezier(.2,.8,.2,1),box-shadow .24s,border-color .24s,filter .24s}
+.member-auth-dialog input:focus,.admin-form input:focus,.admin-form select:focus,.admin-form textarea:focus,.comment-form input:focus,.comment-form textarea:focus{transform:translateY(-2px) translateZ(5px);box-shadow:0 0 0 3px rgba(101,230,208,.13),0 10px 24px rgba(0,0,0,.22)!important;border-color:#65e6d0!important}
+.member-auth-submit,.member-google-button,.admin-form button,.comment-form button{transform:translateZ(0);box-shadow:0 8px 18px rgba(0,0,0,.22),inset 0 1px rgba(255,255,255,.12)}
+.member-auth-submit:hover,.admin-form button:hover,.comment-form button:hover{transform:translateY(-2px) translateZ(7px);filter:brightness(1.06)}
+.login-panel{position:relative;isolation:isolate}
+.login-panel:after{background:radial-gradient(ellipse at 50% 0,rgba(101,230,208,.22),rgba(119,59,255,.12) 30%,transparent 68%),conic-gradient(from 35deg,transparent 0 22%,rgba(101,230,208,.1) 28%,transparent 39% 62%,rgba(119,59,255,.1) 70%,transparent 80%)!important}
+.login-panel .section-kicker:before{content:"";display:block;width:42px;height:3px;margin:0 auto 14px;border-radius:50%;background:#65e6d0;box-shadow:0 0 12px #65e6d0,0 0 30px #773bff}
+.admin-form,.comment-form{perspective:1000px}
+.admin-form label,.comment-form>*{transform-style:preserve-3d}
+@media(max-width:650px){.content-purchase-gate{grid-template-columns:auto 1fr;padding:15px}.content-purchase-gate>strong{grid-column:2;grid-row:2}#requestContentPurchase{grid-column:1 / -1;width:100%}#purchaseGateWhatsApp{grid-column:1 / -1}.agas-footer-brand img{width:52px;height:52px;flex-basis:52px}}
+@media(prefers-reduced-motion:reduce){.member-auth-dialog input,.member-auth-dialog button,.admin-form input,.admin-form select,.admin-form textarea,.comment-form input,.comment-form textarea{transition:none!important}.member-auth-submit:hover,.admin-form button:hover,.comment-form button:hover{transform:none}}
