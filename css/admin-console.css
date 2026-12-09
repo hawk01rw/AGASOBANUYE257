@@ -228,3 +228,9 @@ td{padding:13px 14px}
 #contentTable tr:hover td{background:rgba(114,223,208,.035)}
 .parts-editor>p{max-width:650px}
 @media(max-width:760px){.table-scroll{max-height:unset}.row-actions{min-width:130px}}
+
+/* Series-row shortcut to the focused bulk episode workflow */
+.episodes-action{display:inline-flex!important;align-items:center;justify-content:center;gap:6px;min-height:30px;padding:0 10px!important;border:1px solid rgba(112,219,204,.28)!important;border-radius:8px!important;background:rgba(65,190,173,.10)!important;color:#8ce4d5!important;font:800 9px Manrope,Arial,sans-serif!important;white-space:nowrap}
+.episodes-action svg{width:13px;height:13px}
+#contentModal.bulk-episode-focus .bulk-episode-panel{border-color:rgba(112,219,204,.55);box-shadow:0 0 0 3px rgba(112,219,204,.07),0 16px 44px rgba(0,0,0,.22)}
+#contentModal.bulk-episode-focus .bulk-head b{font-size:14px}
