@@ -1,0 +1,7 @@
+/* Official INDUNDIFILMS circular INF mark */
+.indundi-site-logo{display:block;width:clamp(38px,4vw,48px);height:clamp(38px,4vw,48px);flex:0 0 auto;object-fit:contain;border-radius:50%;overflow:hidden}
+.cineva-brand{display:flex;align-items:center;gap:10px}
+.pro-brand{display:flex;align-items:center;gap:10px}
+.indundi-admin-logo{width:48px;height:48px}
+.indundi-loader-logo{display:block;width:64px;height:64px;object-fit:contain;border-radius:50%;margin:0 auto 10px}
+@media(max-width:600px){.indundi-site-logo{width:36px;height:36px}.indundi-admin-logo{width:42px;height:42px}}
