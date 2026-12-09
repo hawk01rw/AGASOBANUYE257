@@ -2,7 +2,7 @@
   const config=window.AGASOBANUYE257_CONFIG||{};
   const ready=!!(window.supabase&&config.supabaseUrl&&config.supabaseAnonKey&&!config.supabaseUrl.includes("YOUR_PROJECT_ID")&&!config.supabaseAnonKey.includes("YOUR_SUPABASE"));
   const client=ready?window.supabase.createClient(config.supabaseUrl,config.supabaseAnonKey):null;
-  const MOVIE_FIELDS="id,title,slug,synopsis,genre,release_year,release_date,production_country,translator,quality,poster_url,backdrop_url,thumbnail_url,tmdb_id,tmdb_vote_average,tmdb_vote_count,tmdb_metadata,video_path,watch_url,download_url,trailer_url,duration_minutes,language,featured,content_type,series_id,season_number,episode_number,episode_title,is_locked,price_amount,price_currency,created_at";
+  const MOVIE_FIELDS="id,title,slug,synopsis,genre,release_year,release_date,production_country,translator,quality,poster_url,backdrop_url,thumbnail_url,tmdb_id,tmdb_vote_average,tmdb_vote_count,tmdb_metadata,trailer_url,duration_minutes,language,featured,content_type,series_id,season_number,episode_number,episode_title,is_locked,price_amount,price_currency,created_at";
   let moviesCache=null,moviesCacheAt=0,moviesRequest=null;
   const mapMovie=m=>({id:m.id,title:m.title||m.episode_title||"Untitled",genre:m.genre||"",year:m.release_year||"—",rating:m.tmdb_vote_average!=null?Number(m.tmdb_vote_average).toFixed(1):"—",tag:m.featured?"FEATURED":(m.content_type==="series"?"SERIES":m.content_type==="episode"?"EPISODE":"MOVIE"),type:m.content_type||"movie",poster:m.poster_url||m.thumbnail_url||"",backdrop:m.backdrop_url||m.poster_url||"",thumbnail:m.thumbnail_url||"",country:m.production_country||"",translator:m.translator||"",quality:m.quality||"",releaseDate:m.release_date||"",tmdbId:m.tmdb_id,voteAverage:m.tmdb_vote_average,voteCount:m.tmdb_vote_count,tmdbMetadata:m.tmdb_metadata||{},description:m.synopsis||"",videoPath:m.video_path,watchUrl:m.watch_url||"",downloadUrl:m.download_url||"",trailerUrl:m.trailer_url||"",isLocked:!!m.is_locked,priceAmount:Number(m.price_amount||0),priceCurrency:m.price_currency||"BIF",duration:m.duration_minutes,language:m.language,slug:m.slug,seriesId:m.series_id,season_number:m.season_number||null,episode_number:m.episode_number||null,episode_title:m.episode_title||m.title,createdAt:m.created_at||""});
   const api={
@@ -13,7 +13,7 @@
       if(!force&&moviesCache&&now-moviesCacheAt<30000)return moviesCache;
       if(moviesRequest)return moviesRequest;
       moviesRequest=(async()=>{
-        const {data,error}=await client.from("movies").select(MOVIE_FIELDS).eq("published",true).neq("content_type","episode").order("featured",{ascending:false}).order("created_at",{ascending:false});
+        const {data,error}=await client.from("public_catalogue").select(MOVIE_FIELDS).neq("content_type","episode").order("featured",{ascending:false}).order("created_at",{ascending:false});
         if(error)throw error;
         moviesCache=(data||[]).map(mapMovie);
         const seriesIds=moviesCache.filter(item=>item.type==="series").map(item=>item.id);
@@ -35,7 +35,7 @@
       const isUUID=/^[0-9a-f]{8}-[0-9a-f]{4}-[1-8][0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i.test(value);
       const isSlug=/^[a-z0-9]+(?:-[a-z0-9]+)*$/i.test(value);
       if(!isUUID&&!isSlug)return null;
-      let query=client.from("movies").select(MOVIE_FIELDS).eq("published",true);
+      let query=client.from("public_catalogue").select(MOVIE_FIELDS);
       query=isUUID?query.eq("id",value):query.eq("slug",value);
       const {data,error}=await query.maybeSingle();
       if(error)throw error;return data?mapMovie(data):null;
