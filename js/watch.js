@@ -48,14 +48,15 @@ function attachPlaybackUX(video,storageKey){
  });
 }
 
-function mountCustomPlayer(value){
+function mountCustomPlayer(value,storageKey=id){
  const url=customPlayerUrl(value);if(!url)return false;
  const host=$("#watchPlayer");
  let pathname="";try{pathname=new URL(url).pathname.toLowerCase()}catch(_){}
  const isHls=/\.m3u8$/i.test(pathname);
  const isVideo=/\.(mp4|webm|ogg|mov|m4v)$/i.test(pathname)||isHls;
  if(isVideo){
-  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.setAttribute("controlsList","nodownload");video.poster=title?.backdrop||title?.poster||"";host.replaceChildren(video);attachPlaybackUX(video,id);
+  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.setAttribute("controlsList","nodownload");video.poster=title?.backdrop||title?.poster||"";host.replaceChildren(video);attachPlaybackUX(video,storageKey);
+  const spinner=document.createElement("div");spinner.className="watch-player-loading";spinner.innerHTML='<span></span><small>Preparing video…</small>';host.appendChild(spinner);video.addEventListener("loadedmetadata",()=>spinner.remove(),{once:true});video.addEventListener("canplay",()=>spinner.remove(),{once:true});
   const fail=()=>{let note=host.querySelector(".player-error-note");if(!note){note=document.createElement("p");note.className="player-error-note";note.setAttribute("role","status");host.appendChild(note)}note.textContent="This video source could not be played. Check that the link is public, direct and supports video streaming."};
   video.addEventListener("error",fail,{once:true});
   if(isHls){
@@ -274,7 +275,7 @@ async function showTitle(m){
    partsList.querySelectorAll(".movie-part-button").forEach((button,i)=>{button.classList.toggle("active",i===index);button.querySelector("small").textContent=i===index?"Now playing":"Play part"});
    try{
     if(part.watch_url){if(!mountCustomPlayer(part.watch_url))throw new Error("This part has an invalid watch URL.");const activeVideo=$("#watchPlayer video");if(activeVideo)activeVideo.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});}
-    else if(part.video_path){const playUrl=await window.AgasobanuyeDB.getVideoUrl(part.video_path);const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=playUrl;$("#watchPlayer").replaceChildren(v);attachPlaybackUX(v,String(title?.id||id)+":part:"+String(part.id||index));v.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});}
+    else if(part.video_path){const playUrl=await window.AgasobanuyeDB.getVideoUrl(part.video_path);if(!mountCustomPlayer(playUrl,String(title?.id||id)+":part:"+String(part.id||index)))throw new Error("This uploaded part has an invalid playback URL.");const v=$("#watchPlayer video");if(v)v.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});}
     else throw new Error("No watch URL or uploaded video is available for this part.");
     dl.hidden=true;dl.removeAttribute("href");
    }
@@ -284,7 +285,7 @@ async function showTitle(m){
   await playPart(0);
  }else if(m.watchUrl&&mountCustomPlayer(m.watchUrl)){await loadComments();return;
  }else if(m.videoPath&&window.AgasobanuyeDB?.configured){
-  try{const [playUrl,downloadUrl]=await Promise.all([window.AgasobanuyeDB.getVideoUrl(m.videoPath),window.AgasobanuyeDB.getVideoUrl(m.videoPath,true)]);const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=playUrl;$("#watchPlayer").replaceChildren(v);attachPlaybackUX(v,m.id);if(!m.downloadUrl){dl.href=downloadUrl;dl.hidden=false;dl.setAttribute("download","")}}
+  try{const [playUrl,downloadUrl]=await Promise.all([window.AgasobanuyeDB.getVideoUrl(m.videoPath),window.AgasobanuyeDB.getVideoUrl(m.videoPath,true)]);if(!mountCustomPlayer(playUrl,m.id))throw new Error("The uploaded video URL is invalid.");if(!m.downloadUrl){dl.href=downloadUrl;dl.hidden=false;dl.setAttribute("download","")}}
   catch(e){const p=$("#watchPlayer .player-placeholder");if(p){p.querySelector("h2").textContent="Video is not available right now";p.querySelector("p").textContent=e.message||"Please contact support."}}
  }else if(m.trailerUrl){const p=document.createElement("p");p.textContent="A trailer is available, but full playback requires an authorized video file.";const placeholder=$("#watchPlayer").querySelector(".player-placeholder");if(placeholder)placeholder.appendChild(p)}
  await loadComments();
