@@ -322,9 +322,33 @@ async function init(){
  try{
   const rows=await window.AgasobanuyeDB.getMovies();allTitles=rows||[];
   let found=allTitles.find(m=>String(m.id)===id||String(m.slug)===id);
-  if(!found&&id)found=await window.AgasobanuyeDB.getTitleById(id);
-  if(found){await showTitle(found);if(found.type==="episode"&&found.seriesId){const parent=allTitles.find(x=>String(x.id)===found.seriesId);if(parent){$("#seriesEpisodesSection").hidden=false;const episodes=await loadSeriesEpisodes(parent.id);renderSeriesEpisodeStrip(episodes,found);}}}
-  else if(title&&String(title.id)===id)await showTitle(title);else $("#watchTitle").textContent="Title not found";
+  // Catalogue rows intentionally omit private playback fields. Always hydrate the
+  // selected record through the protected playback RPC, even when it was found
+  // in the public catalogue cache; otherwise cards can open a watch page with no
+  // video source attached.
+  if(id){
+   try{
+    const hydrated=await window.AgasobanuyeDB.getTitleById(id);
+    if(hydrated)found={...(found||{}),...hydrated};
+   }catch(playbackError){
+    console.warn("Protected playback details could not be loaded:",playbackError);
+   }
+  }
+  if(found){
+   await showTitle(found);
+   if(found.type==="episode"&&found.seriesId){
+    const parent=allTitles.find(x=>String(x.id)===String(found.seriesId));
+    if(parent){
+     $("#seriesEpisodesSection").hidden=false;
+     const episodes=await loadSeriesEpisodes(parent.id);
+     renderSeriesEpisodeStrip(episodes,found);
+    }
+   }
+  }else if(title&&String(title.id)===id){
+   // A session-cached title is display metadata only; playback still requires
+   // a successful protected lookup above.
+   await showTitle(title);
+  }else $("#watchTitle").textContent="Title not found";
   renderRelated();
  }catch(e){console.error("Watch page:",e);if(title)await showTitle(title);else $("#watchTitle").textContent="Unable to load this title"}
 }
