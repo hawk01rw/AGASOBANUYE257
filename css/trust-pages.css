@@ -15,3 +15,7 @@
 .trust-link.secondary{border:1px solid rgba(255,255,255,.16);background:transparent;color:#e6edf7}
 .trust-updated{margin-top:24px;color:#778397;font-size:11px}
 @media(max-width:650px){.trust-content{grid-template-columns:1fr}.trust-page{width:min(100% - 28px,1040px);padding-top:34px}.trust-card{padding:18px}}
+
+.account-trust-links{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;padding:20px 16px 28px;border-top:1px solid rgba(255,255,255,.08)}
+.account-trust-links a{color:#aeb8c7;font-size:12px;text-decoration:none;padding:7px 10px;border-radius:8px}
+.account-trust-links a:hover{color:#fff;background:rgba(70,130,205,.14)}
