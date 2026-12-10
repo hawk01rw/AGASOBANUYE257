@@ -1,0 +1,18 @@
+/* INDUNDIFILMS shared finishing layer — loaded last on public pages. */
+:root{color-scheme:dark;--if-bg:#07090d;--if-panel:#10151d;--if-panel-soft:#131b25;--if-line:rgba(184,205,229,.12);--if-muted:#a6b2c2;--if-blue:#3988d8;--if-cyan:#78c7ee}
+html{min-width:320px;scroll-behavior:smooth;scroll-padding-top:88px;background:var(--if-bg)}
+body{min-width:320px;max-width:100%;overflow-x:clip;background-color:var(--if-bg);text-rendering:optimizeLegibility;-webkit-font-smoothing:antialiased}
+img,video,iframe,svg{max-width:100%}
+button,input,select,textarea{font:inherit}
+button,a,input,select,textarea,[tabindex]:not([tabindex="-1"]){-webkit-tap-highlight-color:transparent}
+:where(a,button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid var(--if-cyan)!important;outline-offset:3px!important}
+:where(button,[type=button],[type=submit]){touch-action:manipulation}
+:where(button:disabled,[aria-disabled=true]){cursor:not-allowed;opacity:.58}
+:where(.premium-header,.cineva-header){z-index:100}
+:where(.agas-footer-reference,.agas-footer){overflow:hidden}
+:where(.agas-footer-trust a,.account-trust-links a){white-space:normal}
+.trust-page{isolation:isolate}
+.trust-page a:not(.trust-link){color:#83c8f2;text-underline-offset:3px}
+.trust-page a:not(.trust-link):hover{color:#c4e8ff}
+@media(max-width:720px){html{scroll-padding-top:72px}.if-welcome{width:calc(100% - 28px)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
