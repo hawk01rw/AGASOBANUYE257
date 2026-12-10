@@ -1,0 +1,65 @@
+/* INDUNDIFILMS cinematic hero controls — final layer */
+.feature-hero{--hero-accent:#70bce9;--hero-gold:#d8bd83}
+.hero-pagination{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ gap:8px!important;width:max-content!important;max-width:calc(100% - 24px)!important;
+ min-height:46px!important;padding:6px 9px!important;border-radius:14px!important;
+ background:linear-gradient(180deg,rgba(10,19,30,.94),rgba(5,11,19,.9))!important;
+ border:1px solid rgba(144,184,219,.24)!important;
+ box-shadow:0 12px 32px rgba(0,0,0,.42),inset 0 1px rgba(255,255,255,.06)!important;
+ -webkit-backdrop-filter:blur(18px) saturate(135%)!important;backdrop-filter:blur(18px) saturate(135%)!important;
+}
+.hero-pagination>button{
+ display:grid!important;place-items:center!important;flex:0 0 32px!important;
+ width:32px!important;height:32px!important;min-width:32px!important;min-height:32px!important;
+ padding:0!important;border-radius:9px!important;border:1px solid rgba(153,190,222,.28)!important;
+ background:rgba(255,255,255,.055)!important;color:#eaf5ff!important;
+ font:700 17px/1 Georgia,"Times New Roman",serif!important;cursor:pointer!important;
+ transition:background .18s ease,border-color .18s ease,transform .18s ease,box-shadow .18s ease!important;
+}
+.hero-pagination>button:hover{background:rgba(74,153,207,.22)!important;border-color:rgba(112,188,233,.65)!important;transform:translateY(-1px)!important;box-shadow:0 5px 14px rgba(0,0,0,.22)!important}
+.hero-pagination>button:focus-visible,.hero-pagination .hero-progress button:focus-visible{outline:2px solid #8dd2f7!important;outline-offset:3px!important}
+.hero-pagination #heroPause{font-size:13px!important;color:#f1d89f!important;border-color:rgba(216,189,131,.3)!important}
+.hero-pagination #heroPause:hover{background:rgba(216,189,131,.14)!important;border-color:rgba(216,189,131,.65)!important}
+.hero-pagination .hero-progress{
+ display:flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 1 112px!important;width:112px!important;min-width:45px!important;gap:5px!important;
+}
+.hero-pagination .hero-progress button{
+ flex:1 1 7px!important;width:7px!important;height:7px!important;min-width:5px!important;min-height:7px!important;
+ padding:0!important;border:0!important;border-radius:10px!important;background:rgba(191,211,230,.32)!important;
+ cursor:pointer!important;transition:flex-basis .2s ease,background .2s ease,box-shadow .2s ease!important;
+}
+.hero-pagination .hero-progress button:hover{background:rgba(141,210,247,.75)!important}
+.hero-pagination .hero-progress button.is-active{
+ flex:0 0 22px!important;width:22px!important;height:7px!important;
+ background:linear-gradient(90deg,#69b9e9,#c3e7fb)!important;
+ box-shadow:0 0 12px rgba(105,185,233,.42)!important;
+}
+.hero-pagination .hero-timer-track{
+ display:block!important;position:relative!important;flex:0 0 38px!important;width:38px!important;height:3px!important;
+ overflow:hidden!important;border-radius:9px!important;background:rgba(191,211,230,.2)!important;
+}
+.hero-pagination .hero-timer-track span{display:block!important;height:100%!important;border-radius:inherit!important;background:linear-gradient(90deg,#d4b77c,#f4e4bd)!important}
+.hero-pagination>span{display:inline-flex!important;align-items:center!important;justify-content:center!important;
+ flex:0 0 38px!important;min-width:38px!important;color:#d9e7f3!important;
+ font:700 8px/1 Georgia,"Times New Roman",serif!important;letter-spacing:.08em!important;
+ white-space:nowrap!important;border:0!important;background:transparent!important}
+.feature-buttons a:focus-visible{outline:2px solid #8dd2f7!important;outline-offset:3px!important}
+.feature-buttons .premium-button{background:linear-gradient(135deg,#77b9e4,#477ca5)!important;border-color:rgba(166,216,247,.5)!important}
+.feature-buttons .premium-button:hover{background:linear-gradient(135deg,#8bcdf2,#548db7)!important}
+.feature-buttons .outline-button:hover{background:rgba(60,119,163,.2)!important;border-color:rgba(139,205,242,.55)!important}
+.feature-copy h1{font-family:Georgia,"Times New Roman",serif!important}
+@media(max-width:520px){
+ .hero-pagination{gap:5px!important;min-height:39px!important;padding:4px 6px!important;border-radius:12px!important}
+ .hero-pagination>button{flex-basis:27px!important;width:27px!important;height:27px!important;min-width:27px!important;min-height:27px!important;border-radius:8px!important;font-size:15px!important}
+ .hero-pagination .hero-progress{flex-basis:65px!important;width:65px!important;gap:4px!important}
+ .hero-pagination .hero-progress button{min-width:4px!important;height:6px!important;min-height:6px!important}
+ .hero-pagination .hero-progress button.is-active{flex-basis:15px!important;width:15px!important;height:6px!important}
+ .hero-pagination .hero-timer-track{flex-basis:23px!important;width:23px!important}
+ .hero-pagination>span{flex-basis:31px!important;min-width:31px!important;font-size:7px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ .hero-pagination *,.feature-buttons a{transition:none!important}
+ .hero-pagination .hero-timer-track span{animation:none!important}
+}
