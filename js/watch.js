@@ -16,6 +16,10 @@ function customPlayerUrl(value){
    return key?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(key):u.href;
   }
   if(["vimeo.com","www.vimeo.com"].includes(host)){const key=u.pathname.split("/").filter(Boolean).pop();return key&&/^\d+$/.test(key)?"https://player.vimeo.com/video/"+key:u.href;}
+  if(["drive.google.com","docs.google.com"].includes(host)){
+   const key=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get("id");
+   return key?"https://drive.google.com/file/d/"+encodeURIComponent(key)+"/preview":u.href;
+  }
   return u.href;
  }catch(_){return "";}
 }
@@ -47,8 +51,20 @@ function attachPlaybackUX(video,storageKey){
 function mountCustomPlayer(value){
  const url=customPlayerUrl(value);if(!url)return false;
  const host=$("#watchPlayer");
- if(/\.(mp4|webm|ogg|m3u8)(?:$|[?#])/i.test(url)){
-  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.src=url;host.replaceChildren(video);attachPlaybackUX(video,id);
+ let pathname="";try{pathname=new URL(url).pathname.toLowerCase()}catch(_){}
+ const isHls=/\.m3u8$/i.test(pathname);
+ const isVideo=/\.(mp4|webm|ogg|mov|m4v)$/i.test(pathname)||isHls;
+ if(isVideo){
+  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.setAttribute("controlsList","nodownload");video.poster=title?.backdrop||title?.poster||"";host.replaceChildren(video);attachPlaybackUX(video,id);
+  const fail=()=>{let note=host.querySelector(".player-error-note");if(!note){note=document.createElement("p");note.className="player-error-note";note.setAttribute("role","status");host.appendChild(note)}note.textContent="This video source could not be played. Check that the link is public, direct and supports video streaming."};
+  video.addEventListener("error",fail,{once:true});
+  if(isHls){
+   if(video.canPlayType("application/vnd.apple.mpegurl"))video.src=url;
+   else{
+    const start=()=>{if(!window.Hls||!window.Hls.isSupported()){fail();return}const hls=new window.Hls({enableWorker:true,lowLatencyMode:false});hls.loadSource(url);hls.attachMedia(video);hls.on(window.Hls.Events.ERROR,(_event,data)=>{if(data?.fatal){hls.destroy();fail()}});video._indundiHls=hls};
+    if(window.Hls)start();else{const script=document.createElement("script");script.src="https://cdn.jsdelivr.net/npm/hls.js@1.5.17/dist/hls.min.js";script.onload=start;script.onerror=fail;document.head.appendChild(script)}
+   }
+  }else video.src=url;
  }else{
   const frame=document.createElement("iframe");frame.src=url;frame.title="Video player";frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";frame.allowFullscreen=true;frame.loading="eager";frame.referrerPolicy="strict-origin-when-cross-origin";host.replaceChildren(frame);
  }
