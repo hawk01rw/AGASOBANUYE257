@@ -24,3 +24,26 @@ html,body,body * ,body *::before,body *::after{font-family:Georgia,"Times New Ro
 html body :is(h1,h2,h3,h4,h5,h6,.cineva-brand,.cineva-brand b,.pro-brand,.pro-brand b,.watch-brand,.watch-brand b,.agas-footer-brand,.feature-copy h1,.member-auth-dialog h2,.top-links a,.premium-header a,.hero-title,.hero-copy,.section-title,.section-heading){font-family:Georgia,"Times New Roman",serif!important}
 html body :is(input,textarea,select,button){font-family:Georgia,"Times New Roman",serif!important}
 html body :is(input,textarea,select,button)::placeholder{font-family:Georgia,"Times New Roman",serif!important}
+
+/* Explicit header typography: keep the brand and navigation visibly Georgia. */
+html body .premium-header,
+html body .premium-header *,
+html body .cineva-header,
+html body .cineva-header *,
+html body .top-links,
+html body .top-links *,
+html body .cineva-brand,
+html body .cineva-brand *,
+html body .agas-footer-brand,
+html body .agas-footer-brand *,
+html body .mobile-bottom-nav,
+html body .mobile-bottom-nav *{
+  font-family:Georgia,"Times New Roman",serif!important;
+}
+html body .premium-header .cineva-brand b,
+html body .premium-header .top-links a,
+html body .premium-header .nav-link,
+html body .premium-header .vip-nav-link,
+html body .mobile-bottom-nav span{
+  font-family:Georgia,"Times New Roman",serif!important;
+}
