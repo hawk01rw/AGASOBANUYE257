@@ -1,0 +1,52 @@
+/* INDUNDIFILMS shared visual system — use the homepage scale and shell on every public page. */
+:root{
+  --if-font:Georgia,"Times New Roman",serif;
+  --if-text:13px;--if-small:10px;--if-nav:12px;--if-section:clamp(17px,1.8vw,20px);
+  --if-title:clamp(23px,2.7vw,28px);
+}
+html{font-size:13px!important}
+body{font-family:var(--if-font)!important;font-size:13px!important;line-height:1.48!important}
+body :is(p,li,label,.muted,.text-muted){font-size:13px;line-height:1.5}
+body :is(small,.poster-meta,.catalog-meta,.member-meta){font-size:10px;line-height:1.4}
+body :is(h1,h2,h3,h4,h5,h6){font-family:var(--if-font)!important}
+body :is(.cineva-heading h2,.section-heading h2,.section-title,.shelf-title){font-size:var(--if-section)!important;line-height:1.2!important}
+body :is(.poster-info h3,.catalog-card h3,.member-card-info h2,.watch-recommendation-card h3){font-size:13px!important;line-height:1.3!important}
+body :is(.catalog-hero h1,.member-hero h1,.watch-title,.page-title){font-size:var(--if-title)!important;line-height:1.15!important}
+body :is(button,.premium-button,.outline-button,.watch-now-button,.member-watch,.filter-chip){font-size:12px!important;line-height:1.25}
+body :is(input,select,textarea){font-family:var(--if-font)!important;font-size:12px!important;line-height:1.4}
+body :is(.cineva-header,.premium-header){box-sizing:border-box;min-height:68px;padding:9px clamp(14px,2.6vw,38px)!important;gap:12px!important}
+body .cineva-brand{gap:9px!important}
+body .cineva-brand img{width:40px!important;height:40px!important;flex:0 0 40px}
+body .cineva-brand b{font-family:var(--if-font)!important;font-size:16px!important;line-height:1.1!important;letter-spacing:-.35px!important}
+body .cineva-brand small{font-size:8px!important;line-height:1.2!important;letter-spacing:1px!important}
+body .top-links{gap:clamp(10px,1.5vw,22px)!important}
+body .top-links a{font-family:var(--if-font)!important;font-size:12px!important;line-height:1.25!important;white-space:nowrap}
+body :is(.cineva-search,.premium-search){min-height:38px!important}
+body :is(.cineva-search input,.premium-search input){font-size:12px!important}
+body .agas-footer-reference{padding:34px clamp(18px,4vw,56px) 15px!important}
+body .agas-footer-reference .agas-footer-inner{gap:clamp(22px,4vw,56px)!important}
+body .agas-footer-reference .agas-footer-brand img{width:64px!important;height:56px!important}
+body .agas-footer-reference .agas-footer-brand>span{font-family:var(--if-font)!important;font-size:17px!important;line-height:1.15!important}
+body .agas-footer-reference .agas-footer-brand small{font-size:8px!important}
+body .agas-footer-reference .agas-footer-intro{font-size:12px!important;line-height:1.6!important}
+body .agas-footer-reference .agas-footer-column h2{font-size:13px!important;line-height:1.25!important}
+body .agas-footer-reference .agas-footer-column a{font-size:11px!important;line-height:1.4!important}
+body .agas-footer-reference .agas-footer-bottom{font-size:10px!important}
+body .agas-footer-reference .agas-footer-credit{font-size:10px!important}
+body .mobile-bottom-nav a{font-size:10px!important}
+body .mobile-bottom-nav span{font-size:10px!important}
+@media(max-width:850px){
+ body{font-size:12px!important}
+ body :is(p,li,label,.muted,.text-muted){font-size:12px}
+ body .cineva-header{min-height:60px;padding:8px 12px!important}
+ body .cineva-brand img{width:36px!important;height:36px!important;flex-basis:36px}
+ body .cineva-brand b{font-size:15px!important}
+ body .top-links a{font-size:11px!important}
+}
+@media(max-width:600px){
+ body :is(.cineva-heading h2,.section-heading h2,.section-title,.shelf-title){font-size:17px!important}
+ body :is(.poster-info h3,.catalog-card h3,.member-card-info h2,.watch-recommendation-card h3){font-size:12px!important}
+ body :is(.catalog-hero h1,.member-hero h1,.watch-title,.page-title){font-size:23px!important}
+ body :is(button,.premium-button,.outline-button,.watch-now-button,.member-watch,.filter-chip){font-size:11px!important}
+ body .agas-footer-reference .agas-footer-column a{font-size:10px!important}
+}
