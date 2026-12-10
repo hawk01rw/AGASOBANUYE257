@@ -112,7 +112,7 @@ for (const relative of requiredPublicPages) {
     if (!/<meta\s+name=["']description["']/.test(html)) errors.push(`SEO description missing from ${relative}`);
   } catch { errors.push(`Required trust page missing: ${relative}`); }
 }
-for (const relative of ["index.html","movies.html","series.html","watch.html","vip.html","account.html"]) {
+for (const relative of ["index.html","movies.html","series.html","watch.html","vip.html","account.html","favorite.html"]) {
   const file = path.join(root, relative);
   try {
     const html = await readFile(file, "utf8");
@@ -120,6 +120,12 @@ for (const relative of ["index.html","movies.html","series.html","watch.html","v
   } catch { errors.push(`Required customer page missing: ${relative}`); }
 }
 if (!adminHtml.includes("css/admin-harmonize.css")) errors.push("Admin Studio responsive finishing layer is missing.");
+for (const relative of ["admin/index.html","admin/reset-password.html"]) {
+  const html = await readFile(path.join(root, relative), "utf8");
+  if (!html.includes("css/admin-harmonize.css")) errors.push(`Admin authentication styling missing from ${relative}`);
+}
+const publicCatalog = await readOptional("admin/catalog.html");
+if (!publicCatalog.includes("css/site-harmonize.css")) errors.push("Public catalogue shared visual layer is missing.");
 
 if (errors.length) {
   console.error(errors.join("\n\n"));
