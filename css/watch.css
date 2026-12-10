@@ -609,7 +609,7 @@ body:has(.watch-main){
 
 
 /* Playback recovery and resume controls */
-.watch-resume-prompt{position:absolute;z-index:5;left:14px;bottom:14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 15px;background:rgba(8,22,38,.94);color:#fff;font:700 12px/1.2 inherit;box-shadow:0 8px 28px #0008;cursor:pointer}
+.watch-resume-prompt{position:absolute;z-index:5;left:14px;bottom:14px;border:1px solid rgba(255,255,255,.2);border-radius:999px;padding:10px 15px;background:rgba(8,22,38,.94);color:#fff;font-family:inherit;font-size:12px;font-weight:700;line-height:1.2;box-shadow:0 8px 28px #0008;cursor:pointer}
 .watch-resume-prompt:hover,.watch-resume-prompt:focus-visible{background:#174b78;outline:2px solid #9bc8f0;outline-offset:2px}
 .watch-resume-prompt[hidden]{display:none!important}
 .player-error-note{position:absolute;z-index:6;left:12px;right:12px;bottom:12px;margin:0;padding:10px 13px;border:1px solid rgba(255,130,130,.35);border-radius:9px;background:rgba(45,13,18,.94);color:#ffe3e3;font-size:12px;line-height:1.5}
