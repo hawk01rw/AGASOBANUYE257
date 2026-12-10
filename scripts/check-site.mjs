@@ -109,7 +109,7 @@ for (const relative of requiredPublicPages) {
   try {
     const html = await readFile(file, "utf8");
     if (!html.includes("css/site-harmonize.css")) errors.push(`Shared visual layer missing from ${relative}`);
-    if (!/<meta\\s+name=["']description["']/.test(html)) errors.push(`SEO description missing from ${relative}`);
+    if (!/<meta\s+name=["']description["']/.test(html)) errors.push(`SEO description missing from ${relative}`);
   } catch { errors.push(`Required trust page missing: ${relative}`); }
 }
 for (const relative of ["index.html","movies.html","series.html","watch.html","vip.html","account.html"]) {
