@@ -14,3 +14,14 @@
 
 /* Independent CSS failsafe: hide the overlay after four seconds even if JavaScript fails. */
 @keyframes site-loader-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
+
+/* Refined INDUNDIFILMS loader: compact logo, smooth orbit and clear status. */
+#siteLoader{background:radial-gradient(ellipse at center,rgba(26,83,139,.24),transparent 48%),#050a12}
+.site-loader-inner{gap:13px;min-width:220px}
+.site-loader-inner:before{content:"";position:absolute;width:106px;height:106px;border:2px solid rgba(101,177,255,.14);border-top-color:#55c9ff;border-right-color:#b6a2ff;border-radius:50%;animation:if-loader-orbit .85s linear infinite}
+.indundi-loader-logo{position:relative;width:76px;height:76px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 0 16px rgba(62,167,255,.32));animation:if-loader-breathe 1.8s ease-in-out infinite}
+.site-loader-title{font-size:15px;letter-spacing:2.8px}
+.site-loader-caption{font-size:10px;letter-spacing:2px;color:#91a9c4}
+@keyframes if-loader-orbit{to{transform:rotate(360deg)}}
+@keyframes if-loader-breathe{50%{transform:scale(.94);filter:drop-shadow(0 0 23px rgba(62,167,255,.5))}}
+@media(prefers-reduced-motion:reduce){.site-loader-inner:before,.indundi-loader-logo{animation:none}}
