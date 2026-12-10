@@ -207,7 +207,7 @@ async function showTitle(m){
    if(!access.approved){
     gate.hidden=false;
     $("#purchaseGatePrice").textContent=Number(lockedTarget.priceAmount||0).toLocaleString()+" "+(lockedTarget.priceCurrency||"BIF");
-    $("#purchaseGateDescription").textContent=access.pending?"Your payment request is waiting for administrator verification.":"Create or sign in to your account, contact the administrator and complete payment to unlock this title.";
+    $("#purchaseGateDescription").textContent=access.pending?"Your request is recorded. Send your payment reference to INDUNDIFILMS on WhatsApp; an administrator will verify it before access is unlocked.":"Sign in or create a free account, submit your access request, then contact INDUNDIFILMS on WhatsApp for payment instructions. Your title unlocks permanently after an administrator verifies your payment.";
     const request=$("#requestContentPurchase"),wa=$("#purchaseGateWhatsApp"),status=$("#purchaseGateMessage");
     request.textContent=access.pending?"Request pending":"Request payment";
     request.disabled=!!access.pending;
