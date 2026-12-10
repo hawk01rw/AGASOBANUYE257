@@ -19,11 +19,36 @@ function customPlayerUrl(value){
   return u.href;
  }catch(_){return "";}
 }
+function attachPlaybackUX(video,storageKey){
+ const host=$("#watchPlayer");if(!video||!host)return;
+ const key="indundifilms:resume:"+String(storageKey||id||"unknown");
+ let saved=0,lastWrite=0;
+ try{saved=Number(localStorage.getItem(key)||0)}catch(_){}
+ const resume=document.createElement("button");resume.type="button";resume.className="watch-resume-prompt";resume.hidden=true;resume.textContent="Resume watching";
+ resume.addEventListener("click",()=>{if(Number.isFinite(saved)&&saved>0){try{video.currentTime=saved;video.play().catch(()=>{});}catch(_){}}resume.hidden=true;});
+ host.appendChild(resume);
+ video.addEventListener("loadedmetadata",()=>{
+  if(saved>15&&Number.isFinite(video.duration)&&saved<video.duration-20){
+   const stamp=seconds=>{const n=Math.floor(seconds),h=Math.floor(n/3600),m=Math.floor(n%3600/60),s=n%60;return h?[h,m,s].map(v=>String(v).padStart(2,"0")).join(":"):[m,s].map(v=>String(v).padStart(2,"0")).join(":")};
+   resume.textContent="Resume from "+stamp(saved);resume.hidden=false;
+  }
+ });
+ video.addEventListener("timeupdate",()=>{
+  if(!Number.isFinite(video.currentTime)||video.currentTime<5||Date.now()-lastWrite<8000)return;
+  lastWrite=Date.now();try{localStorage.setItem(key,String(Math.floor(video.currentTime)))}catch(_){}
+ });
+ video.addEventListener("ended",()=>{try{localStorage.removeItem(key)}catch(_){}resume.hidden=true;});
+ video.addEventListener("error",()=>{
+  let note=host.querySelector(".player-error-note");if(!note){note=document.createElement("p");note.className="player-error-note";note.setAttribute("role","status");host.appendChild(note);}
+  note.textContent="Playback could not start. Check the video link or connection, then reload this title.";
+ });
+}
+
 function mountCustomPlayer(value){
  const url=customPlayerUrl(value);if(!url)return false;
  const host=$("#watchPlayer");
  if(/\.(mp4|webm|ogg|m3u8)(?:$|[?#])/i.test(url)){
-  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.src=url;host.replaceChildren(video);
+  const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.src=url;host.replaceChildren(video);attachPlaybackUX(video,id);
  }else{
   const frame=document.createElement("iframe");frame.src=url;frame.title="Video player";frame.allow="autoplay; encrypted-media; picture-in-picture; fullscreen";frame.allowFullscreen=true;frame.loading="eager";frame.referrerPolicy="strict-origin-when-cross-origin";host.replaceChildren(frame);
  }
@@ -233,7 +258,7 @@ async function showTitle(m){
    partsList.querySelectorAll(".movie-part-button").forEach((button,i)=>{button.classList.toggle("active",i===index);button.querySelector("small").textContent=i===index?"Now playing":"Play part"});
    try{
     if(part.watch_url){if(!mountCustomPlayer(part.watch_url))throw new Error("This part has an invalid watch URL.");const activeVideo=$("#watchPlayer video");if(activeVideo)activeVideo.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});}
-    else if(part.video_path){const playUrl=await window.AgasobanuyeDB.getVideoUrl(part.video_path);const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=playUrl;v.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});$("#watchPlayer").replaceChildren(v);}
+    else if(part.video_path){const playUrl=await window.AgasobanuyeDB.getVideoUrl(part.video_path);const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=playUrl;$("#watchPlayer").replaceChildren(v);attachPlaybackUX(v,String(title?.id||id)+":part:"+String(part.id||index));v.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});$("#watchPlayer").replaceChildren(v);attachPlaybackUX(v,String(title?.id||id)+":part:"+String(part.id||index));}
     else throw new Error("No watch URL or uploaded video is available for this part.");
     dl.hidden=true;dl.removeAttribute("href");
    }
@@ -243,7 +268,7 @@ async function showTitle(m){
   await playPart(0);
  }else if(m.watchUrl&&mountCustomPlayer(m.watchUrl)){await loadComments();return;
  }else if(m.videoPath&&window.AgasobanuyeDB?.configured){
-  try{const [playUrl,downloadUrl]=await Promise.all([window.AgasobanuyeDB.getVideoUrl(m.videoPath),window.AgasobanuyeDB.getVideoUrl(m.videoPath,true)]);const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=playUrl;$("#watchPlayer").replaceChildren(v);if(!m.downloadUrl){dl.href=downloadUrl;dl.hidden=false;dl.setAttribute("download","")}}
+  try{const [playUrl,downloadUrl]=await Promise.all([window.AgasobanuyeDB.getVideoUrl(m.videoPath),window.AgasobanuyeDB.getVideoUrl(m.videoPath,true)]);const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=playUrl;$("#watchPlayer").replaceChildren(v);attachPlaybackUX(v,m.id);if(!m.downloadUrl){dl.href=downloadUrl;dl.hidden=false;dl.setAttribute("download","")}}
   catch(e){const p=$("#watchPlayer .player-placeholder");if(p){p.querySelector("h2").textContent="Video is not available right now";p.querySelector("p").textContent=e.message||"Please contact support."}}
  }else if(m.trailerUrl){const p=document.createElement("p");p.textContent="A trailer is available, but full playback requires an authorized video file.";const placeholder=$("#watchPlayer").querySelector(".player-placeholder");if(placeholder)placeholder.appendChild(p)}
  await loadComments();
