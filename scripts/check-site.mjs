@@ -30,7 +30,7 @@ const localRef = async (owner, raw, label) => {
   if (!raw || /^(?:(?:https?:)?\/\/|mailto:|tel:|data:|blob:|javascript:|#)/i.test(raw)) return;
   const clean = decodeURIComponent(raw.split(/[?#]/, 1)[0]);
   if (!clean || clean === "/" || clean === "./") return;
-  if (clean === "supabase-config.js") return; // generated dynamically by the Worker
+  if (clean === "supabase-config.js" || clean === "/supabase-config.js" || clean === "/admin/login") return; // Worker-generated runtime config and Worker-routed admin login
   const target = clean.startsWith("/") ? path.join(root, clean.slice(1)) : path.resolve(path.dirname(owner), clean);
   try { await access(target); }
   catch { errors.push(`Missing local ${label}: ${path.relative(root, owner)} -> ${raw}`); }
