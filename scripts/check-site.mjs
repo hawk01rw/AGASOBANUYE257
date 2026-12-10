@@ -94,6 +94,7 @@ const requiredSourceMarkers = [
   [dbSource, "get_content_playback", "Protected playback must use the access-controlled playback RPC."],
   [dbSource, "createSignedUrl", "Private video playback must use signed storage URLs."],
   [dbSource, "requestContentPurchase", "Account must retain individual purchase requests."],
+  [dbSource, "async updateProfile", "Account profile editing must remain available."],
   [adminSource, "profile?.is_admin!==true", "Admin Studio must verify the administrator profile."],
   [adminSource, "admin_studio_grant_content_access", "Admin Studio must retain the protected access-grant RPC."],
   [adminSource, "bulkEpisodesModal", "Admin Studio must retain the separate bulk episode workflow."],
@@ -124,6 +125,9 @@ for (const relative of ["admin/index.html","admin/reset-password.html"]) {
   const html = await readFile(path.join(root, relative), "utf8");
   if (!html.includes("css/admin-harmonize.css")) errors.push(`Admin authentication styling missing from ${relative}`);
 }
+const profileGrantMigration = await readOptional("supabase/migrations/032_profile_display_name_update_privileges.sql");
+if (!profileGrantMigration.includes("grant update (display_name, updated_at)")) errors.push("Profile updates must remain limited to non-privileged columns.");
+if (profileGrantMigration.includes("grant update (is_admin")) errors.push("Authenticated users must never receive direct UPDATE access to is_admin.");
 const publicCatalog = await readOptional("admin/catalog.html");
 if (!publicCatalog.includes("css/site-harmonize.css")) errors.push("Public catalogue shared visual layer is missing.");
 
