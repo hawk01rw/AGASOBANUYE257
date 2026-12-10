@@ -43,3 +43,5 @@
  .member-destination-options button{padding:9px;gap:7px}
  .member-destination-options button small{font-size:8px}
 }
+
+.member-auth-forgot{justify-self:end;padding:2px 0;border:0;background:transparent;color:#9fc9e5;font-size:10px;font-weight:700;cursor:pointer}.member-auth-forgot:disabled{opacity:.5;cursor:wait}
