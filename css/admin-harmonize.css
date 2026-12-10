@@ -5,3 +5,8 @@
 .admin-page :where(.modal-backdrop,.editor-modal){max-width:100vw}
 @media(max-width:700px){.admin-page .app-shell{min-width:0}.admin-page .main-content,.admin-page .content-area{min-width:0;max-width:100%}.admin-page .editor-modal{width:min(100% - 20px,760px);max-height:calc(100dvh - 20px);overflow:auto}}
 @media(prefers-reduced-motion:reduce){.admin-page *, .admin-page *::before,.admin-page *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Admin Studio and login: match the public site's Georgia typography. */
+.admin-page,.admin-page *,.admin-login-page,.admin-login-page *,.public-admin-catalog,.public-admin-catalog *{font-family:Georgia,"Times New Roman",serif!important}
+.admin-page :is(h1,h2,h3,h4,h5,h6,.brand-lockup,.brand-lockup b,.nav-item,.topbar,.sidebar-quick-action),.admin-login-page :is(h1,h2,h3,h4,h5,h6,.login-brand),.public-admin-catalog :is(h1,h2,h3,h4,h5,h6,.catalog-brand){font-family:Georgia,"Times New Roman",serif!important}
