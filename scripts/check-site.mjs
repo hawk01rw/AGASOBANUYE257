@@ -75,6 +75,52 @@ for (const file of files.filter(file => file.endsWith(".css"))) {
     await localRef(file, match[1].trim(), "CSS asset");
   }
 }
+
+/* Product smoke checks: guard the critical customer and operator journeys. */
+const readOptional = async (relative) => {
+  try { return await readFile(path.join(root, relative), "utf8"); }
+  catch { errors.push(`Required product file missing: ${relative}`); return ""; }
+};
+const watchSource = await readOptional("js/watch.js");
+const dbSource = await readOptional("js/supabase-client.js");
+const adminSource = await readOptional("js/admin-dashboard.js");
+const adminHtml = await readOptional("admin/dashboard.html");
+const requiredSourceMarkers = [
+  [watchSource, "customPlayerUrl", "Watch page must normalize supported player URLs."],
+  [watchSource, "application/vnd.apple.mpegurl", "Watch page must retain HLS playback support."],
+  [watchSource, "contentPurchaseGate", "Watch page must retain the paid-content access gate."],
+  [watchSource, "getContentPurchaseStatus", "Watch page must check account purchase status."],
+  [dbSource, "get_public_catalogue", "Catalogue must load through the public catalogue RPC."],
+  [dbSource, "get_content_playback", "Protected playback must use the access-controlled playback RPC."],
+  [dbSource, "createSignedUrl", "Private video playback must use signed storage URLs."],
+  [dbSource, "requestContentPurchase", "Account must retain individual purchase requests."],
+  [adminSource, "profile?.is_admin!==true", "Admin Studio must verify the administrator profile."],
+  [adminSource, "admin_studio_grant_content_access", "Admin Studio must retain the protected access-grant RPC."],
+  [adminSource, "bulkEpisodesModal", "Admin Studio must retain the separate bulk episode workflow."],
+  [adminSource, "A title with this name already exists", "Admin Studio must block duplicate title uploads."],
+  [adminHtml, "noindex,nofollow", "Admin Studio must remain excluded from search indexing."]
+];
+for (const [source, marker, message] of requiredSourceMarkers) {
+  if (!source.includes(marker)) errors.push(message);
+}
+const requiredPublicPages = ["about.html","help.html","privacy.html","terms.html","payment-policy.html"];
+for (const relative of requiredPublicPages) {
+  const file = path.join(root, relative);
+  try {
+    const html = await readFile(file, "utf8");
+    if (!html.includes("css/site-harmonize.css")) errors.push(`Shared visual layer missing from ${relative}`);
+    if (!/<meta\\s+name=["']description["']/.test(html)) errors.push(`SEO description missing from ${relative}`);
+  } catch { errors.push(`Required trust page missing: ${relative}`); }
+}
+for (const relative of ["index.html","movies.html","series.html","watch.html","vip.html","account.html"]) {
+  const file = path.join(root, relative);
+  try {
+    const html = await readFile(file, "utf8");
+    if (!html.includes("css/site-harmonize.css")) errors.push(`Shared visual layer missing from ${relative}`);
+  } catch { errors.push(`Required customer page missing: ${relative}`); }
+}
+if (!adminHtml.includes("css/admin-harmonize.css")) errors.push("Admin Studio responsive finishing layer is missing.");
+
 if (errors.length) {
   console.error(errors.join("\n\n"));
   console.error(`\nSite checks failed: ${errors.length} issue(s).`);
