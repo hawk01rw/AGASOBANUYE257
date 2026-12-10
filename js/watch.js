@@ -141,7 +141,7 @@ function updateWatchSeo(movie){
  const pageTitle=String(movie.title||"Title")+" — Watch on INDUNDIFILMS";
  document.title=pageTitle;
  const set=(kind,key,value)=>{let el=document.head.querySelector('meta['+kind+'="'+key+'"]');if(!el){el=document.createElement("meta");el.setAttribute(kind,key);document.head.appendChild(el);}el.setAttribute("content",value);};
- set("name","description",clean);set("name","robots","index,follow,max-image-preview:large");
+ set("name","description",clean);set("name","robots","noindex,follow");
  set("property","og:type","video.movie");set("property","og:title",pageTitle);set("property","og:description",clean);set("property","og:url",canonical);
  set("name","twitter:title",pageTitle);set("name","twitter:description",clean);
  const poster=String(movie.poster||"").trim();
