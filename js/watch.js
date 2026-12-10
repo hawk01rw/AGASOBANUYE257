@@ -1,6 +1,6 @@
 "use strict";
 const $=s=>document.querySelector(s);
-let title=null,allTitles=[],commentsChannel=null,commentsChannelKey="",authMode="signin";
+let title=null,allTitles=[],commentsChannel=null,commentsChannelKey="",authMode="signin",watchlistSaved=false;
 try{title=JSON.parse(sessionStorage.getItem("agasobanuyeSelectedTitle")||"null")}catch(e){}
 const id=new URLSearchParams(location.search).get("id");
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
@@ -176,7 +176,7 @@ async function refreshTmdbDetails(movie,meta){
  }catch(error){console.warn("Live TMDB details unavailable; using saved metadata:",error);}
 }
 async function showTitle(m){
- if(!m)return;title=m;updateWatchSeo(m);
+ if(!m)return;title=m;watchlistSaved=false;const saveButton=$("#watchlistButton");if(saveButton){saveButton.textContent="♡ Save";saveButton.setAttribute("aria-pressed","false");saveButton.disabled=false;}if(window.AgasobanuyeDB?.getSession&&window.AgasobanuyeDB?.getWatchlist){(async()=>{try{const session=await window.AgasobanuyeDB.getSession();if(!session)return;const saved=await window.AgasobanuyeDB.getWatchlist();watchlistSaved=saved.map(String).includes(String(m.id));if(saveButton){saveButton.textContent=watchlistSaved?"✓ Saved":"♡ Save";saveButton.setAttribute("aria-pressed",String(watchlistSaved));}}catch(error){console.warn("Could not load saved-title state:",error);}})();}updateWatchSeo(m);
  const tmdb=m.tmdbMetadata||{};
  $("#watchTitle").textContent=m.title;const crumb=$("#watchBreadcrumbTitle");if(crumb)crumb.textContent=m.title;$("#watchDescription").textContent=m.description||tmdb.overview||"Watch this title on INDUNDIFILMS.";
  $("#watchSynopsis").textContent=m.description||tmdb.overview||"No synopsis has been added yet.";
@@ -290,7 +290,7 @@ $("#commentForm").addEventListener("submit",async e=>{e.preventDefault();const i
 $("#commentsList").addEventListener("click",async e=>{const b=e.target.closest("[data-delete-comment]");if(!b)return;if(!confirm("Delete your comment?"))return;try{await window.AgasobanuyeDB.removeComment(b.dataset.deleteComment);await loadComments()}catch(err){alert(err.message)}});
 $("#seriesEpisodes").addEventListener("click",async e=>{const b=e.target.closest("[data-episode-download]");if(!b)return;const old=b.textContent;b.disabled=true;b.textContent="Preparing…";try{const url=await window.AgasobanuyeDB.getVideoUrl(b.dataset.episodeDownload,true);const a=document.createElement("a");a.href=url;a.download="";a.rel="noopener";document.body.appendChild(a);a.click();a.remove()}catch(err){alert(err.message||"Download unavailable")}finally{b.disabled=false;b.textContent=old}});
 $("#watchNowButton").onclick=()=>{$("#watchPlayer").scrollIntoView({behavior:"smooth",block:"center"});const media=$("#watchPlayer video, #watchPlayer iframe");if(media)media.focus?.()};
-$("#watchlistButton").onclick=async()=>{if(!window.AgasobanuyeDB?.configured||!title?.id){alert("Sign in and connect your account to save titles.");return}try{await window.AgasobanuyeDB.toggleWatchlist(title.id,false);$("#watchlistButton").textContent="✓ Saved"}catch(e){alert(e.message||"Please sign in to save titles.")}};
+$("#watchlistButton").onclick=async()=>{const button=$("#watchlistButton");if(!window.AgasobanuyeDB?.configured||!title?.id){alert("Sign in and connect your account to save titles.");return}button.disabled=true;try{watchlistSaved=await window.AgasobanuyeDB.toggleWatchlist(title.id,watchlistSaved);button.textContent=watchlistSaved?"✓ Saved":"♡ Save";button.setAttribute("aria-pressed",String(watchlistSaved));}catch(e){alert(e.message||"Please sign in to update saved titles.");}finally{button.disabled=false;}};
 $("#shareTitleButton").onclick=async()=>{
  const shareData={title:title?.title||$("#watchTitle").textContent,text:"Watch "+(title?.title||"this title")+" on INDUNDIFILMS",url:location.href};
  const button=$("#shareTitleButton");
