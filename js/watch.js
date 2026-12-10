@@ -22,7 +22,7 @@ function customPlayerUrl(value){
 function attachPlaybackUX(video,storageKey){
  const host=$("#watchPlayer");if(!video||!host)return;
  const key="indundifilms:resume:"+String(storageKey||id||"unknown");
- let saved=0,lastWrite=0;
+ let saved=0,lastWrite=0,lastRemoteWrite=0;
  try{saved=Number(localStorage.getItem(key)||0)}catch(_){}
  const resume=document.createElement("button");resume.type="button";resume.className="watch-resume-prompt";resume.hidden=true;resume.textContent="Resume watching";
  resume.addEventListener("click",()=>{if(Number.isFinite(saved)&&saved>0){try{video.currentTime=saved;video.play().catch(()=>{});}catch(_){}}resume.hidden=true;});
@@ -35,9 +35,9 @@ function attachPlaybackUX(video,storageKey){
  });
  video.addEventListener("timeupdate",()=>{
   if(!Number.isFinite(video.currentTime)||video.currentTime<5||Date.now()-lastWrite<8000)return;
-  lastWrite=Date.now();try{localStorage.setItem(key,String(Math.floor(video.currentTime)))}catch(_){}
+  lastWrite=Date.now();try{localStorage.setItem(key,String(Math.floor(video.currentTime)))}catch(_){}if(window.AgasobanuyeDB?.saveWatchProgress&&Date.now()-lastRemoteWrite>30000){lastRemoteWrite=Date.now();window.AgasobanuyeDB.saveWatchProgress(String(title?.id||id),video.currentTime,false).catch(error=>console.warn("Watch progress could not sync:",error));}
  });
- video.addEventListener("ended",()=>{try{localStorage.removeItem(key)}catch(_){}resume.hidden=true;});
+ video.addEventListener("ended",()=>{try{localStorage.removeItem(key)}catch(_){}resume.hidden=true;if(window.AgasobanuyeDB?.saveWatchProgress)window.AgasobanuyeDB.saveWatchProgress(String(title?.id||id),video.duration||video.currentTime,true).catch(error=>console.warn("Completed watch progress could not sync:",error));});
  video.addEventListener("error",()=>{
   let note=host.querySelector(".player-error-note");if(!note){note=document.createElement("p");note.className="player-error-note";note.setAttribute("role","status");host.appendChild(note);}
   note.textContent="Playback could not start. Check the video link or connection, then reload this title.";
