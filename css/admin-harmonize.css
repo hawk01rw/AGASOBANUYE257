@@ -1,0 +1,7 @@
+/* Admin Studio final responsive and accessibility guardrails. */
+.admin-page{min-width:320px;overflow-x:clip}
+.admin-page :where(img,video,iframe){max-width:100%}
+.admin-page :where(button,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #82c9f4;outline-offset:3px}
+.admin-page :where(.modal-backdrop,.editor-modal){max-width:100vw}
+@media(max-width:700px){.admin-page .app-shell{min-width:0}.admin-page .main-content,.admin-page .content-area{min-width:0;max-width:100%}.admin-page .editor-modal{width:min(100% - 20px,760px);max-height:calc(100dvh - 20px);overflow:auto}}
+@media(prefers-reduced-motion:reduce){.admin-page *, .admin-page *::before,.admin-page *::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
