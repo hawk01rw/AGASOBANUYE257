@@ -64,16 +64,31 @@
     async getContentPurchaseStatus(contentId,parentContentId=null){
       if(!client)throw new Error("Supabase is not configured.");
       const {data:{session},error:sessionError}=await client.auth.getSession();if(sessionError)throw sessionError;
-      if(!session?.user?.id)return {signedIn:false,approved:false,pending:false};
-      let q=client.from("content_purchase_requests").select("id,content_id,status").eq("user_id",session.user.id).in("content_id",parentContentId?[contentId,parentContentId]:[contentId]).order("created_at",{ascending:false});
-      const {data,error}=await q;if(error)throw error;
-      return {signedIn:true,approved:(data||[]).some(x=>x.status==="approved"),pending:(data||[]).some(x=>x.status==="pending"),requests:data||[]};
+      if(!session?.user?.id)return {signedIn:false,approved:false,purchased:false,vip:false,pending:false};
+      const ids=parentContentId?[contentId,parentContentId]:[contentId];
+      const [purchaseResult,vipResult,profileResult]=await Promise.all([
+        client.from("content_purchase_requests").select("id,content_id,status").eq("user_id",session.user.id).in("content_id",ids).order("created_at",{ascending:false}),
+        client.from("vip_memberships").select("id").eq("user_id",session.user.id).eq("status","active").lte("starts_at",new Date().toISOString()).gt("expires_at",new Date().toISOString()).limit(1),
+        client.from("profiles").select("is_admin").eq("id",session.user.id).maybeSingle()
+      ]);
+      if(purchaseResult.error)throw purchaseResult.error;if(vipResult.error)throw vipResult.error;if(profileResult.error)throw profileResult.error;
+      const requests=purchaseResult.data||[],purchased=requests.some(x=>x.status==="approved"),vip=!!vipResult.data?.length,isAdmin=profileResult.data?.is_admin===true;
+      return {signedIn:true,approved:purchased||vip||isAdmin,purchased,vip,isAdmin,pending:requests.some(x=>x.status==="pending"),requests};
+    },
+    async getContentPurchases(){
+      if(!client)throw new Error("Supabase is not configured.");
+      const session=await api.getSession();if(!session)throw new Error("Sign in to view your purchases.");
+      const {data,error}=await client.from("content_purchase_requests").select("id,content_id,content_title,price_amount,price_currency,payment_method,payment_reference,status,admin_note,created_at,reviewed_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(100);
+      if(error)throw error;return data||[];
     },
     async requestContentPurchase(content){
       if(!client)throw new Error("Supabase is not configured.");
       const {data:{session},error:sessionError}=await client.auth.getSession();if(sessionError)throw sessionError;
       if(!session?.user?.id)throw new Error("Sign in or create an account before requesting paid access.");
-      const row={user_id:session.user.id,customer_email:session.user.email||null,content_id:content.id,content_title:content.title,price_amount:Number(content.priceAmount||0),price_currency:content.priceCurrency||"BIF",payment_method:"whatsapp_manual",payment_reference:String(content.paymentReference||"").trim()||null,status:"pending"};
+      const current=await api.getContentPurchaseStatus(content.id);
+      if(current.approved)return {alreadyOwned:true};
+      if(current.pending)throw new Error("You already have a payment request for this title. Contact the administrator to confirm payment.");
+      const row={user_id:session.user.id,content_id:content.id,content_title:content.title,price_amount:Number(content.priceAmount||0),price_currency:content.priceCurrency||"BIF",payment_method:"whatsapp_manual",payment_reference:String(content.paymentReference||"").trim()||null,status:"pending"};
       const {data,error}=await client.from("content_purchase_requests").insert(row).select("id").single();if(error)throw error;return data;
     },
     async getMovieDownloadLinks(movieId){
