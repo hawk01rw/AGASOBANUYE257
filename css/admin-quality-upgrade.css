@@ -1,0 +1,45 @@
+/* INDUNDIFILMS Admin Studio quality layer */
+.admin-page{--studio-bg:#080b11;--studio-panel:#101722;--studio-panel-2:#141e2b;--studio-line:rgba(220,234,249,.1);--studio-text:#f3f6fb;--studio-muted:#94a3b7;--studio-accent:#6fc7ee;background:var(--studio-bg);color:var(--studio-text);-webkit-font-smoothing:antialiased}
+.admin-page :where(button,a,input,select,textarea,[tabindex]):focus-visible{outline:2px solid #a7e3fb!important;outline-offset:3px!important}
+.admin-page .sidebar{border-right-color:var(--studio-line);background:rgba(8,12,19,.97)}
+.admin-page .brand-lockup{display:flex;align-items:center;gap:11px}
+.admin-page .brand-lockup img{flex:0 0 42px;object-fit:cover}
+.admin-page .nav-item{min-height:42px;border-radius:9px;transition:background .18s,border-color .18s,color .18s}
+.admin-page .nav-item:hover{background:rgba(111,199,238,.08);color:#dff5ff}
+.admin-page .nav-item.active{background:linear-gradient(100deg,rgba(67,157,204,.18),rgba(67,157,204,.06));border:1px solid rgba(111,199,238,.18);color:#bceaff}
+.admin-page .main-area{min-width:0}
+.admin-page .topbar{background:rgba(8,12,19,.88);border-bottom:1px solid var(--studio-line);backdrop-filter:blur(16px)}
+.admin-page .workspace{max-width:1600px;margin-inline:auto}
+.admin-page .stat-card,.admin-page .panel,.admin-page .pro-card,.admin-page .editor-modal{border:1px solid var(--studio-line);border-radius:14px;background:linear-gradient(145deg,rgba(20,30,43,.96),rgba(13,19,28,.98));box-shadow:0 14px 38px rgba(0,0,0,.18)}
+.admin-page .stat-card{min-height:104px}
+.admin-page .panel-heading{gap:14px}
+.admin-page :where(.primary-button,.website-button,.text-button,.sidebar-quick-action){transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.admin-page :where(.primary-button,.website-button,.text-button,.sidebar-quick-action):hover{border-color:rgba(111,199,238,.34)}
+.admin-page .sidebar-quick-action{width:100%;border-radius:10px}
+.admin-page .sidebar-quick-action:hover{background:rgba(111,199,238,.07)}
+.admin-page :where(input,select,textarea){max-width:100%;box-sizing:border-box}
+.admin-page :where(input,select,textarea):focus{border-color:rgba(111,199,238,.7)!important;box-shadow:0 0 0 3px rgba(111,199,238,.1)!important}
+.admin-page .table-wrap{max-width:100%;overflow-x:auto;overscroll-behavior-inline:contain}
+.admin-page table{width:100%;border-collapse:separate;border-spacing:0}
+.admin-page th{position:sticky;top:0;z-index:1;background:#111a26}
+.admin-page td,.admin-page th{border-bottom:1px solid var(--studio-line)}
+.admin-page .row-actions{flex-wrap:wrap}
+.admin-page .editor-modal{max-height:min(90dvh,900px);overflow:auto;overscroll-behavior:contain}
+.admin-page .modal-backdrop{padding:16px;overflow-y:auto}
+.admin-page .form-message{overflow-wrap:anywhere}
+@media(max-width:900px){
+ .admin-page .sidebar{box-shadow:18px 0 55px rgba(0,0,0,.4)}
+ .admin-page .topbar{gap:10px}
+ .admin-page .topbar-actions{flex-wrap:wrap;justify-content:flex-end}
+ .admin-page .workspace{padding:18px}
+}
+@media(max-width:600px){
+ .admin-page .topbar{align-items:flex-start}
+ .admin-page .topbar-actions .website-button{min-height:36px;padding:8px 10px;font-size:10px}
+ .admin-page .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .admin-page .stat-card{min-height:88px;padding:12px}
+ .admin-page .content-grid{grid-template-columns:minmax(0,1fr)}
+ .admin-page .modal-backdrop{padding:8px}
+ .admin-page .editor-modal{width:100%;max-height:94dvh;border-radius:12px}
+}
+@media(prefers-reduced-motion:reduce){.admin-page *, .admin-page *::before,.admin-page *::after{animation:none!important;transition:none!important}}
