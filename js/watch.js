@@ -35,9 +35,9 @@ function attachPlaybackUX(video,storageKey){
  });
  video.addEventListener("timeupdate",()=>{
   if(!Number.isFinite(video.currentTime)||video.currentTime<5||Date.now()-lastWrite<8000)return;
-  lastWrite=Date.now();try{localStorage.setItem(key,String(Math.floor(video.currentTime)))}catch(_){}if(window.AgasobanuyeDB?.saveWatchProgress&&Date.now()-lastRemoteWrite>30000){lastRemoteWrite=Date.now();window.AgasobanuyeDB.saveWatchProgress(String(title?.id||id),video.currentTime,false).catch(error=>console.warn("Watch progress could not sync:",error));}
+  lastWrite=Date.now();try{localStorage.setItem(key,String(Math.floor(video.currentTime)))}catch(_){}if(Date.now()-lastRemoteWrite>30000)syncProgress(false);
  });
- video.addEventListener("ended",()=>{try{localStorage.removeItem(key)}catch(_){}resume.hidden=true;if(window.AgasobanuyeDB?.saveWatchProgress)window.AgasobanuyeDB.saveWatchProgress(String(title?.id||id),video.duration||video.currentTime,true).catch(error=>console.warn("Completed watch progress could not sync:",error));});
+ video.addEventListener("ended",()=>{try{localStorage.removeItem(key)}catch(_){}resume.hidden=true;syncProgress(true);});
  video.addEventListener("error",()=>{
   let note=host.querySelector(".player-error-note");if(!note){note=document.createElement("p");note.className="player-error-note";note.setAttribute("role","status");host.appendChild(note);}
   note.textContent="Playback could not start. Check the video link or connection, then reload this title.";
@@ -258,7 +258,7 @@ async function showTitle(m){
    partsList.querySelectorAll(".movie-part-button").forEach((button,i)=>{button.classList.toggle("active",i===index);button.querySelector("small").textContent=i===index?"Now playing":"Play part"});
    try{
     if(part.watch_url){if(!mountCustomPlayer(part.watch_url))throw new Error("This part has an invalid watch URL.");const activeVideo=$("#watchPlayer video");if(activeVideo)activeVideo.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});}
-    else if(part.video_path){const playUrl=await window.AgasobanuyeDB.getVideoUrl(part.video_path);const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=playUrl;$("#watchPlayer").replaceChildren(v);attachPlaybackUX(v,String(title?.id||id)+":part:"+String(part.id||index));v.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});$("#watchPlayer").replaceChildren(v);attachPlaybackUX(v,String(title?.id||id)+":part:"+String(part.id||index));}
+    else if(part.video_path){const playUrl=await window.AgasobanuyeDB.getVideoUrl(part.video_path);const v=document.createElement("video");v.controls=true;v.playsInline=true;v.preload="metadata";v.src=playUrl;$("#watchPlayer").replaceChildren(v);attachPlaybackUX(v,String(title?.id||id)+":part:"+String(part.id||index));v.addEventListener("ended",()=>{if(index+1<movieParts.length)playPart(index+1)});}
     else throw new Error("No watch URL or uploaded video is available for this part.");
     dl.hidden=true;dl.removeAttribute("href");
    }
