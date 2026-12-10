@@ -16,3 +16,11 @@ button,a,input,select,textarea,[tabindex]:not([tabindex="-1"]){-webkit-tap-highl
 .trust-page a:not(.trust-link):hover{color:#c4e8ff}
 @media(max-width:720px){html{scroll-padding-top:72px}.if-welcome{width:calc(100% - 28px)}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Site-wide Georgia typography: consistent brand, navigation and content hierarchy. */
+:root{--indundi-font-family:Georgia,"Times New Roman",serif;--indundi-display-font:Georgia,"Times New Roman",serif}
+html,body,body * ,body *::before,body *::after{font-family:Georgia,"Times New Roman",serif!important}
+html body :is(h1,h2,h3,h4,h5,h6,.cineva-brand,.cineva-brand b,.pro-brand,.pro-brand b,.watch-brand,.watch-brand b,.agas-footer-brand,.feature-copy h1,.member-auth-dialog h2,.top-links a,.premium-header a,.hero-title,.hero-copy,.section-title,.section-heading){font-family:Georgia,"Times New Roman",serif!important}
+html body :is(input,textarea,select,button){font-family:Georgia,"Times New Roman",serif!important}
+html body :is(input,textarea,select,button)::placeholder{font-family:Georgia,"Times New Roman",serif!important}
