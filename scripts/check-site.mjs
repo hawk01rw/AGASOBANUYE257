@@ -31,7 +31,7 @@ for (const relative of requiredNoindexPages) {
   const file = path.join(root, relative);
   try {
     const html = await readFile(file, "utf8");
-    if (!/<meta\\s+name=["']robots["']\\s+content=["'][^"']*noindex/i.test(html)) {
+    if (!/<meta\s+name=["']robots["']\\s+content=["'][^"']*noindex/i.test(html)) {
       errors.push(`Private page must declare a noindex robots directive: ${relative}`);
     }
   } catch {
