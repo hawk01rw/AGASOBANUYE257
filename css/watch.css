@@ -614,3 +614,15 @@ body:has(.watch-main){
 .watch-resume-prompt[hidden]{display:none!important}
 .player-error-note{position:absolute;z-index:6;left:12px;right:12px;bottom:12px;margin:0;padding:10px 13px;border:1px solid rgba(255,130,130,.35);border-radius:9px;background:rgba(45,13,18,.94);color:#ffe3e3;font-size:12px;line-height:1.5}
 .watch-player video{object-fit:contain}
+
+/* Stable, responsive playback surface and in-player loading state. */
+.watch-player{position:relative;isolation:isolate;min-height:180px;background:#02060c}
+.watch-player video,.watch-player iframe{display:block;width:100%;height:100%;min-height:inherit;aspect-ratio:16/9;border:0;background:#000;object-fit:contain}
+.watch-player video{max-height:75vh}
+.watch-player-loading{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(2,8,16,.78);pointer-events:none;color:#c8d9ed}
+.watch-player-loading span{width:36px;height:36px;border:3px solid rgba(106,179,255,.2);border-top-color:#5ac8ff;border-right-color:#a994ff;border-radius:50%;animation:if-player-spin .75s linear infinite}
+.watch-player-loading small{font:600 11px/1.4 system-ui,sans-serif;letter-spacing:1px;text-transform:uppercase}
+.player-error-note{position:absolute;z-index:4;left:12px;right:12px;bottom:12px;margin:0;padding:10px 13px;border:1px solid rgba(255,150,150,.25);border-radius:9px;background:rgba(28,8,12,.9);color:#ffd4d4;font:12px/1.5 system-ui,sans-serif}
+@keyframes if-player-spin{to{transform:rotate(360deg)}}
+@media(max-width:700px){.watch-player{min-height:0}.watch-player video,.watch-player iframe{min-height:0;max-height:none}.player-error-note{font-size:11px}}
+@media(prefers-reduced-motion:reduce){.watch-player-loading span{animation:none}}
