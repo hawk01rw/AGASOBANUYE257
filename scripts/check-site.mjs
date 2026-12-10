@@ -98,6 +98,7 @@ const requiredSourceMarkers = [
   [adminSource, "profile?.is_admin!==true", "Admin Studio must verify the administrator profile."],
   [adminSource, "admin_studio_grant_content_access", "Admin Studio must retain the protected access-grant RPC."],
   [adminSource, "bulkEpisodesModal", "Admin Studio must retain the separate bulk episode workflow."],
+  [adminSource, "playbackStatus", "Admin Studio must expose playback readiness in the content library."],
   [adminSource, "A title with this name already exists", "Admin Studio must block duplicate title uploads."],
   [adminHtml, "noindex,nofollow", "Admin Studio must remain excluded from search indexing."]
 ];
@@ -121,6 +122,7 @@ for (const relative of ["index.html","movies.html","series.html","watch.html","v
   } catch { errors.push(`Required customer page missing: ${relative}`); }
 }
 if (!adminHtml.includes("css/admin-harmonize.css")) errors.push("Admin Studio responsive finishing layer is missing.");
+if (!adminHtml.includes("<th>Playback</th>")) errors.push("Admin Studio playback status column is missing.");
 for (const relative of ["admin/index.html","admin/reset-password.html"]) {
   const html = await readFile(path.join(root, relative), "utf8");
   if (!html.includes("css/admin-harmonize.css")) errors.push(`Admin authentication styling missing from ${relative}`);
