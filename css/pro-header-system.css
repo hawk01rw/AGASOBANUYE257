@@ -1,0 +1,88 @@
+/* INDUNDIFILMS PRO HEADER — shared compact cinema navigation */
+:root{--if-head-bg:rgba(7,12,20,.94);--if-head-line:rgba(135,177,218,.16);--if-head-blue:#63b8ee;--if-head-gold:#e7c77b}
+.premium-header.cineva-header{
+ position:sticky!important;top:0!important;z-index:120!important;
+ display:grid!important;grid-template-columns:auto minmax(0,1fr) minmax(190px,260px) auto!important;
+ align-items:center!important;gap:clamp(10px,1.4vw,22px)!important;
+ min-height:72px!important;padding:9px clamp(16px,2.5vw,36px)!important;
+ background:linear-gradient(180deg,rgba(8,15,25,.98),var(--if-head-bg))!important;
+ border-bottom:1px solid var(--if-head-line)!important;
+ box-shadow:0 8px 28px rgba(0,0,0,.2)!important;
+ -webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);
+}
+.premium-header.cineva-header:after{
+ content:"";position:absolute;left:clamp(16px,2.5vw,36px);right:clamp(16px,2.5vw,36px);bottom:-1px;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(99,184,238,.42),rgba(231,199,123,.2),transparent);pointer-events:none
+}
+.premium-header .cineva-brand{grid-column:1;grid-row:1;display:flex;align-items:center;gap:10px;min-width:0;text-decoration:none}
+.premium-header .cineva-brand img{width:43px!important;height:43px!important;flex:0 0 43px;object-fit:cover;border-radius:50%!important;border:1px solid rgba(111,190,237,.5)!important;background:#07111d;box-shadow:0 0 0 3px rgba(87,166,220,.09),0 5px 16px rgba(0,0,0,.3)}
+.premium-header .cineva-brand b{display:block;color:#f4f8fc!important;font:700 17px/1.08 Georgia,"Times New Roman",serif!important;letter-spacing:-.25px!important;white-space:nowrap}
+.premium-header .cineva-brand small{display:block;margin-top:4px;color:#91a8bd!important;font:700 7px/1.1 Georgia,"Times New Roman",serif!important;letter-spacing:1.35px!important;white-space:nowrap}
+.premium-header .top-links{grid-column:2;grid-row:1;display:flex!important;align-items:center;justify-content:center;gap:clamp(5px,.85vw,13px)!important;min-width:0;white-space:nowrap}
+.premium-header .top-links a{
+ position:relative;display:inline-flex;align-items:center;justify-content:center;gap:6px;
+ min-height:37px;padding:0 9px!important;border:1px solid transparent;border-radius:9px;
+ color:#b9c7d5!important;font:600 11px/1.1 Georgia,"Times New Roman",serif!important;
+ text-decoration:none;transition:color .18s ease,background .18s ease,border-color .18s ease,transform .18s ease
+}
+.premium-header .top-links a svg,.premium-header .top-links a [data-lucide]{width:14px;height:14px;stroke-width:1.8;opacity:.85}
+.premium-header .top-links a:hover{color:#f5fbff!important;background:rgba(99,184,238,.075);border-color:rgba(99,184,238,.15);transform:translateY(-1px)}
+.premium-header .top-links a.active{color:#e8f7ff!important;background:linear-gradient(135deg,rgba(54,139,202,.2),rgba(27,74,117,.12));border-color:rgba(99,184,238,.2);box-shadow:inset 0 1px rgba(255,255,255,.04)}
+.premium-header .top-links a.active:after{content:"";position:absolute;left:12px;right:12px;bottom:-5px;height:2px;border-radius:2px;background:linear-gradient(90deg,#5cb8ed,#a6ddf8)}
+.premium-header .top-links .vip-nav-link{color:#e9cd8c!important;border-color:rgba(231,199,123,.2);background:rgba(231,199,123,.055)}
+.premium-header .top-links .vip-nav-link:hover,.premium-header .top-links .vip-nav-link.active{background:rgba(231,199,123,.12);border-color:rgba(231,199,123,.35)}
+.premium-header .top-links .vip-nav-link.active:after{background:linear-gradient(90deg,#e7c77b,#fff0bf)}
+.premium-header .premium-search{grid-column:3;grid-row:1;display:flex;align-items:center;gap:9px;width:100%;min-width:0;height:39px!important;padding:0 12px!important;border:1px solid rgba(132,171,207,.2)!important;border-radius:10px!important;background:rgba(255,255,255,.045)!important;transition:border-color .2s,background .2s,box-shadow .2s}
+.premium-header .premium-search:focus-within{border-color:rgba(99,184,238,.58)!important;background:rgba(26,55,80,.38)!important;box-shadow:0 0 0 3px rgba(99,184,238,.1)}
+.premium-header .premium-search>svg,.premium-header .premium-search>[data-lucide]{width:16px;height:16px;color:#8bcdf0;flex:0 0 auto}
+.premium-header .premium-search input{width:100%;min-width:0;height:100%;padding:0!important;color:#eaf4fc!important;background:transparent!important;border:0!important;outline:0!important;box-shadow:none!important;font:11px Georgia,"Times New Roman",serif!important}
+.premium-header .premium-search input::placeholder{color:#8094a8!important;opacity:1}
+.premium-header .top-actions{grid-column:4;grid-row:1;display:flex;align-items:center;justify-content:flex-end;gap:7px!important}
+.premium-header .top-actions .icon-action,.premium-header .top-actions .profile-action,.premium-header .top-actions .menu-action{
+ display:inline-flex;align-items:center;justify-content:center;width:38px!important;height:38px!important;min-width:38px!important;
+ padding:0!important;border:1px solid rgba(113,169,211,.24)!important;border-radius:10px!important;
+ color:#d8eafa!important;background:rgba(41,104,151,.12)!important;transition:all .18s ease
+}
+.premium-header .top-actions .icon-action:hover,.premium-header .top-actions .profile-action:hover{color:#fff!important;background:rgba(54,139,202,.25)!important;border-color:rgba(99,184,238,.5)!important;transform:translateY(-1px)}
+.premium-header .top-actions svg{width:17px;height:17px}
+.premium-header .top-actions .menu-action{display:none!important}
+@media(max-width:1120px) and (min-width:850px){
+ .premium-header.cineva-header{grid-template-columns:auto minmax(0,1fr) minmax(145px,190px) auto!important;gap:8px!important;padding-left:13px!important;padding-right:13px!important}
+ .premium-header .cineva-brand img{width:38px!important;height:38px!important;flex-basis:38px}
+ .premium-header .cineva-brand b{font-size:15px!important}
+ .premium-header .cineva-brand small{font-size:6px!important;letter-spacing:.9px!important}
+ .premium-header .top-links{gap:3px!important}
+ .premium-header .top-links a{padding:0 6px!important;font-size:10px!important}
+ .premium-header .premium-search{height:36px!important}
+}
+@media(max-width:849px){
+ .premium-header.cineva-header{grid-template-columns:minmax(0,1fr) auto!important;grid-template-rows:auto auto!important;gap:8px 10px!important;min-height:unset!important;padding:9px 14px 10px!important}
+ .premium-header .cineva-brand{grid-column:1;grid-row:1}
+ .premium-header .cineva-brand img{width:39px!important;height:39px!important;flex-basis:39px}
+ .premium-header .cineva-brand b{font-size:16px!important}
+ .premium-header .cineva-brand small{font-size:6px!important;letter-spacing:1px!important}
+ .premium-header .top-actions{grid-column:2;grid-row:1}
+ .premium-header .top-actions .icon-action,.premium-header .top-actions .profile-action,.premium-header .top-actions .menu-action{width:35px!important;height:35px!important;min-width:35px!important;border-radius:9px!important}
+ .premium-header .top-actions .menu-action{display:inline-flex!important}
+ .premium-header .premium-search{grid-column:1/-1;grid-row:2;width:100%;height:37px!important}
+ .premium-header .top-links{display:none!important}
+ .premium-header .top-links.menu-open{
+  position:absolute;top:calc(100% + 1px);left:0;right:0;z-index:125;
+  display:flex!important;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:4px!important;
+  max-height:calc(100dvh - 110px);overflow:auto;padding:12px 14px 16px!important;
+  background:rgba(7,13,22,.985);border:1px solid rgba(135,177,218,.16);border-top:0;
+  box-shadow:0 18px 35px rgba(0,0,0,.42);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px)
+ }
+ .premium-header .top-links.menu-open a{display:flex!important;justify-content:flex-start;min-height:42px;padding:0 12px!important;border:1px solid transparent;border-radius:8px;font-size:12px!important}
+ .premium-header .top-links.menu-open a.active{background:rgba(54,139,202,.14);border-color:rgba(99,184,238,.18)}
+ .premium-header .top-links.menu-open a.active:after{display:none}
+ .premium-header .top-links.menu-open .vip-nav-link{margin-top:4px}
+}
+@media(max-width:390px){
+ .premium-header.cineva-header{padding-left:11px!important;padding-right:11px!important}
+ .premium-header .cineva-brand{gap:7px}
+ .premium-header .cineva-brand b{font-size:14px!important}
+ .premium-header .cineva-brand small{font-size:5px!important;letter-spacing:.8px!important}
+ .premium-header .top-actions{gap:4px!important}
+}
+@media(prefers-reduced-motion:reduce){.premium-header,.premium-header *{transition:none!important}}
