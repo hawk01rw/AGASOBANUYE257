@@ -7,17 +7,31 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function imageKitAsset(value,transform="w-420,h-630,fo-auto,q-82"){try{const u=new URL(value,location.href);if(u.protocol!=="https:"||!(u.hostname==="ik.imagekit.io"||u.hostname.endsWith(".imagekit.io")))return"";if(!u.searchParams.has("tr"))u.searchParams.set("tr",transform);return u.href;}catch(_){return"";}}
 function customPlayerUrl(value){
  try{
-  const u=new URL(String(value||""),location.href);
+  const u=new URL(String(value||"").trim(),location.href);
   if(!["https:","http:"].includes(u.protocol))return "";
-  const host=u.hostname.toLowerCase();
-  if(host==="youtu.be"){const key=u.pathname.split("/").filter(Boolean)[0];return key?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(key):u.href;}
-  if(["youtube.com","www.youtube.com","m.youtube.com"].includes(host)){
-   const key=u.searchParams.get("v")||u.pathname.match(/\/(?:embed|shorts|live)\/([^/?]+)/)?.[1];
-   return key?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(key):u.href;
+  const host=u.hostname.toLowerCase().replace(/^www\\./,"");
+  const youtubeHosts=["youtube.com","m.youtube.com","music.youtube.com","youtube-nocookie.com"];
+  if(host==="youtu.be"){
+   const key=u.pathname.split("/").filter(Boolean)[0];
+   return key&&/^[a-zA-Z0-9_-]{11}$/.test(key)?"https://www.youtube.com/embed/"+key+"?playsinline=1&rel=0":"";
   }
-  if(["vimeo.com","www.vimeo.com"].includes(host)){const key=u.pathname.split("/").filter(Boolean).pop();return key&&/^\d+$/.test(key)?"https://player.vimeo.com/video/"+key:u.href;}
+  if(youtubeHosts.includes(host)){
+   const path=u.pathname.split("/").filter(Boolean);
+   const key=u.searchParams.get("v")||
+    (["embed","shorts","live","v"].includes(path[0])?path[1]:"");
+   if(key&&/^[a-zA-Z0-9_-]{11}$/.test(key)){
+    const params=new URLSearchParams({playsinline:"1",rel:"0"});
+    const start=u.searchParams.get("start")||u.searchParams.get("t");
+    if(start){const seconds=/^\\d+$/.test(start)?start:(start.match(/(?:(\\d+)h)?(?:(\\d+)m)?(?:(\\d+)s)?/)||[]).slice(1).reduce((n,v,i)=>n+(Number(v||0)*[3600,60,1][i]),0);if(Number(seconds)>0)params.set("start",String(Number(seconds)));}
+    return "https://www.youtube.com/embed/"+key+"?"+params.toString();
+   }
+   const playlist=u.searchParams.get("list");
+   if(playlist&&/^[a-zA-Z0-9_-]+$/.test(playlist))return "https://www.youtube.com/embed/videoseries?list="+encodeURIComponent(playlist);
+   return "";
+  }
+  if(["vimeo.com"].includes(host)){const key=u.pathname.split("/").filter(Boolean).pop();return key&&/^\\d+$/.test(key)?"https://player.vimeo.com/video/"+key:u.href;}
   if(["drive.google.com","docs.google.com"].includes(host)){
-   const key=u.pathname.match(/\/file\/d\/([^/]+)/)?.[1]||u.searchParams.get("id");
+   const key=u.pathname.match(/\\/file\\/d\\/([^/]+)/)?.[1]||u.searchParams.get("id");
    return key?"https://drive.google.com/file/d/"+encodeURIComponent(key)+"/preview":u.href;
   }
   return u.href;
