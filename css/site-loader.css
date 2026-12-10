@@ -1,27 +1,18 @@
-/* AGASOBANUYE257 premium page loader */
-#siteLoader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;background:radial-gradient(circle at 50% 42%,rgba(28,91,150,.22),transparent 34%),#07101e;opacity:1;visibility:visible;transition:opacity .45s ease,visibility .45s ease;animation:site-loader-failsafe 0s 4s forwards}
+/* INDUNDIFILMS premium loader — lightweight, branded and accessible. */
+#siteLoader{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,rgba(31,105,164,.2),transparent 42%),radial-gradient(ellipse at 50% 100%,rgba(16,42,68,.22),transparent 52%),#050910;opacity:1;visibility:visible;transition:opacity .48s ease,visibility .48s ease;animation:site-loader-failsafe 0s 4s forwards}
+#siteLoader:before,#siteLoader:after{content:"";position:absolute;width:min(72vw,520px);height:min(72vw,520px);border:1px solid rgba(89,175,224,.055);border-radius:50%;pointer-events:none}
+#siteLoader:after{width:min(52vw,370px);height:min(52vw,370px);border-color:rgba(217,182,108,.06)}
 #siteLoader.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
-.site-loader-inner{display:flex;flex-direction:column;align-items:center;gap:18px;text-align:center;padding:24px}
-.site-loader-mark{width:88px;height:88px;object-fit:contain;filter:drop-shadow(0 0 18px rgba(52,153,255,.45));animation:site-loader-pulse 1.5s ease-in-out infinite}
-.site-loader-ring{position:absolute;width:112px;height:112px;border:3px solid rgba(75,166,255,.16);border-top-color:#49a5ff;border-right-color:#e5bd65;border-radius:50%;animation:site-loader-spin .9s linear infinite}
-.site-loader-symbol{position:relative;width:112px;height:112px;display:grid;place-items:center}
-.site-loader-title{font:800 17px/1.2 system-ui,sans-serif;letter-spacing:2px;color:#f5f8ff}
-.site-loader-title span{color:#e5bd65}
-.site-loader-caption{font:500 11px/1.4 system-ui,sans-serif;letter-spacing:2.5px;color:#9eb4ce;text-transform:uppercase}
-@keyframes site-loader-spin{to{transform:rotate(360deg)}}
-@keyframes site-loader-pulse{50%{transform:scale(.92);opacity:.78}}
-@media(prefers-reduced-motion:reduce){.site-loader-ring,.site-loader-mark{animation:none}#siteLoader{transition:none}}
-
-/* Independent CSS failsafe: hide the overlay after four seconds even if JavaScript fails. */
+.site-loader-inner{position:relative;display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;padding:28px 34px;min-width:240px}
+.site-loader-inner:before{content:"";position:absolute;top:0;left:50%;width:104px;height:104px;transform:translateX(-50%);border-radius:50%;border:2px solid rgba(81,174,230,.13);border-top-color:#59c3f1;border-right-color:#d9b66c;box-shadow:0 0 28px rgba(64,164,222,.12);animation:if-loader-spin 1.15s cubic-bezier(.55,.1,.35,.9) infinite}
+.site-loader-inner:after{content:"";position:absolute;top:9px;left:50%;width:86px;height:86px;transform:translateX(-50%);border:1px dashed rgba(225,238,248,.2);border-radius:50%;animation:if-loader-counterspin 9s linear infinite}
+.indundi-loader-logo{position:relative;width:72px;height:72px;margin:16px 0 5px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 0 17px rgba(66,171,226,.3));animation:if-loader-breathe 2.2s ease-in-out infinite}
+.site-loader-title{font:800 14px/1.2 Manrope,Arial,sans-serif;letter-spacing:.24em;color:#f4f7fb}
+.site-loader-caption{font:600 9px/1.5 Manrope,Arial,sans-serif;letter-spacing:.2em;color:#8fa7be;text-transform:uppercase}
+.site-loader-caption:after{content:"";display:block;width:86px;height:2px;margin:12px auto 0;border-radius:9px;background:linear-gradient(90deg,transparent,#54b8e8,#d9b66c,transparent);background-size:200% 100%;animation:if-loader-progress 1.8s ease-in-out infinite}
+@keyframes if-loader-spin{to{transform:translateX(-50%) rotate(360deg)}}
+@keyframes if-loader-counterspin{to{transform:translateX(-50%) rotate(-360deg)}}
+@keyframes if-loader-breathe{0%,100%{transform:scale(1);filter:drop-shadow(0 0 14px rgba(66,171,226,.25))}50%{transform:scale(.94);filter:drop-shadow(0 0 23px rgba(66,171,226,.48))}}
+@keyframes if-loader-progress{0%{background-position:100% 0;opacity:.45}50%{opacity:1}100%{background-position:-100% 0;opacity:.45}}
 @keyframes site-loader-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
-
-/* Refined INDUNDIFILMS loader: compact logo, smooth orbit and clear status. */
-#siteLoader{background:radial-gradient(ellipse at center,rgba(26,83,139,.24),transparent 48%),#050a12}
-.site-loader-inner{gap:13px;min-width:220px}
-.site-loader-inner:before{content:"";position:absolute;width:106px;height:106px;border:2px solid rgba(101,177,255,.14);border-top-color:#55c9ff;border-right-color:#b6a2ff;border-radius:50%;animation:if-loader-orbit .85s linear infinite}
-.indundi-loader-logo{position:relative;width:76px;height:76px;object-fit:contain;border-radius:50%;filter:drop-shadow(0 0 16px rgba(62,167,255,.32));animation:if-loader-breathe 1.8s ease-in-out infinite}
-.site-loader-title{font-size:15px;letter-spacing:2.8px}
-.site-loader-caption{font-size:10px;letter-spacing:2px;color:#91a9c4}
-@keyframes if-loader-orbit{to{transform:rotate(360deg)}}
-@keyframes if-loader-breathe{50%{transform:scale(.94);filter:drop-shadow(0 0 23px rgba(62,167,255,.5))}}
-@media(prefers-reduced-motion:reduce){.site-loader-inner:before,.indundi-loader-logo{animation:none}}
+@media(prefers-reduced-motion:reduce){#siteLoader{transition:none}.site-loader-inner:before,.site-loader-inner:after,.indundi-loader-logo,.site-loader-caption:after{animation:none}}
