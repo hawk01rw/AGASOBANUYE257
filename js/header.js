@@ -1,11 +1,34 @@
-/* AGASOBANUYE257 — shared accessible header interactions */
+/* INDUNDIFILMS — accessible shared header behaviour */
 (() => {
   const header = document.querySelector(".premium-header");
   if (!header) return;
-  const menu = header.querySelector("#menuButton");
-  const nav = header.querySelector("#primaryNavigation");
+  let nav = header.querySelector("#primaryNavigation, .top-links");
+  if (!nav) return;
+  if (!nav.id) nav.id = "primaryNavigation";
+  nav.setAttribute("aria-label", nav.getAttribute("aria-label") || "Main navigation");
+
+  let actions = header.querySelector(".top-actions");
+  if (!actions) {
+    actions = document.createElement("div");
+    actions.className = "top-actions";
+    header.append(actions);
+  }
+  let menu = actions.querySelector("#menuButton");
+  if (!menu) {
+    menu = document.createElement("button");
+    menu.className = "menu-action";
+    menu.id = "menuButton";
+    menu.type = "button";
+    menu.setAttribute("aria-label", "Open navigation menu");
+    menu.setAttribute("aria-controls", nav.id);
+    menu.setAttribute("aria-expanded", "false");
+    menu.innerHTML = '<span></span><span></span><span></span>';
+    actions.append(menu);
+  } else {
+    menu.setAttribute("aria-controls", nav.id);
+  }
+
   const search = header.querySelector("[data-site-search]");
-  if (!menu || !nav) return;
   const setOpen = (open) => {
     nav.classList.toggle("menu-open", open);
     menu.setAttribute("aria-expanded", String(open));
@@ -33,9 +56,10 @@
   window.addEventListener("resize", () => {
     if (window.innerWidth > 849) setOpen(false);
   }, { passive: true });
+
   const current = location.pathname.split("/").pop() || "index.html";
   nav.querySelectorAll("a").forEach((link) => {
-    const target = link.getAttribute("href");
+    const target = (link.getAttribute("href") || "").split("?")[0].split("#")[0];
     const active = target === current;
     link.classList.toggle("active", active);
     if (active) link.setAttribute("aria-current", "page");
