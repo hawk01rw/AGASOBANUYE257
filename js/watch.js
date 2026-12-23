@@ -40,7 +40,7 @@ function customPlayerUrl(value){
 function attachPlaybackUX(video,storageKey){
  const host=$("#watchPlayer");if(!video||!host)return;
  const key="indundifilms:resume:"+String(storageKey||id||"unknown");
- let saved=0,lastWrite=0,lastRemoteWrite=0;
+ let saved=0,lastWrite=0;
  try{saved=Number(localStorage.getItem(key)||0)}catch(_){}
  const resume=document.createElement("button");resume.type="button";resume.className="watch-resume-prompt";resume.hidden=true;resume.textContent="Resume watching";
  resume.addEventListener("click",()=>{if(Number.isFinite(saved)&&saved>0){try{video.currentTime=saved;video.play().catch(()=>{});}catch(_){}}resume.hidden=true;});
@@ -53,9 +53,15 @@ function attachPlaybackUX(video,storageKey){
  });
  video.addEventListener("timeupdate",()=>{
   if(!Number.isFinite(video.currentTime)||video.currentTime<5||Date.now()-lastWrite<8000)return;
-  lastWrite=Date.now();try{localStorage.setItem(key,String(Math.floor(video.currentTime)))}catch(_){}if(Date.now()-lastRemoteWrite>30000)syncProgress(false);
+  lastWrite=Date.now();
+  try{localStorage.setItem(key,String(Math.floor(video.currentTime)))}catch(_){}
  });
- video.addEventListener("ended",()=>{try{localStorage.removeItem(key)}catch(_){}resume.hidden=true;syncProgress(true);});
+ const savePosition=()=>{
+  if(!Number.isFinite(video.currentTime)||video.currentTime<5)return;
+  try{localStorage.setItem(key,String(Math.floor(video.currentTime)))}catch(_){}
+ };
+ video.addEventListener("pause",savePosition);
+ video.addEventListener("ended",()=>{try{localStorage.removeItem(key)}catch(_){}resume.hidden=true;});
  video.addEventListener("error",()=>{
   let note=host.querySelector(".player-error-note");if(!note){note=document.createElement("p");note.className="player-error-note";note.setAttribute("role","status");host.appendChild(note);}
   note.textContent="Playback could not start. Check the video link or connection, then reload this title.";
@@ -71,7 +77,7 @@ function mountCustomPlayer(value,storageKey=id){
  if(isVideo){
   const video=document.createElement("video");video.controls=true;video.playsInline=true;video.preload="metadata";video.setAttribute("controlsList","nodownload");video.poster=title?.backdrop||title?.poster||"";host.replaceChildren(video);attachPlaybackUX(video,storageKey);
   const spinner=document.createElement("div");spinner.className="watch-player-loading";spinner.innerHTML='<span></span><small>Preparing video…</small>';host.appendChild(spinner);video.addEventListener("loadedmetadata",()=>spinner.remove(),{once:true});video.addEventListener("canplay",()=>spinner.remove(),{once:true});
-  const fail=()=>{let note=host.querySelector(".player-error-note");if(!note){note=document.createElement("p");note.className="player-error-note";note.setAttribute("role","status");host.appendChild(note)}note.textContent="This video source could not be played. Check that the link is public, direct and supports video streaming."};
+  const fail=()=>{host.querySelector(".watch-player-loading")?.remove();let note=host.querySelector(".player-error-note");if(!note){note=document.createElement("p");note.className="player-error-note";note.setAttribute("role","status");note.setAttribute("aria-live","polite");host.appendChild(note)}note.textContent="This video source could not be played. Check that the link is public, direct and supports video streaming."};
   video.addEventListener("error",fail,{once:true});
   if(isHls){
    if(video.canPlayType("application/vnd.apple.mpegurl"))video.src=url;
