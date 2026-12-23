@@ -1,0 +1,12 @@
+/* INDUNDIFILMS single typography system: Georgia everywhere. */
+:root{
+ --indundi-font-family:Georgia,"Times New Roman",serif;
+ --indundi-display-font:Georgia,"Times New Roman",serif;
+}
+html,body,body *,
+body *::before,body *::after,
+button,input,select,textarea,
+button::placeholder,input::placeholder,textarea::placeholder,select::placeholder{
+ font-family:Georgia,"Times New Roman",serif!important;
+}
+body{font-synthesis:weight style!important}
