@@ -105,7 +105,7 @@ main{box-sizing:border-box}
 }
 .agas-footer-reference .agas-footer-inner{
   max-width:var(--if-content)!important;margin:0 auto 20px!important;
-  grid-template-columns:minmax(210px,1.35fr) minmax(130px,.7fr) minmax(130px,.7fr) minmax(180px,1fr)!important;
+  grid-template-columns:minmax(210px,1.35fr) repeat(4,minmax(112px,.72fr))!important;
   gap:clamp(16px,2.6vw,34px)!important
 }
 .agas-footer-reference .agas-footer-brand{gap:9px!important}
@@ -121,7 +121,7 @@ main{box-sizing:border-box}
 .agas-footer-reference .agas-footer-column a{font:11px/1.45 var(--if-font)!important;color:#9aaaba!important}
 .agas-footer-reference .agas-footer-column a:hover{color:var(--if-accent)!important}
 .agas-footer-reference .agas-footer-bottom{max-width:var(--if-content)!important;padding-top:12px!important;border-color:var(--if-line)!important;font:10px/1.4 var(--if-font)!important}
-.agas-footer-reference .agas-footer-credit{font:700 9px/1.4 var(--if-font)!important;letter-spacing:.65px!important;color:#c2cfda!important}
+.agas-footer-reference .agas-footer-credit{font:700 9px/1.4 var(--if-font)!important;letter-spacing:.65px!important;color:#c2cfda!important;text-transform:uppercase!important}.agas-footer-reference .agas-footer-credit .agas-heart,.agas-footer-reference .agas-footer-credit i{color:#ff667a!important}
 .agas-footer-reference .agas-footer-credit i{color:#ff667a!important}
 .agas-footer-reference .agas-footer-social-trigger{width:36px!important;height:36px!important;border-radius:10px!important;color:var(--if-accent)!important;border-color:var(--if-line-strong)!important;background:rgba(101,230,208,.06)!important}
 .agas-footer-reference .agas-footer-social-trigger svg{width:17px!important;height:17px!important}
@@ -149,7 +149,7 @@ main{box-sizing:border-box}
  .premium-header .top-links a{min-height:34px!important;font-size:11px!important}
  .premium-header .premium-search{grid-column:1/-1!important;grid-row:2!important;height:36px!important}
  .agas-footer.agas-footer-reference{padding:25px 17px calc(18px + env(safe-area-inset-bottom))!important}
- .agas-footer-reference .agas-footer-inner{grid-template-columns:1fr 1fr!important;gap:20px 16px!important}
+ .agas-footer-reference .agas-footer-inner{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:20px 16px!important}
  .agas-footer-reference .agas-footer-main,.agas-footer-reference .agas-footer-note{grid-column:1/-1!important}
 }
 @media(max-width:480px){
