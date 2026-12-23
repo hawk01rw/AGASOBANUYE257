@@ -1,4 +1,4 @@
-/* INDUNDIFILMS image delivery: reduce off-screen image work without delaying hero art. */
+/* INDUNDIFILMS image delivery: reduce off-screen image work and recover broken posters. */
 (() => {
   "use strict";
   const prioritySelector = [
@@ -6,6 +6,7 @@
     ".cinematic-hero img", ".hero-background img", ".indundi-loader-logo",
     ".cineva-brand img", ".agas-footer-brand img"
   ].join(",");
+
   const tune = (root) => {
     const images = [];
     if (root instanceof HTMLImageElement) images.push(root);
@@ -26,8 +27,33 @@
       if (!img.hasAttribute("decoding")) img.decoding = "async";
     });
   };
+
+  // A failed poster should never leave a broken-image icon in the catalogue.
+  // Keep the card's existing poster frame and show a branded, accessible fallback.
+  const recoverBrokenImage = (event) => {
+    const img = event.target;
+    if (!(img instanceof HTMLImageElement) || img.dataset.fallbackShown === "true") return;
+    img.dataset.fallbackShown = "true";
+    const frame = img.closest(".poster-image");
+    if (frame) {
+      const fallback = document.createElement("div");
+      fallback.className = "poster-placeholder indundi-image-fallback";
+      fallback.setAttribute("role", "img");
+      fallback.setAttribute("aria-label", img.alt || "Poster unavailable");
+      const mark = document.createElement("span");
+      mark.textContent = "INDUNDIFILMS";
+      fallback.append(mark);
+      img.replaceWith(fallback);
+      return;
+    }
+    // Keep failed non-poster assets from displaying the browser's broken icon.
+    img.hidden = true;
+    img.setAttribute("aria-hidden", "true");
+  };
+
   const start = () => {
     tune(document);
+    document.addEventListener("error", recoverBrokenImage, true);
     if ("MutationObserver" in window) {
       const observer = new MutationObserver((records) => {
         records.forEach((record) => record.addedNodes.forEach((node) => {
