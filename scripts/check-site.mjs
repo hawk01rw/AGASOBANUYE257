@@ -65,6 +65,24 @@ const localRef = async (owner, raw, label) => {
 };
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
+  const relative = path.relative(root, file);
+  const stylesheetRefs = [];
+  for (const tag of html.matchAll(/<link\b(?=[^>]*\brel=["']stylesheet["'])[^>]*>/gi)) {
+    const href = tag[0].match(/\bhref=["']([^"']+)["']/i);
+    if (!href) errors.push("Malformed stylesheet link in " + relative + ": " + tag[0]);
+    else stylesheetRefs.push(href[1]);
+  }
+  const repeatedStylesheets = stylesheetRefs.filter((href, index) => stylesheetRefs.indexOf(href) !== index);
+  for (const href of [...new Set(repeatedStylesheets)]) {
+    errors.push("Duplicate stylesheet reference in " + relative + ": " + href);
+  }
+  const scriptRefs = [...html.matchAll(/<script\b[^>]*\bsrc=["']([^"']+)["'][^>]*>/gi)].map(match => match[1]);
+  for (const src of [...new Set(scriptRefs.filter((value, index) => scriptRefs.indexOf(value) !== index))]) {
+    errors.push("Duplicate script reference in " + relative + ": " + src);
+  }
+  if (/<script\b[^>]*>\s*<\/script>/i.test(html)) {
+    errors.push("Empty script element in " + relative + "; remove it or provide its intended behavior.");
+  }
   for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
     await localRef(file, match[1], "asset/link");
   }
