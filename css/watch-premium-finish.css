@@ -175,3 +175,8 @@ body:has(.watch-main){
 @media(prefers-reduced-motion:reduce){
  .watch-main *{scroll-behavior:auto!important;transition:none!important}
 }
+
+/* Keep the episode library visible when the watch script has populated it. */
+.is-series-episode-watch #seriesEpisodesSection:not([hidden]){
+ display:block!important;
+}
