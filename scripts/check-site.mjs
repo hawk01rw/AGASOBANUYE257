@@ -65,6 +65,10 @@ const localRef = async (owner, raw, label) => {
 };
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
+  const relative = path.relative(root, file);
+  if (!html.includes("lucide@latest")) errors.push(`Lucide icon library missing from ${relative}`);
+  if (!html.includes("site-icons.js")) errors.push(`Shared icon initializer missing from ${relative}`);
+  if (!html.includes("site-icon-polish.css")) errors.push(`Shared icon styling missing from ${relative}`);
   for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
     await localRef(file, match[1], "asset/link");
   }
