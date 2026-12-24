@@ -197,3 +197,12 @@ a{color:inherit;text-underline-offset:3px}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
 }
+
+
+/* Keep the primary header focused on core navigation. Regional and saved-title
+   shortcuts remain available in their dedicated catalogue/mobile destinations. */
+.top-links > a.regional-nav-link,
+.top-links > a[href="favorite.html"],
+.premium-header .saved-action {
+  display: none !important;
+}
