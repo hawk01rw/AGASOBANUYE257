@@ -134,6 +134,60 @@
       svg.innerHTML = brandPaths[name];
       node.replaceWith(svg);
     });
+    // Every button gets exactly one meaningful icon. Preserve its first existing
+    // icon and remove additional decorative glyphs without touching button text/actions.
+    document.querySelectorAll("button").forEach(button => {
+      const existing = [...button.querySelectorAll('i[data-lucide],svg[data-lucide],svg:not([data-icon-ignore])')];
+      if (existing.length > 1) existing.slice(1).forEach(node => node.remove());
+      if (existing.length) return;
+      const label = ((button.getAttribute("aria-label") || "") + " " +
+        (button.getAttribute("title") || "") + " " + button.id + " " +
+        button.className + " " + button.textContent).toLowerCase();
+      const name =
+        /search|find/.test(label) ? "search" :
+        /play|watch|start/.test(label) ? "play" :
+        /download|save file/.test(label) ? "download" :
+        /trailer/.test(label) ? "clapperboard" :
+        /share/.test(label) ? "share-2" :
+        /favorite|favourite|saved|like/.test(label) ? "heart" :
+        /vip|premium|membership/.test(label) ? "crown" :
+        /profile|account|user/.test(label) ? "user-round" :
+        /menu|navigation/.test(label) ? "menu" :
+        /close|dismiss|cancel/.test(label) ? "x" :
+        /back|previous/.test(label) ? "arrow-left" :
+        /next|continue/.test(label) ? "arrow-right" :
+        /edit|update/.test(label) ? "pencil" :
+        /delete|remove/.test(label) ? "trash-2" :
+        /upload|add file/.test(label) ? "upload-cloud" :
+        /add|create|new/.test(label) ? "plus" :
+        /filter/.test(label) ? "sliders-horizontal" :
+        /sort/.test(label) ? "arrow-down-wide-n" :
+        /refresh|reload/.test(label) ? "refresh-cw" :
+        /setting|configure/.test(label) ? "settings" :
+        /lock|secure|password/.test(label) ? "lock-keyhole" :
+        /login|sign in/.test(label) ? "log-in" :
+        /logout|sign out/.test(label) ? "log-out" :
+        /send|submit|post|publish/.test(label) ? "send" :
+        /pay|payment|purchase|buy/.test(label) ? "wallet" :
+        /copy/.test(label) ? "copy" :
+        /print/.test(label) ? "printer" :
+        /email|mail/.test(label) ? "mail" :
+        /help|support/.test(label) ? "circle-help" :
+        /home/.test(label) ? "house" :
+        /movie|film/.test(label) ? "clapperboard" :
+        /series|episode/.test(label) ? "tv" :
+        /category|tag/.test(label) ? "tags" :
+        /show|view|open|details/.test(label) ? "eye" :
+        /approve|verify|confirm/.test(label) ? "badge-check" :
+        /reject|deny/.test(label) ? "ban" :
+        /pause/.test(label) ? "pause" :
+        /stop/.test(label) ? "square" :
+        /play/.test(label) ? "play" : "circle";
+      const node = document.createElement("i");
+      node.setAttribute("data-lucide", name);
+      node.setAttribute("aria-hidden", "true");
+      button.insertBefore(node, button.firstChild);
+    });
     if (window.lucide?.createIcons) window.lucide.createIcons({attrs:{"stroke-width":2}});
 
   };
