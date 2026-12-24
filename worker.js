@@ -31,7 +31,8 @@ function applySecurityAndCacheHeaders(response, pathname, requestUrl) {
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https://fonts.gstatic.com",
-    "connect-src 'self' https://owpmwujpvtdfbcagffcm.supabase.co wss://owpmwujpvtdfbcagffcm.supabase.co https://ik.imagekit.io https://upload.imagekit.io",
+    "connect-src 'self' https: wss://owpmwujpvtdfbcagffcm.supabase.co https://owpmwujpvtdfbcagffcm.supabase.co https://ik.imagekit.io https://upload.imagekit.io",
+    "worker-src 'self' blob:",
     "media-src 'self' blob: https:",
     "frame-src https:",
     "upgrade-insecure-requests"
