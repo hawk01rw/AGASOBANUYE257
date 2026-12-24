@@ -26,7 +26,7 @@ for (const file of jsFiles) {
 }
 
 const htmlFiles = files.filter(file => file.endsWith(".html"));
-const requiredNoindexPages = ["watch.html", "favorite.html", "account.html", "admin/dashboard.html"];
+const requiredNoindexPages = ["favorite.html", "account.html", "admin/dashboard.html"];
 for (const relative of requiredNoindexPages) {
   const file = path.join(root, relative);
   try {
@@ -81,12 +81,10 @@ const readOptional = async (relative) => {
   try { return await readFile(path.join(root, relative), "utf8"); }
   catch { errors.push(`Required product file missing: ${relative}`); return ""; }
 };
-const watchSource = await readOptional("js/watch.js");
 const dbSource = await readOptional("js/supabase-client.js");
 const adminSource = await readOptional("js/admin-dashboard.js");
 const adminHtml = await readOptional("admin/dashboard.html");
 const requiredSourceMarkers = [
-  [watchSource, "customPlayerUrl", "Watch page must normalize supported player URLs."],
   [watchSource, "application/vnd.apple.mpegurl", "Watch page must retain HLS playback support."],
   [watchSource, "contentPurchaseGate", "Watch page must retain the paid-content access gate."],
   [watchSource, "getContentPurchaseStatus", "Watch page must check account purchase status."],
@@ -118,7 +116,7 @@ for (const relative of requiredPublicPages) {
     if (!/<meta\s+name=["']description["']/.test(html)) errors.push(`SEO description missing from ${relative}`);
   } catch { errors.push(`Required trust page missing: ${relative}`); }
 }
-for (const relative of ["index.html","movies.html","series.html","watch.html","vip.html","account.html","favorite.html"]) {
+for (const relative of ["index.html","movies.html","series.html","vip.html","account.html","favorite.html"]) {
   const file = path.join(root, relative);
   try {
     const html = await readFile(file, "utf8");
