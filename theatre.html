@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#070b12">
+<meta name="description" content="Watch movies and series in the INDUNDIFILMS premium theatre experience.">
+<meta property="og:site_name" content="INDUNDIFILMS">
+<meta property="og:title" content="Premium Theatre | INDUNDIFILMS">
+<meta property="og:description" content="A premium cinematic entertainment experience.">
+<link rel="icon" href="assets/indundi-official-logo.svg">
+<title>Premium Theatre | INDUNDIFILMS</title>
+<link rel="stylesheet" href="css/agasobanuye.css">
+<link rel="stylesheet" href="css/cineva.css">
+<link rel="stylesheet" href="css/member-pages.css">
+<link rel="stylesheet" href="css/site-system.css">
+<link rel="stylesheet" href="css/indundi-single-font.css">
+<link rel="stylesheet" href="css/indundi-unified-premium.css">
+<link rel="stylesheet" href="css/premium-footer.css">
+<link rel="stylesheet" href="css/theatre-player.css?v=20261224-1">
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script defer src="supabase-config.js"></script>
+<script defer src="js/supabase-client.js?v=20261224-1"></script>
+<script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer src="js/site-icons.js"></script>
+<script defer src="js/header.js"></script>
+<script defer src="js/shared-footer.js"></script>
+<script defer src="js/theatre-player.js?v=20261224-1"></script>
+</head>
+<body class="theatre-page">
+<header class="cineva-header premium-header member-header">
+  <a class="cineva-brand" href="index.html" aria-label="INDUNDIFILMS home"><img class="indundi-site-logo" src="assets/indundi-official-logo.svg" alt="INDUNDIFILMS logo"><span><b>INDUNDIFILMS</b><small>ENTERTAINMENT PREMIUM</small></span></a>
+  <nav class="top-links" id="primaryNavigation" aria-label="Main navigation">
+    <a href="index.html"><i data-lucide="house"></i> Home</a>
+    <a href="movies.html"><i data-lucide="clapperboard"></i> Movies</a>
+    <a href="series.html"><i data-lucide="tv"></i> Series</a>
+    <a href="favorite.html"><i data-lucide="heart"></i> Favorites</a>
+    <a href="account.html"><i data-lucide="user-round"></i> My account</a>
+    <a class="vip-nav-link" href="vip.html"><i data-lucide="crown"></i> VIP</a>
+  </nav>
+  <div class="top-actions"><a class="icon-action" href="favorite.html" aria-label="Saved titles"><i data-lucide="heart"></i></a><button class="menu-action" id="menuButton" type="button" aria-label="Open navigation menu" aria-controls="primaryNavigation" aria-expanded="false"><span></span><span></span><span></span></button></div>
+</header>
+<main class="theatre-shell">
+  <div class="theatre-breadcrumb"><a href="movies.html"><i data-lucide="arrow-left"></i> Back to catalogue</a><span>INDUNDIFILMS THEATRE</span></div>
+  <section class="theatre-layout" aria-label="Entertainment player">
+    <div class="theatre-main-column">
+      <section class="theatre-screen" id="theatreScreen">
+        <div class="theatre-screen-top"><span><i></i> PREMIUM THEATRE</span><button type="button" id="theatreModeButton" aria-label="Toggle theatre mode"><i data-lucide="panels-top-left"></i><span>Theatre mode</span></button></div>
+        <div class="theatre-media" id="theatreMedia">
+          <div class="theatre-loading" id="theatreLoading"><span class="theatre-spinner"></span><b>Preparing your cinema experience</b><small>Loading title and playback options…</small></div>
+          <div class="theatre-error" id="theatreError" hidden><i data-lucide="film"></i><h2>Unable to load this title</h2><p id="theatreErrorText">Please return to the catalogue and try again.</p><a class="theatre-button secondary" href="movies.html">Browse movies</a></div>
+          <div class="theatre-lock" id="theatreLock" hidden><i data-lucide="lock-keyhole"></i><h2>Premium access required</h2><p id="theatreLockText">Sign in and unlock this title to start watching.</p><div class="theatre-lock-actions"><a class="theatre-button primary" href="account.html">Sign in / Create account</a><a class="theatre-button secondary" href="vip.html">Explore VIP</a><button type="button" class="theatre-button secondary" id="requestPurchaseButton" hidden>Request individual access</button></div><small id="purchaseStatusMessage" role="status"></small></div>
+          <video id="theatreVideo" controls playsinline preload="metadata" hidden></video>
+          <iframe id="theatreFrame" title="Movie player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
+        </div>
+        <div class="theatre-screen-footer"><span id="playbackQuality">CINEMATIC VIEWING</span><span id="currentPartLabel">Ready when you are</span></div>
+      </section>
+      <div class="theatre-title-row">
+        <div><p class="theatre-eyebrow" id="contentTypeLabel">FEATURED ENTERTAINMENT</p><h1 id="theatreTitle">Loading title…</h1><p class="theatre-meta" id="theatreMeta"></p></div>
+        <span class="theatre-rating" id="theatreRating" hidden>★ —</span>
+      </div>
+      <div class="theatre-actions" id="theatreActions">
+        <button type="button" class="theatre-button primary" id="playAction"><i data-lucide="play"></i> Play</button>
+        <button type="button" class="theatre-button secondary" id="downloadAction"><i data-lucide="download"></i> Download</button>
+        <button type="button" class="theatre-button secondary" id="saveAction"><i data-lucide="heart"></i> Save</button>
+        <button type="button" class="theatre-button secondary" id="shareAction"><i data-lucide="share-2"></i> Share</button>
+      </div>
+      <section class="theatre-parts-section" id="moviePartsSection" hidden>
+        <div class="theatre-section-heading"><div><p class="theatre-eyebrow">CONTINUE THE STORY</p><h2>Movie parts</h2><small>Select a part to play it. Each part has its own download.</small></div><span id="partsCount"></span></div>
+        <div class="theatre-part-list" id="moviePartsList"></div>
+      </section>
+      <section class="theatre-parts-section" id="episodesSection" hidden>
+        <div class="theatre-section-heading"><div><p class="theatre-eyebrow">SERIES COLLECTION</p><h2>Seasons & episodes</h2><small>Choose an episode to continue.</small></div></div>
+        <div class="theatre-season-row"><label for="seasonSelect">Season</label><select id="seasonSelect"></select></div>
+        <div class="theatre-episode-grid" id="episodeList"></div>
+      </section>
+      <section class="theatre-below-grid">
+        <section class="theatre-info-panel"><p class="theatre-eyebrow">THE STORY</p><h2>About this title</h2><p id="theatreSynopsis">A cinematic experience from INDUNDIFILMS.</p><button type="button" class="theatre-text-button" id="moreInfoButton" hidden>More information</button><div class="theatre-credits" id="theatreCredits"></div></section>
+        <section class="theatre-info-panel trailer-panel" id="trailerPanel" hidden><p class="theatre-eyebrow">PREVIEW</p><h2>Official trailer</h2><a id="trailerLink" target="_blank" rel="noopener noreferrer"><i data-lucide="play-circle"></i> Watch trailer</a></section>
+      </section>
+      <section class="theatre-related-section" id="relatedSection" hidden><div class="theatre-section-heading"><div><p class="theatre-eyebrow">KEEP DISCOVERING</p><h2>You may also like</h2></div><a href="movies.html">Browse all <i data-lucide="arrow-up-right"></i></a></div><div class="theatre-related-grid" id="relatedList"></div></section>
+      <section class="theatre-comments"><div class="theatre-section-heading"><div><p class="theatre-eyebrow">JOIN THE CONVERSATION</p><h2>Community</h2></div></div><form id="commentForm"><label class="sr-only" for="commentName">Your name</label><input id="commentName" maxlength="80" placeholder="Your name" required><label class="sr-only" for="commentBody">Your comment</label><textarea id="commentBody" maxlength="2000" rows="3" placeholder="Share your thoughts…" required></textarea><button class="theatre-button primary" type="submit">Post comment</button></form><p id="commentMessage" role="status"></p><div id="commentList" class="theatre-comment-list"></div></section>
+    </div>
+    <aside class="theatre-sidebar" id="theatreSidebar" aria-label="Movie information">
+      <div class="theatre-sidebar-art" id="sidebarArtwork"><div class="theatre-art-placeholder"><i data-lucide="clapperboard"></i></div></div>
+      <div class="theatre-sidebar-content"><p class="theatre-eyebrow">NOW SHOWING</p><h2 id="sidebarTitle">INDUNDIFILMS</h2><p class="theatre-sidebar-meta" id="sidebarMeta"></p><div class="theatre-sidebar-rating" id="sidebarRating" hidden></div><p class="theatre-sidebar-description" id="sidebarSynopsis">Discover premium entertainment.</p><div class="theatre-sidebar-facts" id="sidebarFacts"></div><div class="theatre-sidebar-cast" id="sidebarCast"></div><div class="theatre-sidebar-actions"><a id="sidebarTrailer" href="#" target="_blank" rel="noopener noreferrer" hidden><i data-lucide="clapperboard"></i> Trailer</a><a href="payment-policy.html"><i data-lucide="shield-check"></i> Access & payments</a></div></div>
+    </aside>
+  </section>
+</main>
+<script>document.addEventListener("DOMContentLoaded",()=>{if(window.lucide?.createIcons)window.lucide.createIcons();});</script>
+</body>
+</html>
