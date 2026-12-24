@@ -84,9 +84,12 @@ const readOptional = async (relative) => {
 const dbSource = await readOptional("js/supabase-client.js");
 const adminSource = await readOptional("js/admin-dashboard.js");
 const adminHtml = await readOptional("admin/dashboard.html");
+const theatreSource = await readOptional("js/theatre-player.js");
+const theatreHtml = await readOptional("theatre.html");
 const requiredSourceMarkers = [
   [dbSource, "get_public_catalogue", "Catalogue must load through the public catalogue RPC."],
   [dbSource, "get_content_playback", "Protected playback must use the access-controlled playback RPC."],
+  [dbSource, "movieParts", "Protected playback must expose movie parts to the theatre player."],
   [dbSource, "createSignedUrl", "Private video playback must use signed storage URLs."],
   [dbSource, "requestContentPurchase", "Account must retain individual purchase requests."],
   [dbSource, "async updateProfile", "Account profile editing must remain available."],
@@ -97,9 +100,14 @@ const requiredSourceMarkers = [
   [adminSource, "data-purchase-approve", "Admin Studio must retain manual purchase approval."],
   [adminSource, "data-purchase-reject", "Admin Studio must retain purchase rejection controls."],
   [adminSource, "bulkEpisodesModal", "Admin Studio must retain the separate bulk episode workflow."],
+  [adminSource, "removedIds", "Admin Studio must reconcile removed movie parts."],
   [adminSource, "playbackStatus", "Admin Studio must expose playback readiness in the content library."],
   [adminSource, "A title with this name already exists", "Admin Studio must block duplicate title uploads."],
-  [adminHtml, "noindex,nofollow", "Admin Studio must remain excluded from search indexing."]
+  [adminHtml, "noindex,nofollow", "Admin Studio must remain excluded from search indexing."],
+  [theatreSource, "data-play-part", "Theatre player must provide multi-part movie selection."],
+  [theatreSource, "data-download-part", "Theatre player must provide downloads for individual movie parts."],
+  [theatreHtml, "theatre-sidebar", "Theatre player must include the selected information sidebar."],
+  [theatreHtml, "theatreVideo", "Theatre player must include its native video surface."]
 ];
 for (const [source, marker, message] of requiredSourceMarkers) {
   if (!source.includes(marker)) errors.push(message);
@@ -113,7 +121,7 @@ for (const relative of requiredPublicPages) {
     if (!/<meta\s+name=["']description["']/.test(html)) errors.push(`SEO description missing from ${relative}`);
   } catch { errors.push(`Required trust page missing: ${relative}`); }
 }
-for (const relative of ["index.html","movies.html","series.html","vip.html","account.html","favorite.html"]) {
+for (const relative of ["index.html","movies.html","series.html","vip.html","account.html","favorite.html","theatre.html"]) {
   const file = path.join(root, relative);
   try {
     const html = await readFile(file, "utf8");
