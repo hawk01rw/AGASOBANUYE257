@@ -59,15 +59,17 @@
 <link rel="stylesheet" href="/css/subdued-cinema-palette.css?v=20261224-1">
 <link rel="stylesheet" href="/css/site-theatre-typography.css?v=20261224-3">
 <link rel="stylesheet" href="/css/site-manual-finish.css?v=20261224-1">
+<link rel="stylesheet" href="/css/site-home-chrome.css?v=20261224-1">
+<script defer src="/js/header.js"></script>
 </head><body>
 <div id="siteLoader" role="status" aria-live="polite" aria-label="Loading INDUNDIFILMS"><div class="site-loader-inner"><img class="indundi-loader-logo" src="assets/indundi-official-logo.svg?v=20261209-1" alt=""><div class="site-loader-title">INDUNDIFILMS</div><div class="site-loader-caption">Loading INDUNDIFILMS</div></div></div>
-<header class="cineva-header premium-header member-header">
+<header class="cineva-header premium-header">
   <a class="cineva-brand" href="index.html" aria-label="INDUNDIFILMS home">
     <img class="indundi-site-logo" src="assets/indundi-official-logo.svg?v=20261209-1" alt="INDUNDIFILMS logo"><span><b>INDUNDIFILMS</b><small>YOUR ENTERTAINMENT DESTINATION</small></span>
   </a>
   <nav class="top-links" id="primaryNavigation" aria-label="Main navigation">
-    <a href="index.html"><i data-lucide="house" aria-hidden="true"></i> Home</a>
-    <a href="movies.html" class="active" aria-current="page"><i data-lucide="clapperboard" aria-hidden="true"></i> Movies</a>
+    <a href="index.html" class="active" aria-current="page"><i data-lucide="house" aria-hidden="true"></i> Home</a>
+    <a href="movies.html"><i data-lucide="clapperboard" aria-hidden="true"></i> Movies</a>
     <a href="series.html"><i data-lucide="tv" aria-hidden="true"></i> Series</a>
     <a href="movies.html?country=BR-RW" class="regional-nav-link" aria-label="Burundi and Rwanda">🇧🇮🇷🇼 BR · RW</a>
 <a href="favorite.html"><i data-lucide="heart" aria-hidden="true"></i> Favorites</a>
@@ -76,7 +78,7 @@
   </nav>
   <label class="cineva-search premium-search"><i data-lucide="search" aria-hidden="true"></i><input id="catalogSearch" data-site-search type="search" placeholder="Search movies..." aria-label="Search movies"></label>
   <div class="top-actions">
-    <a class="icon-action saved-action" href="favorite.html" aria-label="Saved titles" title="Saved titles"><i data-lucide="heart" aria-hidden="true"></i></a>
+    <a class="icon-action saved-action" id="savedTop" href="favorite.html" aria-label="Saved titles" title="Saved titles"><i data-lucide="heart" aria-hidden="true"></i></a>
     <button class="menu-action" id="menuButton" type="button" aria-label="Open navigation menu" aria-controls="primaryNavigation" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
 </header><main class="catalog-main"><section class="catalog-hero"><p class="member-kicker">INDUNDIFILMS COLLECTION</p><h1>Explore Movies</h1><p>Browse the collection by genre, release year, or title.</p><div class="catalog-stats"><span id="catalogCount">Loading titles…</span><span>Browse the movie library</span></div></section>
@@ -88,7 +90,7 @@
     <div class="agas-footer-main">
       
       <a class="agas-footer-brand" href="index.html" aria-label="INDUNDIFILMS home"><img src="assets/indundi-official-logo.svg?v=20261209-1" alt="INDUNDIFILMS logo"><span>INDUNDIFILMS<small>PREMIUM ENTERTAINMENT</small></span></a>
-      <p class="agas-footer-intro">Translated movies from your favourite VJs, all in one place. Explore INDUNDIFILMS VIP plans: 2,000 BIF weekly or 5,000 BIF monthly.</p>
+      <p class="agas-footer-intro">Discover translated movies and series, explore regional stories, and find a clear way to watch through INDUNDIFILMS.</p>
     </div>
     <nav class="agas-footer-column" aria-label="Quick links">
       <h2>Quick links</h2>
@@ -125,6 +127,6 @@
 <script defer src="js/public-announcements.js?v=20261125-1"></script>
 <script defer src="js/auto-refresh.js?v=20261125-1"></script>
 <script src="js/contact-widget.js?v=20261125-1" defer></script>
-<script src="js/shared-footer.js?v=20261224-2" defer></script>
+
 <script defer src="js/member-auth.js?v=20261209-2"></script>
 </body></html>
