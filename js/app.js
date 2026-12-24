@@ -108,7 +108,7 @@ function renderFeaturedHero() {
   hero.classList.add("is-changing");
   if (!featuredHeroTimer && featuredHeroItems.length > 1 && !featuredHeroPaused) {
     featuredHeroTimer = window.setInterval(() => {
-      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches || hero.matches(":hover")) return;
+      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       showFeaturedHero(featuredHeroIndex + 1);
     }, 6500);
   }
@@ -122,15 +122,15 @@ function stopFeaturedHero() {
   featuredHeroPaused = true;
   if (featuredHeroTimer) { clearInterval(featuredHeroTimer); featuredHeroTimer = null; }
   const button = $("#featuredHeroPause");
-  if (button) { button.textContent = "▶"; button.setAttribute("aria-label","Resume featured rotation"); button.setAttribute("aria-pressed","true"); }
+  if (button) { button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m8 5 11 7-11 7z"/></svg>'; button.setAttribute("aria-label","Resume featured rotation"); button.setAttribute("aria-pressed","true"); }
 }
 function startFeaturedHero() {
   featuredHeroPaused = false;
   const button = $("#featuredHeroPause");
-  if (button) { button.textContent = "Ⅱ"; button.setAttribute("aria-label","Pause featured rotation"); button.setAttribute("aria-pressed","false"); }
+  if (button) { button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h3v14H8zM14 5h3v14h-3z"/></svg>'; button.setAttribute("aria-label","Pause featured rotation"); button.setAttribute("aria-pressed","false"); }
   if (featuredHeroItems.length > 1 && !featuredHeroTimer) {
     featuredHeroTimer = window.setInterval(() => {
-      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches || $("#featuredHero")?.matches(":hover")) return;
+      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
       showFeaturedHero(featuredHeroIndex + 1);
     }, 6500);
   }
