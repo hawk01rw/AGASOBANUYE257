@@ -24,3 +24,4 @@
  .theatre-comments{order:8}
  .theatre-screen.theatre-expanded{left:0;top:0;transform:none;width:100vw}
 }
+.theatre-part-download:disabled{opacity:.32;cursor:not-allowed;filter:saturate(.35)}
