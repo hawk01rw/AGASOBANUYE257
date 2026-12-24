@@ -43,7 +43,7 @@
       const item=mapMovie(dataRow);
       const playback=await client.rpc("get_content_playback",{target_content_id:dataRow.id});
       if(playback.error)throw playback.error;
-      if(playback.data){item.watchUrl=playback.data.watch_url||"";item.downloadUrl=playback.data.download_url||"";item.videoPath=playback.data.video_path||"";}
+      if(playback.data){item.watchUrl=playback.data.watch_url||"";item.downloadUrl=playback.data.download_url||"";item.videoPath=playback.data.video_path||"";item.movieParts=Array.isArray(playback.data.movie_parts)?playback.data.movie_parts:[];item.downloadLinks=Array.isArray(playback.data.download_links)?playback.data.download_links:[];}else{item.movieParts=[];item.downloadLinks=[];}
       return item;
     },
     async signUp(email,password,displayName){if(!client)throw new Error("Supabase is not configured yet.");const {data,error}=await client.auth.signUp({email,password,options:{data:{display_name:displayName}}});if(error)throw error;return data;},
@@ -111,7 +111,7 @@
       return Promise.all(rows.map(async row=>{
         const item=mapMovie(row);
         const playback=await client.rpc("get_content_playback",{target_content_id:row.id});
-        if(!playback.error&&playback.data){item.watchUrl=playback.data.watch_url||"";item.downloadUrl=playback.data.download_url||"";item.videoPath=playback.data.video_path||"";}
+        if(!playback.error&&playback.data){item.watchUrl=playback.data.watch_url||"";item.downloadUrl=playback.data.download_url||"";item.videoPath=playback.data.video_path||"";item.movieParts=Array.isArray(playback.data.movie_parts)?playback.data.movie_parts:[];item.downloadLinks=Array.isArray(playback.data.download_links)?playback.data.download_links:[];}else{item.movieParts=[];item.downloadLinks=[];}
         return item;
       }));
     },
