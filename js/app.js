@@ -56,7 +56,7 @@ function card(movie) {
   const isSaved = savedIds.has(String(movie.id));
   const accessBadge = movie.isLocked ? '<span class="poster-access-badge">🔒 ' + Number(movie.priceAmount||0).toLocaleString() + ' ' + escapeHTML(movie.priceCurrency||"BIF") + '</span>' : "";
   return '<article class="poster-card" data-id="' + escapeHTML(movie.id) +
-    '" tabindex="0" role="button" aria-label="Open ' + title + '">' +
+    '">' +
     '<div class="poster-image">' + artwork +
     '<div class="poster-top-badges"><span class="poster-label">' + genre + '</span><span class="poster-year-badge">' + year + '</span>' + accessBadge + '</div>' +
     (newEpisode ? '<span class="new-episode-badge">NEW EP</span>' : '') +
@@ -102,9 +102,6 @@ function renderFeaturedHero() {
   $("#featuredHeroDots").innerHTML = featuredHeroItems.map((item,index) =>
     '<button type="button" data-featured-index="' + index + '" aria-label="Show featured title ' + (index + 1) + '" aria-current="' + (index === featuredHeroIndex ? "true" : "false") + '"></button>'
   ).join("");
-  const watch = $("#featuredHeroWatch"), info = $("#featuredHeroInfo");
-  watch.dataset.featuredId = String(movie.id);
-  info.dataset.featuredId = String(movie.id);
   hero.style.setProperty("--if-hero-progress", "0%");
   hero.classList.remove("is-changing");
   void hero.offsetWidth;
@@ -185,11 +182,6 @@ async function toggleFavorite(id) {
     console.warn("Cloud favorites sync:", error);
   }
 }
-function openWatch(movie) {
-  try { sessionStorage.setItem("agasobanuyeSelectedTitle", JSON.stringify(movie)); } catch (_) {}
-  location.href = "watch.html?id=" + encodeURIComponent(movie.slug || movie.id);
-}
-
 function applyFilter(category) {
   activeFilter = category;
   document.querySelectorAll(".filter-chip").forEach(button =>
@@ -207,11 +199,6 @@ $("#featuredHeroDots")?.addEventListener("click", event => {
   const dot = event.target.closest("[data-featured-index]");
   if (dot) showFeaturedHero(Number(dot.dataset.featuredIndex));
 });
-$("#featuredHeroWatch")?.addEventListener("click", () => {
-  const movie = featuredHeroItems.find(item => String(item.id) === $("#featuredHeroWatch").dataset.featuredId);
-  if (movie) openWatch(movie);
-});
-$("#featuredHeroInfo")?.addEventListener("click", () => {
   const movie = featuredHeroItems.find(item => String(item.id) === $("#featuredHeroInfo").dataset.featuredId);
   if (movie) openWatch(movie);
 });
@@ -230,21 +217,8 @@ document.addEventListener("click", event => {
   }
   const navLink = event.target.closest(".top-links a");
   if (navLink) $(".top-links").classList.remove("menu-open");
-  const cardElement = event.target.closest(".poster-card");
-  if (cardElement) {
-    const movie = movies.find(item => String(item.id) === cardElement.dataset.id);
-    if (movie) openWatch(movie);
-  }
   const category = event.target.closest("[data-category]");
   if (category) applyFilter(category.dataset.category);
-});
-
-document.addEventListener("keydown", event => {
-  if ((event.key === "Enter" || event.key === " ") && event.target.matches(".poster-card")) {
-    event.preventDefault();
-    const movie = movies.find(item => String(item.id) === event.target.dataset.id);
-    if (movie) openWatch(movie);
-  }
 });
 
 const searchInput = $("#searchInput");
