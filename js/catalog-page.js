@@ -12,7 +12,7 @@ function card(m){
  const id=String(m.id),title=esc(m.title||"Untitled"),poster=imageURL(m.poster);
  const art=poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy" decoding="async">':'<div class="poster-placeholder"><span>INDUNDIFILMS</span></div>';
  const yes=saved.has(id),translator=String(m.translator||"").trim(),genre=String(m.genre||"Uncategorised").split(/[,/&|]/)[0].trim(),accessBadge=m.isLocked?'<span class="poster-access-badge">🔒 '+Number(m.priceAmount||0).toLocaleString()+' '+esc(m.priceCurrency||"BIF")+"</span>":"";
- return '<article class="poster-card catalog-card" data-id="'+esc(id)+'" tabindex="0" role="button" aria-label="Watch '+title+'"><div class="poster-image">'+art+
+ return '<article class="poster-card catalog-card" data-id="'+esc(id)+'"><div class="poster-image">'+art+
  '<div class="poster-top-badges"><span class="poster-label">'+esc(genre)+'</span><span class="poster-year-badge">'+esc(m.year||"—")+'</span>'+accessBadge+'</div>'+
  (m.type==="series"&&m.hasNewEpisode?'<span class="new-episode-badge">NEW EP</span>':"")+
  '<button class="favorite-toggle '+(yes?"is-saved":"")+'" data-save="'+esc(id)+'" aria-label="Toggle favorite" aria-pressed="'+yes+'">♥</button>'+
@@ -40,7 +40,6 @@ $("#catalogSort").addEventListener("change",()=>{currentPage=1;render();});
 document.querySelectorAll("[data-filter]").forEach(x=>{const active=x.dataset.filter===filter;x.classList.toggle("selected",active);x.setAttribute("aria-pressed",String(active));});
 $("#catalogFilters").addEventListener("click",e=>{const b=e.target.closest("[data-filter]");if(!b)return;filter=b.dataset.filter;currentPage=1;document.querySelectorAll("[data-filter]").forEach(x=>{const active=x===b;x.classList.toggle("selected",active);x.setAttribute("aria-pressed",String(active));});render();});
 document.addEventListener("click",e=>{const b=e.target.closest("[data-save]");if(b){e.preventDefault();e.stopPropagation();const id=b.dataset.save;if(saved.has(id))saved.delete(id);else saved.add(id);try{localStorage.setItem(savedKey,JSON.stringify([...saved]));}catch(_){}render();return;}const c=e.target.closest(".catalog-card");if(c){const m=all.find(x=>String(x.id)===c.dataset.id);if(m){try{sessionStorage.setItem("agasobanuyeSelectedTitle",JSON.stringify(m));}catch(_){}location.href="watch.html?id="+encodeURIComponent(m.slug||m.id);}}});
-document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches(".catalog-card")){e.preventDefault();e.target.click();}});
 if(window.AgasobanuyeDB?.configured){window.AgasobanuyeDB.getMovies().then(rows=>{all=Array.isArray(rows)?rows:[];render();}).catch(e=>{console.error("Catalogue:",e);$("#catalogGrid").innerHTML='<p class="empty-state">Could not load titles. Please refresh the page.</p>';});}else{$("#catalogGrid").innerHTML='<p class="empty-state">Catalogue connection is not configured yet.</p>';$("#catalogCount").textContent="0 titles";}
 
 if(window.AgasobanuyeDB?.configured){
