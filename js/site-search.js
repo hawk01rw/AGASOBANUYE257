@@ -1,7 +1,7 @@
 /* INDUNDIFILMS Pro Search — shared instant search modal */
 (()=>{"use strict";
 const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const imageURL=v=>{try{const u=new URL(v,location.href);if(u.protocol!=="https:"||!(u.hostname==="ik.imagekit.io"||u.hostname.endsWith(".imagekit.io")))return"";if(!u.searchParams.has("tr"))u.searchParams.set("tr","w-100,h-136,fo-auto,q-78");return u.href}catch(_){return""}};
+const imageURL=v=>{try{const u=new URL(v,location.href);if(u.protocol!=="https:"||u.origin!==location.origin&&!(u.hostname==="ik.imagekit.io"||u.hostname.endsWith(".imagekit.io")))return"";if(u.hostname==="ik.imagekit.io"||u.hostname.endsWith(".imagekit.io")){if(!u.searchParams.has("tr"))u.searchParams.set("tr","w-100,h-136,fo-auto,q-78");}return u.href}catch(_){return""}};
 function init(){
 const source=[...document.querySelectorAll("[data-site-search],#searchInput,#catalogSearch,#memberSearch")][0];
 if(!source)return;
