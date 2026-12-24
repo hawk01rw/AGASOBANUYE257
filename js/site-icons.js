@@ -1,12 +1,16 @@
-/* AGASOBANUYE257 shared Lucide icon system. */
+/* INDUNDIFILMS shared Lucide icon system. */
 (() => {
   const icon = (node, name) => {
     if (!node || node.querySelector(":scope > [data-lucide], :scope > svg")) return;
-    node.replaceChildren();
+    // Keep accessible labels and visible button text; remove only legacy decorative glyphs.
+    if (node.classList.contains("menu-action")) node.replaceChildren();
+    else if (node.firstChild?.nodeType === Node.TEXT_NODE) {
+      node.firstChild.textContent = node.firstChild.textContent.replace(/^\\s*[⌂▣▤▦✦◉◷⚙⇧◎↪↑♡♥]+\\s*/, "");
+    }
     const el = document.createElement("i");
     el.setAttribute("data-lucide", name);
     el.setAttribute("aria-hidden", "true");
-    node.appendChild(el);
+    node.insertBefore(el, node.firstChild);
   };
   const leading = (node, name) => {
     if (!node || node.querySelector("[data-lucide], svg")) return;
