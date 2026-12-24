@@ -36,6 +36,18 @@
 <main class="workspace">
 <section class="view active" id="view-overview"><div class="welcome-row"><div><p class="eyebrow">YOUR PLATFORM AT A GLANCE</p><h2>Good to see you.</h2><p>Manage your movie and series catalogue from one place.</p></div><time id="dashboardDate"></time></div>
 <div class="stats-grid"><article class="stat-card"><span class="stat-icon mint"><i data-lucide="film"></i></span><div><small>Total movies</small><strong id="statMovies">—</strong></div></article><article class="stat-card"><span class="stat-icon violet"><i data-lucide="tv"></i></span><div><small>Total series</small><strong id="statSeries">—</strong></div></article><article class="stat-card"><span class="stat-icon blue"><i data-lucide="layers"></i></span><div><small>Episodes</small><strong id="statEpisodes">—</strong></div></article><article class="stat-card"><span class="stat-icon amber"><i data-lucide="eye"></i></span><div><small>Published titles</small><strong id="statPublished">—</strong></div></article></div>
+<section class="site-brain-panel" aria-labelledby="siteBrainTitle">
+<div class="brain-head"><div><p class="eyebrow">AUTOMATED SITE INTELLIGENCE</p><h3 id="siteBrainTitle">INDUNDIFILMS Site Brain</h3><p>Live runtime monitoring, asset checks and automated code-health tracking.</p></div><span class="brain-chip">MONITORING ENGINE</span></div>
+<div class="brain-metrics">
+<div class="brain-metric"><small>Runtime monitor</small><span class="brain-runtime-state" id="brainRuntimeState">Starting monitor…</span></div>
+<div class="brain-metric"><small>Latest GitHub code check</small><span class="brain-value is-muted" id="brainCiState">Checking…</span><a id="brainCiLink" href="#" target="_blank" rel="noopener" hidden>Open check run</a></div>
+<div class="brain-metric"><small>Local asset scan</small><span class="brain-value" id="brainAssetState">Not scanned yet</span></div>
+</div>
+<div class="brain-status-row"><span class="brain-subtitle"><b id="brainIssueCount">0</b> tracked events in this browser session</span><span class="brain-subtitle" id="brainScanSummary">Monitoring JavaScript errors, failed requests and broken assets.</span></div>
+<div class="brain-actions"><button type="button" class="brain-action primary" id="brainRunScan">Run health scan</button><button type="button" class="brain-action" id="brainExport">Export report</button><button type="button" class="brain-action" id="brainClearEvents">Clear session events</button></div>
+<div class="brain-events" id="brainEvents" aria-live="polite"><div class="brain-empty">Starting Site Brain…</div></div>
+<p class="brain-footnote">Site Brain automatically records runtime errors and failed assets, checks repository health through GitHub Actions, and opens a tracked GitHub issue when automated code checks fail. It does not rewrite production code without a reviewed, tested patch.</p>
+</section>
 <div class="content-grid"><section class="panel"><div class="panel-heading"><div><h3>Recently added</h3><p>Latest content in your database</p></div><button class="text-button" data-open-view="library">View library <i data-lucide="arrow-up-right"></i></button></div><div id="recentContent" class="recent-list"><div class="loading-state">Loading catalogue…</div></div></section>
 </div></section>
 <section class="view" id="view-site-brain">
@@ -94,6 +106,6 @@
 <p class="bulk-help">Each row becomes an episode linked to the selected series. A download URL is required for every episode. Watch URL is optional.</p>
 </section></section></div>
 
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="/supabase-config.js"></script><script defer src="/js/imagekit-upload.js"></script><script defer src="/js/admin-dashboard.js?v=20261224-8"></script><script defer src="https://unpkg.com/lucide@latest"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="/supabase-config.js"></script><script defer src="/js/imagekit-upload.js"></script><script defer src="/js/admin-dashboard.js?v=20261224-9"></script><script defer src="/js/site-brain.js?v=20261224-1"></script><script defer src="https://unpkg.com/lucide@latest"></script>
 <script defer src="/js/image-performance.js?v=20261224-1"></script>
 </body></html>
