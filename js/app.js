@@ -212,6 +212,8 @@ document.addEventListener("click", event => {
     toggleFavorite(favoriteButton.dataset.favoriteId);
     return;
   }
+  const homeCard = event.target.closest(".poster-card[data-id]");
+  if (homeCard) { location.href = "theatre.html?id=" + encodeURIComponent(homeCard.dataset.id); return; }
   const navLink = event.target.closest(".top-links a");
   if (navLink) $(".top-links").classList.remove("menu-open");
   const category = event.target.closest("[data-category]");
