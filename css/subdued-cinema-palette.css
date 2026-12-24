@@ -1,0 +1,70 @@
+/* INDUNDIFILMS — subdued midnight cinema palette.
+   Keeps the official logo untouched while reducing bright accents, glows and surface contrast. */
+:root{
+ --if-bg:#07090d!important;--if-bg-deep:#040609!important;
+ --if-surface:#10141a!important;--if-surface-2:#151a21!important;--if-surface-3:#1d242c!important;
+ --if-mint:#82b8ae!important;--if-mint-strong:#628f87!important;--if-mint-deep:#3e6862!important;
+ --if-violet:#665d7d!important;--if-violet-soft:#9389a8!important;
+ --if-text:#dce1e4!important;--if-muted:#929ba3!important;
+ --if-border:rgba(130,184,174,.12)!important;
+ --if-lamp-mint:rgba(113,160,151,.09)!important;--if-lamp-violet:rgba(105,94,132,.055)!important;
+}
+html,body{background-color:#07090d!important;color:#dce1e4!important}
+body{
+ background-image:radial-gradient(ellipse at 12% -12%,rgba(113,160,151,.045),transparent 36%),radial-gradient(ellipse at 92% 18%,rgba(105,94,132,.025),transparent 28%),linear-gradient(180deg,#0a0e13 0%,#07090d 54%,#040609 100%)!important;
+}
+.cineva-header,.premium-header,.member-header,.watch-header,.mobile-bottom-nav{
+ background:rgba(7,9,13,.985)!important;border-color:rgba(130,184,174,.11)!important;
+ box-shadow:0 8px 22px rgba(0,0,0,.22)!important;
+}
+.cineva-header .top-links a,.top-links a{color:#aeb7bd!important}
+.cineva-header .top-links a:hover,.cineva-header .top-links a.active,.top-links a.active{color:#9bc2b9!important}
+.cineva-header .top-links a.active:after,.cineva-header .top-links a.nav-home:after{background:#668f87!important}
+.cineva-header .icon-action,.cineva-header .menu-action{background:rgba(130,184,174,.055)!important;border-color:rgba(130,184,174,.15)!important;color:#b2cbc5!important}
+.premium-button,.member-watch,.member-auth-submit,.comment-submit,.episode-watch,.vip-cta,.admin-button:not(.danger),.admin-page button:not(.danger){
+ background:linear-gradient(115deg,#668f87 0%,#52766f 58%,#3f625d 100%)!important;
+ border:1px solid rgba(151,190,181,.2)!important;color:#edf3f1!important;
+ box-shadow:0 4px 12px rgba(0,0,0,.2)!important;
+}
+.premium-button:hover,.member-watch:hover,.member-auth-submit:hover,.comment-submit:hover,.episode-watch:hover,.vip-cta:hover{filter:brightness(1.035)!important}
+.outline-button,.episode-download,.member-remove,.filter-chip{
+ color:#b8cec8!important;background:rgba(130,184,174,.045)!important;border-color:rgba(130,184,174,.17)!important;
+}
+.poster-card,.poster-info,.poster-image,.member-card,.vip-page-card,.newsletter,.pro-card,.pro-welcome,.catalogue-item,.catalog-hero{
+ background:linear-gradient(150deg,#171c22,#101419)!important;border-color:rgba(160,174,181,.10)!important;
+ box-shadow:0 7px 20px rgba(0,0,0,.2)!important;
+}
+.poster-card:hover,.catalogue-item:hover,.member-card:hover{
+ border-color:rgba(130,184,174,.24)!important;box-shadow:0 10px 24px rgba(0,0,0,.26)!important;
+}
+.heading-icon,.newsletter-icon{color:#9287a5!important;background:rgba(102,93,125,.07)!important;border-color:rgba(102,93,125,.15)!important}
+.feature-eyebrow,.vip-kicker,.member-kicker,.admin-page .side-label,.pro-brand small{color:#a99fba!important}
+.row-heading>a,.member-home-link,.site-search-result>b{color:#9bc2b9!important}
+.poster-meta span:last-child,.status-pill{border-color:rgba(102,93,125,.16)!important;color:#aaa1bc!important}
+.vip-section,.vip-page-card{border-color:rgba(102,93,125,.16)!important;background:linear-gradient(125deg,#17171d,#10141a 62%,#17171d)!important}
+.vip-glow,.vip-page-glow{background:#665d7d!important;opacity:.045!important}
+.agas-footer,.agas-footer-reference{background:linear-gradient(180deg,#10151a,#040609)!important;border-top-color:rgba(130,184,174,.10)!important}
+.agas-footer-column h2{color:#cbd2d5!important}.agas-footer-column a{color:#929ba3!important}
+.agas-footer-column a:hover,.agas-footer-note>a{color:#9bc2b9!important}
+.agas-footer-column h2:after{background:#668f87!important}
+.agas-footer-social a{border-color:rgba(130,184,174,.14)!important;color:#a9c4bd!important}
+.agas-footer-social a:hover{background:#52766f!important;color:#eef3f1!important}
+.site-loader{background:#040609!important}
+.admin-page,.pro-shell,body.admin-page,.pro-admin{background:#07090d!important;color:#dce1e4!important}
+.admin-panel,.pro-card,.pro-welcome,.pro-upload-studio,.pro-sidebar,.pro-topbar{
+ background:#11161c!important;border-color:rgba(130,184,174,.11)!important;box-shadow:0 8px 22px rgba(0,0,0,.2)!important;
+}
+.admin-page input,.admin-page textarea,.admin-page select{background:#0b0f14!important;color:#dce1e4!important;border-color:rgba(130,184,174,.14)!important}
+.pro-nav a.active,.pro-nav a:hover{background:rgba(130,184,174,.075)!important;color:#a9c9c0!important}
+.pro-stats article,.pro-card-head,.catalogue-filters{border-color:rgba(130,184,174,.10)!important;background:#11161c!important}
+:where(.member-auth-dialog,.login-card,.login-panel,.admin-page .editor-modal,.newsletter,.comment-form,.purchase-gate,.vip-page-card)::before{opacity:.22!important;filter:blur(25px)!important}
+:where(.member-auth-dialog,.login-card,.login-panel,.admin-page .editor-modal,.newsletter,.comment-form,.purchase-gate,.vip-page-card){box-shadow:0 16px 45px rgba(0,0,0,.24),inset 0 1px rgba(255,255,255,.018)!important}
+.poster-card:hover,.catalog-card:hover,.member-card:hover{transform:translateY(-2px)}
+#featuredHeroBackdrop{filter:brightness(.78) saturate(.82)!important}
+#featuredHero{box-shadow:0 14px 34px rgba(0,0,0,.26)!important}
+#featuredHero .if-hero-arrows button{background:rgba(9,13,17,.9)!important;border-color:rgba(190,205,205,.16)!important;box-shadow:0 4px 12px rgba(0,0,0,.24)!important}
+#featuredHero .if-hero-dots button[aria-current=true]{background:#82b8ae!important;box-shadow:0 0 7px rgba(130,184,174,.2)!important}
+::selection{background:rgba(130,184,174,.18)!important;color:#edf3f1!important}
+@media(prefers-reduced-motion:no-preference){
+ .premium-button,.member-watch,.episode-watch,.outline-button,.episode-download{transition:filter .18s,transform .18s,background .18s}
+}
