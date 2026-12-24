@@ -101,3 +101,62 @@ body :where(.agas-footer-reference .agas-footer-bottom,.agas-footer-reference .a
   body :where(h1){font-size:23px!important}
   body :where(.cineva-brand b,.cineva-brand strong,.premium-header .cineva-brand b){font-size:15px!important}
 }
+
+
+/* Final cascade lock: override older page-specific typography rules.
+   Prefix with html body for sufficient specificity while keeping one shared scale. */
+html body .premium-header .cineva-brand b,
+html body .premium-header .cineva-brand strong,
+html body .member-header .cineva-brand b{font-size:16px!important;line-height:1.2!important}
+html body .premium-header .cineva-brand small,
+html body .member-header .cineva-brand small{font-size:8px!important;line-height:1.25!important}
+html body .premium-header .top-links a,
+html body .member-header .top-links a,
+html body .premium-header .nav-link,
+html body .premium-header .vip-nav-link{font-size:12px!important;line-height:1.3!important}
+html body .premium-header .premium-search input{font-size:12px!important;line-height:1.4!important}
+html body .agas-footer-reference .agas-footer-brand span{font-size:16px!important;line-height:1.2!important}
+html body .agas-footer-reference .agas-footer-brand small{font-size:10px!important;line-height:1.4!important}
+html body .agas-footer-reference .agas-footer-intro{font-size:12px!important;line-height:1.65!important}
+html body .agas-footer-reference .agas-footer-column h2,
+html body .agas-footer-reference .agas-footer-note h2{font-size:13px!important;line-height:1.3!important}
+html body .agas-footer-reference .agas-footer-column a,
+html body .agas-footer-reference .agas-footer-note p{font-size:12px!important;line-height:1.6!important}
+html body .agas-footer-reference .agas-footer-bottom,
+html body .agas-footer-reference .agas-footer-credit{font-size:11px!important;line-height:1.5!important}
+html body .agas-footer-reference .agas-footer-credit strong{font-size:11px!important}
+html body .agas-footer-reference .agas-footer-heart,
+html body .agas-footer-reference .agas-heart{font-size:13px!important}
+html body .mobile-bottom-nav a,
+html body .mobile-bottom-nav span{font-size:11px!important;line-height:1.3!important}
+
+/* Shared text hierarchy, applied after legacy page rules. */
+html body h1{font-size:clamp(23px,2.8vw,34px)!important;line-height:1.15!important}
+html body h2{font-size:17px!important;line-height:1.25!important}
+html body h3{font-size:14px!important;line-height:1.35!important}
+html body h4,html body h5,html body h6{font-size:13px!important;line-height:1.35!important}
+html body p,html body li,html body dd,html body dt,
+html body label,html body legend,html body summary,
+html body .description,html body .intro,html body .lead,
+html body .empty-state,html body .notice,html body .alert,
+html body .form-hint,html body .help-text,
+html body .theatre-sidebar-description,
+html body .theatre-info-panel>p:not(.theatre-eyebrow){font-size:12px!important;line-height:1.65!important}
+html body small,html body .muted,html body .text-muted,
+html body .poster-meta,html body .catalog-meta,html body .member-meta,
+html body .meta,html body .eyebrow,html body .kicker,html body .if-kicker,
+html body .theatre-meta,html body .theatre-rating,
+html body .theatre-breadcrumb,html body .theatre-screen-top,
+html body .theatre-screen-footer{font-size:10px!important;line-height:1.5!important}
+html body button,html body .button,html body .premium-button,
+html body .outline-button,html body .watch-now-button,
+html body .member-watch,html body .filter-chip,
+html body .theatre-button,html body input,html body select,html body textarea{
+  font-size:11px!important;line-height:1.4!important
+}
+@media(max-width:850px){
+ html body .premium-header .top-links a,
+ html body .member-header .top-links a{font-size:12px!important}
+ html body .agas-footer-reference .agas-footer-column a,
+ html body .agas-footer-reference .agas-footer-intro{font-size:12px!important}
+}
