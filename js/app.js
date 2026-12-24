@@ -5,8 +5,6 @@ if (location.pathname.endsWith("/") && legacyPages[location.hash]) location.repl
 // Demo entries are text-only until real titles and ImageKit artwork are added.
 let movies = [];
 let activeFilter = "All";
-let featuredIndex = 0;
-let featurePaused = false;
 const SAVED_KEY = "agasobanuye257-favorites";
 let savedIds = new Set();
 try { savedIds = new Set(JSON.parse(localStorage.getItem(SAVED_KEY) || "[]").map(String)); } catch (_) {}
@@ -125,97 +123,6 @@ function openWatch(movie) {
   location.href = "watch.html?id=" + encodeURIComponent(movie.slug || movie.id);
 }
 
-function renderFeature() {
-  const titleNode = $("#featureTitle");
-  const descriptionNode = $("#featureDescription");
-  const tagsNode = $("#featureTags");
-  const stackNode = $("#heroCoverStack");
-  const progressNode = $("#heroProgress");
-  const countNode = $("#heroCount");
-  if (!movies.length) {
-    if (titleNode) titleNode.textContent = "Discover your next favourite story";
-    if (descriptionNode) descriptionNode.textContent = "New movies and series will appear here as soon as they are published.";
-    if (tagsNode) tagsNode.innerHTML = "<span>INDUNDIFILMS</span><span>Movies & Series</span>";
-    if (stackNode) stackNode.innerHTML = '<div class="hero-stack-empty">INDUNDIFILMS</div>';
-    if (progressNode) progressNode.innerHTML = "";
-    if (countNode) countNode.textContent = "00 / 00";
-    const timerFill = $("#heroTimerFill");
-    if (timerFill) timerFill.style.width = "0%";
-    return;
-  }
-
-  const heroMovies = [...movies].sort((a,b) => { const fresh = item => Math.max(Date.parse(item.createdAt || "") || 0, Date.parse(item.latestEpisodeAt || "") || 0); return fresh(b)-fresh(a); }).slice(0, 10);
-  const total = heroMovies.length;
-  featuredIndex = ((featuredIndex % total) + total) % total;
-  const movie = heroMovies[featuredIndex];
-  const hero = $("#featureHero");
-  if (hero) hero.classList.add("hero-changing");
-
-  if (titleNode) titleNode.textContent = movie.title || "Discover your next favourite";
-  if (descriptionNode) descriptionNode.textContent = movie.description || "Discover this title on INDUNDIFILMS.";
-  if (tagsNode) tagsNode.innerHTML =
-    "<span>" + escapeHTML(movie.genre || (movie.type === "series" ? "Series" : "Movie")) +
-    "</span><span>" + escapeHTML(movie.year || "—") + "</span>";
-
-  if (stackNode) {
-    const offsets = [-4,-3,-2,-1,0,1,2,3,4];
-    stackNode.innerHTML = offsets.map(offset => {
-      const index = (featuredIndex + offset + total) % total;
-      const item = heroMovies[index];
-      const distance = Math.abs(offset);
-      const src = imageKitURL(item.poster, offset === 0 ? "w-720,h-1080,fo-auto,q-88" : "w-420,h-630,fo-auto,q-82");
-      const scale = Math.max(.72, 1 - distance * .055).toFixed(3);
-      const opacity = Math.max(.34, 1 - distance * .145).toFixed(3);
-      return '<button class="hero-stack-card' + (offset === 0 ? ' is-current' : '') +
-        '" type="button" data-hero-index="' + index + '" style="--offset:' + offset +
-        ';--x:' + (offset * 4.8) + 'vw;--rotation:' + (offset * -2.2) + 'deg;--scale:' + scale + ';--opacity:' + opacity + ';--distance:' + distance + ';--layer:' + (20-distance) + ';--brightness:' + (1-distance*.08).toFixed(3) +
-        '" aria-label="Show ' + escapeHTML(item.title || "title") + '"' +
-        (offset === 0 ? ' aria-current="true"' : '') + '>' +
-        (src ? '<img src="' + escapeHTML(src) + '" alt="' + escapeHTML(item.title || "Movie poster") +
-        '" loading="' + (offset === 0 ? 'eager' : 'lazy') + '"' +
-        (offset === 0 ? ' fetchpriority="high"' : '') + ' decoding="async">' :
-        '<span class="hero-stack-fallback">INDUNDIFILMS</span>') +
-        '</button>';
-    }).join("");
-    stackNode.querySelectorAll("[data-hero-index]").forEach(button => {
-      button.addEventListener("click", () => {
-        const nextIndex = Number(button.dataset.heroIndex);
-        if (Number.isInteger(nextIndex)) {
-          featuredIndex = nextIndex;
-          renderFeature();
-        }
-      });
-    });
-  }
-
-  const watchLink = $("#featureWatch");
-  const detailsLink = $("#featureDetails");
-  if (watchLink) watchLink.onclick = event => { event.preventDefault(); openWatch(movie); };
-  if (detailsLink) detailsLink.onclick = event => { event.preventDefault(); openWatch(movie); };
-  if (countNode) countNode.textContent = String(featuredIndex + 1).padStart(2, "0") +
-    " / " + String(total).padStart(2, "0");
-  if (progressNode) progressNode.innerHTML = heroMovies.map((item, index) =>
-    '<button type="button" data-hero-index="' + index + '" class="' +
-    (index === featuredIndex ? 'is-active' : '') +
-    '" aria-label="Show featured title ' + (index + 1) + '"></button>'
-  ).join("");
-  if (progressNode) progressNode.querySelectorAll("[data-hero-index]").forEach(button => {
-    button.addEventListener("click", () => {
-      featuredIndex = Number(button.dataset.heroIndex) || 0;
-      renderFeature();
-    });
-  });
-  const timerFill = $("#heroTimerFill");
-  if (timerFill) { timerFill.style.animation = "none"; timerFill.style.width = "0%"; void timerFill.offsetWidth; timerFill.style.animation = featurePaused ? "none" : "heroTimerRun 4s linear forwards"; }
-  if (hero) window.setTimeout(() => hero.classList.remove("hero-changing"), 500);
-}
-function advanceFeature(direction = 1) {
-  const total = Math.min(movies.length, 10);
-  if (total < 2) return;
-  featuredIndex = (featuredIndex + direction + total) % total;
-  renderFeature();
-}
-
 function applyFilter(category) {
   activeFilter = category;
   document.querySelectorAll(".filter-chip").forEach(button =>
@@ -255,25 +162,6 @@ document.addEventListener("keydown", event => {
 
 const searchInput = $("#searchInput");
 if (searchInput) searchInput.addEventListener("input", renderRows);
-const heroPrev = $("#heroPrev");
-const heroNext = $("#heroNext");
-const heroPause = $("#heroPause");
-if (heroPrev) heroPrev.onclick = () => advanceFeature(-1);
-if (heroNext) heroNext.onclick = () => advanceFeature(1);
-if (heroPause) heroPause.onclick = () => {
-  featurePaused = !featurePaused;
-  const button = $("#heroPause");
-  if (button) {
-    button.textContent = featurePaused ? "▶" : "Ⅱ";
-    button.setAttribute("aria-label", featurePaused ? "Resume slideshow" : "Pause slideshow");
-    button.setAttribute("aria-pressed", String(featurePaused));
-  }
-  const timerFill = $("#heroTimerFill");
-  if (timerFill) {
-    timerFill.style.animation = "none";
-    if (!featurePaused) { void timerFill.offsetWidth; timerFill.style.animation = "heroTimerRun 4s linear forwards"; }
-  }
-};
 // Shared responsive navigation behavior is handled by js/header.js.
 $("#savedTop").onclick = () => { location.href = "favorite.html"; };
 $("#backTop").onclick = () => window.scrollTo({top:0, behavior:"smooth"});
@@ -303,14 +191,6 @@ $("#newsletterForm").onsubmit = async event => {
 };
 
 renderRows();
-renderFeature();
-// Auto-rotate featured titles like a streaming-service hero carousel.
-window.setInterval(() => {
-  // Respect an explicit pause, hidden tabs and the visitor's reduced-motion preference.
-  const reduceMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches;
-  if (featurePaused || document.hidden || reduceMotion) return;
-  advanceFeature(1);
-}, 4000);
 window.addEventListener("hashchange", () => {
   const hash = location.hash || "#home";
   document.querySelectorAll(".top-links a,.mobile-bottom-nav a").forEach(link => link.classList.toggle("active", link.getAttribute("href") === hash));
@@ -320,7 +200,6 @@ if (window.AgasobanuyeDB?.configured) {
   window.AgasobanuyeDB.getMovies().then(rows => {
     movies = Array.isArray(rows) ? rows : [];
     renderRows();
-    renderFeature();
     window.AgasobanuyeDB.getSession().then(session => {
       if (session) window.AgasobanuyeDB.getWatchlist().then(ids => {
         savedIds = new Set([...savedIds, ...ids.map(String)]); persistFavorites(); renderRows();
@@ -342,9 +221,7 @@ if(window.AgasobanuyeDB?.configured){
       const rows=await window.AgasobanuyeDB.getMovies(true);
       if(Array.isArray(rows)){
         movies=rows;
-        featuredIndex=Math.min(featuredIndex,Math.max(0,Math.min(movies.length,10)-1));
         renderRows();
-        renderFeature();
       }
       lastCatalogueRefresh=Date.now();
     }catch(error){console.warn("Automatic homepage refresh:",error);}
