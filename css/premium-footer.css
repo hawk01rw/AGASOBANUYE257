@@ -75,3 +75,32 @@ body>.agas-footer{flex-shrink:0;margin-top:auto}
 .agas-footer-reference .agas-heart{color:#f04455!important;font-size:13px!important;margin-left:3px}
 @media(max-width:850px){.agas-footer-reference{padding:34px 4% calc(88px + env(safe-area-inset-bottom))!important}.agas-footer-reference .agas-footer-inner{grid-template-columns:1fr 1fr!important;gap:28px 24px!important}.agas-footer-reference .agas-footer-main{grid-column:1/-1!important}.agas-footer-reference .agas-footer-bottom{font-size:9px!important}}
 @media(max-width:480px){.agas-footer-reference{padding-top:28px!important}.agas-footer-reference .agas-footer-inner{grid-template-columns:1fr 1fr!important;gap:24px 15px!important}.agas-footer-reference .agas-footer-brand img{width:76px!important;height:62px!important}.agas-footer-reference .agas-footer-intro{font-size:11px!important}.agas-footer-reference .agas-footer-column h2{font-size:12px!important}.agas-footer-reference .agas-footer-column a{font-size:10px!important}.agas-footer-reference .agas-footer-bottom{gap:8px!important;flex-direction:column!important;align-items:center!important;text-align:center!important}}
+
+/* Unified footer typography: one readable text size across every footer section. */
+.agas-footer-reference{font-size:12px!important}
+.agas-footer-reference .agas-footer-brand span,
+.agas-footer-reference .agas-footer-brand small,
+.agas-footer-reference .agas-footer-intro,
+.agas-footer-reference .agas-footer-column h2,
+.agas-footer-reference .agas-footer-column a,
+.agas-footer-reference .agas-footer-bottom,
+.agas-footer-reference .agas-footer-credit,
+.agas-footer-reference .agas-footer-note h2,
+.agas-footer-reference .agas-footer-note p,
+.agas-footer-reference .agas-footer-note>a{font-size:12px!important;line-height:1.6!important}
+.agas-footer-reference .agas-footer-brand span{font-weight:800!important;letter-spacing:0!important}
+.agas-footer-reference .agas-footer-brand small{font-weight:600!important;letter-spacing:.5px!important}
+.agas-footer-reference .agas-footer-column h2{font-weight:750!important}
+.agas-footer-reference .agas-footer-credit{font-weight:500!important;letter-spacing:0!important}
+@media(max-width:480px){
+ .agas-footer-reference .agas-footer-brand span,
+ .agas-footer-reference .agas-footer-brand small,
+ .agas-footer-reference .agas-footer-intro,
+ .agas-footer-reference .agas-footer-column h2,
+ .agas-footer-reference .agas-footer-column a,
+ .agas-footer-reference .agas-footer-bottom,
+ .agas-footer-reference .agas-footer-credit,
+ .agas-footer-reference .agas-footer-note h2,
+ .agas-footer-reference .agas-footer-note p,
+ .agas-footer-reference .agas-footer-note>a{font-size:12px!important}
+}
