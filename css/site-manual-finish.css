@@ -1,0 +1,199 @@
+/* INDUNDIFILMS — handcrafted site-wide finish.
+   One shared design contract across public pages, theatre, VIP and Admin Studio.
+   Page-specific layouts and application behavior remain owned by their existing stylesheets. */
+:root{
+  color-scheme:dark;
+  --if-ink:#dce2e5;
+  --if-muted:#98a2a9;
+  --if-dim:#77828a;
+  --if-bg:#080b0f;
+  --if-bg-raised:#0d1218;
+  --if-panel:#111820;
+  --if-panel-raised:#151e27;
+  --if-line:rgba(166,190,194,.13);
+  --if-line-strong:rgba(166,190,194,.23);
+  --if-accent:#83b6aa;
+  --if-accent-strong:#5f9187;
+  --if-accent-wash:rgba(131,182,170,.085);
+  --if-violet:#8d829f;
+  --if-radius:12px;
+  --if-radius-sm:8px;
+  --if-content:1320px;
+  --if-font:Georgia,"Times New Roman",serif;
+  --if-ease:cubic-bezier(.2,.7,.2,1);
+}
+html{min-width:320px;background:var(--if-bg);font-family:var(--if-font);text-size-adjust:100%;scroll-padding-top:82px}
+body{
+  min-width:320px;max-width:100%;overflow-x:clip;
+  color:var(--if-ink);font-family:var(--if-font)!important;
+  background:linear-gradient(180deg,#0b1016 0%,#080b0f 48%,#06080b 100%)!important;
+  -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
+}
+body,body *{font-family:var(--if-font)!important}
+body :where(p,li,dd,dt){color:inherit}
+body :where(p){line-height:1.65}
+img,video,iframe{max-width:100%}
+button,input,select,textarea{font:inherit}
+a{color:inherit;text-underline-offset:3px}
+:where(button,a,input,select,textarea,[role=button],[tabindex]):focus-visible{
+  outline:2px solid var(--if-accent)!important;outline-offset:3px!important;
+}
+::selection{background:rgba(131,182,170,.2);color:#fff}
+:where(button,a,[role=button]){-webkit-tap-highlight-color:transparent}
+:where(button:disabled,[aria-disabled=true]){cursor:not-allowed;opacity:.58}
+
+/* Shared rhythm: consistent content widths and section spacing without flattening page layouts. */
+:where(.theatre-shell,.catalog-main,.catalog-shell,.member-main,.member-shell,.vip-shell,.trust-shell,.page-shell){
+  box-sizing:border-box;max-width:var(--if-content);margin-inline:auto;
+}
+:where(.cineva-section,.catalog-section,.member-section,.trust-section){scroll-margin-top:88px}
+:where(.cineva-section,.catalog-section,.member-section){padding-block:clamp(16px,2.2vw,26px)}
+:where(.row-heading,.cineva-heading,.section-heading,.catalog-heading,.theatre-section-heading){
+  gap:12px;align-items:center;
+}
+:where(.row-heading h2,.cineva-heading h2,.section-heading h2,.catalog-section h2,.theatre-section-heading h2){
+  color:#e5e9eb;letter-spacing:-.018em;
+}
+:where(.row-heading p,.cineva-heading p,.section-heading p){color:var(--if-muted)}
+
+/* Header: one restrained, compact navigation treatment across public pages. */
+:where(.cineva-header.premium-header,.premium-header.cineva-header,.member-header){
+  box-sizing:border-box;max-width:100%;min-height:66px;
+  background:rgba(8,11,15,.96)!important;
+  border-bottom:1px solid var(--if-line)!important;
+  box-shadow:0 8px 24px rgba(0,0,0,.22)!important;
+  -webkit-backdrop-filter:blur(16px) saturate(125%);
+  backdrop-filter:blur(16px) saturate(125%);
+}
+.premium-header .cineva-brand img,.member-header .cineva-brand img,.member-header .indundi-site-logo{
+  object-fit:contain!important;border-radius:50%!important;
+  border:1px solid rgba(131,182,170,.24)!important;
+  box-shadow:0 0 0 3px rgba(131,182,170,.035),0 5px 16px rgba(0,0,0,.24)!important;
+}
+:where(.premium-header .top-links a,.member-header .top-links a){
+  color:#b2bdc2!important;text-decoration:none!important;
+  transition:color .18s var(--if-ease),background .18s var(--if-ease),border-color .18s var(--if-ease);
+}
+:where(.premium-header .top-links a:hover,.member-header .top-links a:hover){
+  color:#e5efec!important;background:rgba(131,182,170,.055)!important;
+}
+:where(.premium-header .top-links a.active,.member-header .top-links a.active){
+  color:#a9d0c6!important;background:var(--if-accent-wash)!important;
+}
+:where(.premium-header .icon-action,.premium-header .profile-action,.premium-header .menu-action){
+  border-color:var(--if-line-strong)!important;background:rgba(255,255,255,.025)!important;
+  color:#c4d0d0!important;transition:background .18s,border-color .18s,transform .18s;
+}
+:where(.premium-header .icon-action,.premium-header .profile-action,.premium-header .menu-action):hover{
+  border-color:rgba(131,182,170,.35)!important;background:var(--if-accent-wash)!important;
+}
+
+/* Buttons and fields share dimensions, focus, radius and interaction feedback. */
+:where(.premium-button,.watch-now-button,.member-watch,.member-auth-submit,.comment-submit,.episode-watch,.vip-cta,.theatre-button.primary){
+  border-radius:9px!important;border:1px solid rgba(151,195,184,.25)!important;
+  background:linear-gradient(135deg,#739f95,#527b73)!important;color:#f4f8f6!important;
+  box-shadow:0 5px 15px rgba(0,0,0,.18)!important;
+  transition:transform .18s var(--if-ease),filter .18s,border-color .18s!important;
+}
+:where(.premium-button,.watch-now-button,.member-watch,.member-auth-submit,.comment-submit,.episode-watch,.vip-cta,.theatre-button.primary):hover{
+  transform:translateY(-1px);filter:brightness(1.055);
+}
+:where(.outline-button,.episode-download,.member-remove,.filter-chip,.theatre-button:not(.primary)){
+  border-radius:9px!important;border:1px solid var(--if-line-strong)!important;
+  background:rgba(255,255,255,.025)!important;color:#c5d0d1!important;
+}
+:where(button,input,select,textarea){border-radius:var(--if-radius-sm)}
+:where(input,select,textarea){
+  border-color:var(--if-line-strong)!important;background:#0b1117!important;color:#e0e7e8!important;
+}
+:where(input,select,textarea)::placeholder{color:#78858c!important;opacity:1}
+:where(input,select,textarea):focus{
+  border-color:rgba(131,182,170,.6)!important;box-shadow:0 0 0 3px rgba(131,182,170,.09)!important;
+}
+
+/* Shared card language: quiet surfaces, subtle borders, no excessive neon or plastic effects. */
+:where(.poster-card,.catalog-card,.member-card,.theatre-related-card,.theatre-episode-card,.theatre-info-panel,.theatre-parts-section,.theatre-comments,.vip-page-card,.pro-card,.pro-welcome,.catalogue-item){
+  border-color:var(--if-line)!important;box-shadow:0 9px 26px rgba(0,0,0,.19)!important;
+}
+:where(.poster-card,.catalog-card,.member-card,.theatre-related-card,.theatre-episode-card,.pro-card,.pro-welcome,.catalogue-item){
+  transition:border-color .2s var(--if-ease),transform .2s var(--if-ease),box-shadow .2s var(--if-ease);
+}
+:where(.poster-card,.catalog-card,.member-card,.catalogue-item):hover{
+  border-color:rgba(131,182,170,.27)!important;box-shadow:0 12px 30px rgba(0,0,0,.25)!important;
+}
+:where(.poster-info,.poster-card,.catalog-card,.member-card,.theatre-part-card,.theatre-episode-card){
+  background-color:var(--if-panel)!important;
+}
+:where(.poster-info h3,.catalog-card h3,.member-card-info h2){color:#e2e8e9!important}
+:where(.poster-meta,.catalog-meta,.member-meta,.theatre-meta){color:var(--if-muted)!important}
+:where(.heading-icon,.newsletter-icon){border-color:var(--if-line)!important;background:rgba(141,130,159,.07)!important;color:#a99db8!important}
+
+/* Theatre: preserve its sidebar/player composition while matching the shared surfaces. */
+.theatre-page{background:linear-gradient(180deg,#0a0e13,#070a0e)!important;color:var(--if-ink)!important}
+.theatre-screen,.theatre-parts-section,.theatre-info-panel,.theatre-comments{
+  border-color:var(--if-line)!important;box-shadow:0 14px 36px rgba(0,0,0,.24)!important;
+}
+.theatre-screen-top,.theatre-screen-footer{background:#0a0f14!important;color:#8e9ba1!important}
+.theatre-title-row h1,.theatre-section-heading h2,.theatre-info-panel h2{color:#e5e9eb!important}
+.theatre-eyebrow{color:#9bc5ba!important}
+.theatre-button{border-color:var(--if-line-strong)!important;border-radius:9px!important}
+.theatre-button.primary{color:#f4f8f6!important}
+
+/* Footer: common width, restrained contrast and readable hierarchy. */
+:where(.agas-footer,.agas-footer-reference){
+  background:linear-gradient(180deg,#10161c 0%,#070a0e 100%)!important;
+  border-top:1px solid var(--if-line)!important;box-shadow:0 -12px 36px rgba(0,0,0,.16)!important;
+}
+:where(.agas-footer-inner,.agas-footer-bottom){max-width:var(--if-content)!important}
+:where(.agas-footer-column h2,.agas-footer-note h2){color:#e0e6e7!important}
+:where(.agas-footer-column a,.agas-footer-intro,.agas-footer-note p){color:#9aa5aa!important}
+:where(.agas-footer-column a:hover,.agas-footer-note>a){color:#afd0c7!important}
+:where(.agas-footer-brand img){object-fit:contain!important;border-radius:50%!important}
+:where(.agas-footer-bottom){border-top-color:var(--if-line)!important;color:#879299!important}
+
+/* Admin Studio: same typography, surfaces, form controls and accent; retain its own workspace layout. */
+.admin-page,.admin-login-page,.public-admin-catalog{
+  color:var(--if-ink)!important;background:#080c11!important;
+}
+.admin-page :where(.sidebar,.topbar,.panel,.stat-card,.editor-modal,.bulk-episode-panel,.pro-sidebar,.pro-topbar){
+  border-color:var(--if-line)!important;
+}
+.admin-page :where(.sidebar,.topbar){background:rgba(8,13,18,.97)!important}
+.admin-page :where(.panel,.stat-card,.editor-modal,.bulk-episode-panel,.pro-card,.pro-welcome){
+  background:linear-gradient(145deg,#141c24,#0e141b)!important;
+  box-shadow:0 10px 28px rgba(0,0,0,.2)!important;
+}
+.admin-page :where(input,select,textarea){
+  border-color:var(--if-line-strong)!important;background:#0a1016!important;color:#e0e7e8!important;
+}
+.admin-page :where(input,select,textarea):focus{
+  border-color:rgba(131,182,170,.6)!important;box-shadow:0 0 0 3px rgba(131,182,170,.09)!important;
+}
+.admin-page :where(.nav-item.active,.pro-nav a.active){
+  color:#b5d7ce!important;background:rgba(131,182,170,.09)!important;
+  border-color:rgba(131,182,170,.2)!important;
+}
+.admin-page :where(.primary-button,.admin-button:not(.danger)){
+  border-color:rgba(151,195,184,.25)!important;
+  background:linear-gradient(135deg,#739f95,#527b73)!important;color:#f4f8f6!important;
+}
+.admin-page :where(.danger,.danger-button,.delete-button){filter:saturate(.82)}
+.admin-page :where(th){background:#141d26!important;color:#a6b2b7!important}
+.admin-page :where(td){border-color:var(--if-line)!important;color:#d2dcde!important}
+:where(.admin-login-page,.admin-page) :where(h1,h2,h3,h4){color:#e4eaeb}
+
+/* Mobile: avoid clipped controls and keep the same rhythm at narrow widths. */
+@media(max-width:850px){
+  :where(.theatre-shell,.catalog-main,.catalog-shell,.member-main,.member-shell,.vip-shell,.trust-shell,.page-shell){width:calc(100% - 28px)}
+  :where(.cineva-section,.catalog-section,.member-section){padding-block:16px}
+}
+@media(max-width:600px){
+  html{scroll-padding-top:70px}
+  :where(.premium-header,.cineva-header,.member-header){max-width:100vw}
+  :where(.agas-footer,.agas-footer-reference){overflow:hidden}
+  :where(.poster-row){overscroll-behavior-x:contain}
+  :where(.theatre-shell){width:calc(100% - 20px)}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+}
