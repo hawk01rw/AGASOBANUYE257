@@ -4,6 +4,10 @@ if (location.pathname.endsWith("/") && legacyPages[location.hash]) location.repl
 // INDUNDIFILMS homepage catalogue
 // Demo entries are text-only until real titles and ImageKit artwork are added.
 let movies = [];
+let featuredHeroIndex = 0;
+let featuredHeroItems = [];
+let featuredHeroTimer = null;
+let featuredHeroPaused = false;
 let activeFilter = "All";
 const SAVED_KEY = "agasobanuye257-favorites";
 let savedIds = new Set();
@@ -72,7 +76,70 @@ function genreMatches(movie, category) {
   return genres.includes(category.toLowerCase()) || genres.some(value => value.includes(category.toLowerCase()));
 }
 
+function renderFeaturedHero() {
+  const hero = $("#featuredHero");
+  if (!hero) return;
+  const candidates = movies.filter(movie => movie && movie.id != null && movie.poster && imageKitURL(movie.poster));
+  featuredHeroItems = candidates.slice(0, 7);
+  if (!featuredHeroItems.length) {
+    hero.hidden = true;
+    if (featuredHeroTimer) { clearInterval(featuredHeroTimer); featuredHeroTimer = null; }
+    return;
+  }
+  hero.hidden = false;
+  featuredHeroIndex = Math.min(featuredHeroIndex, featuredHeroItems.length - 1);
+  const movie = featuredHeroItems[featuredHeroIndex];
+  const title = String(movie.title || "Featured title");
+  const image = imageKitURL(movie.poster, "w-1920,h-1080,fo-auto,q-86");
+  const description = String(movie.description || movie.overview || movie.synopsis || "").trim();
+  const genre = String(movie.genre || (movie.type === "series" ? "SERIES" : "MOVIE")).split(/[,/&|]/)[0].trim();
+  const meta = [movie.type === "series" ? "SERIES" : "MOVIE", genre, movie.year, movie.rating || movie.voteAverage ? "★ " + (movie.rating || movie.voteAverage) : ""].filter(Boolean);
+  $("#featuredHeroBackdrop").style.backgroundImage = 'url("' + image.replace(/["\\\n\r]/g, "") + '")';
+  $("#featuredHeroMeta").textContent = meta.join("  ·  ");
+  $("#featuredHeroTitle").textContent = title;
+  $("#featuredHeroDescription").textContent = description || "Discover this title and more stories on INDUNDIFILMS.";
+  $("#featuredHeroCount").textContent = String(featuredHeroIndex + 1).padStart(2,"0") + " / " + String(featuredHeroItems.length).padStart(2,"0");
+  $("#featuredHeroDots").innerHTML = featuredHeroItems.map((item,index) =>
+    '<button type="button" data-featured-index="' + index + '" aria-label="Show featured title ' + (index + 1) + '" aria-current="' + (index === featuredHeroIndex ? "true" : "false") + '"></button>'
+  ).join("");
+  const watch = $("#featuredHeroWatch"), info = $("#featuredHeroInfo");
+  watch.dataset.featuredId = String(movie.id);
+  info.dataset.featuredId = String(movie.id);
+  hero.style.setProperty("--if-hero-progress", "0%");
+  hero.classList.remove("is-changing");
+  void hero.offsetWidth;
+  hero.classList.add("is-changing");
+  if (!featuredHeroTimer && featuredHeroItems.length > 1 && !featuredHeroPaused) {
+    featuredHeroTimer = window.setInterval(() => {
+      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches || hero.matches(":hover")) return;
+      showFeaturedHero(featuredHeroIndex + 1);
+    }, 6500);
+  }
+}
+function showFeaturedHero(index) {
+  if (!featuredHeroItems.length) return;
+  featuredHeroIndex = (index + featuredHeroItems.length) % featuredHeroItems.length;
+  renderFeaturedHero();
+}
+function stopFeaturedHero() {
+  featuredHeroPaused = true;
+  if (featuredHeroTimer) { clearInterval(featuredHeroTimer); featuredHeroTimer = null; }
+  const button = $("#featuredHeroPause");
+  if (button) { button.textContent = "▶"; button.setAttribute("aria-label","Resume featured rotation"); button.setAttribute("aria-pressed","true"); }
+}
+function startFeaturedHero() {
+  featuredHeroPaused = false;
+  const button = $("#featuredHeroPause");
+  if (button) { button.textContent = "Ⅱ"; button.setAttribute("aria-label","Pause featured rotation"); button.setAttribute("aria-pressed","false"); }
+  if (featuredHeroItems.length > 1 && !featuredHeroTimer) {
+    featuredHeroTimer = window.setInterval(() => {
+      if (document.hidden || window.matchMedia("(prefers-reduced-motion: reduce)").matches || $("#featuredHero")?.matches(":hover")) return;
+      showFeaturedHero(featuredHeroIndex + 1);
+    }, 6500);
+  }
+}
 function renderRows() {
+  renderFeaturedHero();
   const query = ($("#searchInput").value || "").trim().toLowerCase();
   $("#latestRow").innerHTML = movies.slice(0, 6).map(card).join("") || '<p class="empty-state">No movies have been published yet. New titles will appear here.</p>';
   const brRw = movies.filter(movie => /rwanda|burundi/i.test(String(movie.country || "")));
@@ -133,6 +200,26 @@ function applyFilter(category) {
   renderRows();
 }
 
+$("#featuredHeroPrev")?.addEventListener("click", () => showFeaturedHero(featuredHeroIndex - 1));
+$("#featuredHeroNext")?.addEventListener("click", () => showFeaturedHero(featuredHeroIndex + 1));
+$("#featuredHeroPause")?.addEventListener("click", () => featuredHeroPaused ? startFeaturedHero() : stopFeaturedHero());
+$("#featuredHeroDots")?.addEventListener("click", event => {
+  const dot = event.target.closest("[data-featured-index]");
+  if (dot) showFeaturedHero(Number(dot.dataset.featuredIndex));
+});
+$("#featuredHeroWatch")?.addEventListener("click", () => {
+  const movie = featuredHeroItems.find(item => String(item.id) === $("#featuredHeroWatch").dataset.featuredId);
+  if (movie) openWatch(movie);
+});
+$("#featuredHeroInfo")?.addEventListener("click", () => {
+  const movie = featuredHeroItems.find(item => String(item.id) === $("#featuredHeroInfo").dataset.featuredId);
+  if (movie) openWatch(movie);
+});
+document.addEventListener("visibilitychange", () => {
+  if (document.hidden) {
+    if (featuredHeroTimer) { clearInterval(featuredHeroTimer); featuredHeroTimer = null; }
+  } else if (!featuredHeroPaused && featuredHeroItems.length > 1) startFeaturedHero();
+});
 document.addEventListener("click", event => {
   const favoriteButton = event.target.closest("[data-favorite-id]");
   if (favoriteButton) {
