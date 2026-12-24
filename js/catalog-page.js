@@ -64,3 +64,5 @@ if(window.AgasobanuyeDB?.configured){
  document.addEventListener("visibilitychange",()=>{if(!document.hidden)refreshPublicCatalogue();});
 }
 })();
+// Open a title in the INDUNDIFILMS Theatre experience; favourite controls remain independent.
+document.addEventListener("click",event=>{const card=event.target.closest(".catalog-card[data-id]");if(!card||event.target.closest("[data-save]"))return;location.href="theatre.html?id="+encodeURIComponent(card.dataset.id);});
