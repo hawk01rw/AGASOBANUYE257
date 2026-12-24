@@ -69,6 +69,8 @@ for (const file of htmlFiles) {
   if (!html.includes("lucide@latest")) errors.push(`Lucide icon library missing from ${relative}`);
   if (!html.includes("site-icons.js")) errors.push(`Shared icon initializer missing from ${relative}`);
   if (!html.includes("site-icon-polish.css")) errors.push(`Shared icon styling missing from ${relative}`);
+  if (!html.includes("site-stability-fixes.css")) errors.push(`Shared responsive stability layer missing from ${relative}`);
+  if (!html.includes("image-performance.js")) errors.push(`Broken-image recovery missing from ${relative}`);
   for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
     await localRef(file, match[1], "asset/link");
   }
@@ -90,6 +92,10 @@ const adminSource = await readOptional("js/admin-dashboard.js");
 const adminHtml = await readOptional("admin/dashboard.html");
 const theatreSource = await readOptional("js/theatre-player.js");
 const theatreHtml = await readOptional("theatre.html");
+const catalogueSource = await readOptional("js/catalog-page.js");
+const accountSource = await readOptional("js/account-page.js");
+const imageSource = await readOptional("js/image-performance.js");
+const workerSource = await readOptional("worker.js");
 const requiredSourceMarkers = [
   [dbSource, "get_public_catalogue", "Catalogue must load through the public catalogue RPC."],
   [dbSource, "get_content_playback", "Protected playback must use the access-controlled playback RPC."],
@@ -111,7 +117,13 @@ const requiredSourceMarkers = [
   [theatreSource, "data-play-part", "Theatre player must provide multi-part movie selection."],
   [theatreSource, "data-download-part", "Theatre player must provide downloads for individual movie parts."],
   [theatreHtml, "theatre-sidebar", "Theatre player must include the selected information sidebar."],
-  [theatreHtml, "theatreVideo", "Theatre player must include its native video surface."]
+  [theatreHtml, "theatreVideo", "Theatre player must include its native video surface."],
+  [catalogueSource, "toggleWatchlist(id,saved.has(id))", "Catalogue favorites must synchronize with signed-in watchlists."],
+  [catalogueSource, 'kind==="series"?m.type==="series":m.type!=="series"', "Catalogue country filters must preserve movie/series separation."],
+  [accountSource, 'href="theatre.html?id=', "Approved purchases must open the theatre player."],
+  [imageSource, ".theatre-sidebar-art", "Broken theatre artwork must have a branded recovery state."],
+  [workerSource, "worker-src 'self' blob:", "HLS playback workers must be permitted by the content security policy."],
+  [theatreHtml, "hls.js@", "Theatre must load HLS support for browser playback."]
 ];
 for (const [source, marker, message] of requiredSourceMarkers) {
   if (!source.includes(marker)) errors.push(message);
