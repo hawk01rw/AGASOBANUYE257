@@ -1,0 +1,49 @@
+/* INDUNDIFILMS site-wide stability and responsive polish. */
+:root{--if-layout-gap:clamp(12px,1.8vw,22px);--if-card-radius:14px}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{min-width:320px;max-width:100%;overflow-x:clip}
+img,video,iframe{max-width:100%}
+button,a,input,select,textarea{-webkit-tap-highlight-color:transparent}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid #77d9c5;outline-offset:3px}
+button:disabled,[aria-disabled="true"]{cursor:not-allowed}
+:where(.poster-card,.member-card,.theatre-related-card,.theatre-episode-card){min-width:0}
+:where(.poster-card img,.member-card img,.theatre-related-card img,.theatre-episode-card img){display:block;width:100%;height:100%;object-fit:cover}
+:where(.catalog-grid,.poster-grid,.member-grid,.theatre-related-grid){gap:var(--if-layout-gap)}
+:where(.theatre-shell,.catalog-shell,.member-shell,.vip-shell){box-sizing:border-box;max-width:1480px;margin-inline:auto}
+:where(.premium-header,.cineva-header,.member-header){box-sizing:border-box;max-width:100%}
+:where(.premium-header .top-links,.member-header .top-links){min-width:0}
+:where(.premium-header .top-links a,.member-header .top-links a){text-decoration:none}
+:where(.mobile-bottom-nav){padding-bottom:env(safe-area-inset-bottom);z-index:120}
+:where(.mobile-bottom-nav a){min-width:0;overflow:hidden;text-overflow:ellipsis}
+:where(.pro-search-overlay,.member-auth-overlay){padding: max(12px,env(safe-area-inset-top)) 12px max(12px,env(safe-area-inset-bottom))}
+:where(.pro-search-dialog,.member-auth-dialog){max-height:min(88dvh,760px);overflow:auto}
+.theatre-media{min-height:0;aspect-ratio:16/9}
+.theatre-media video,.theatre-media iframe{width:100%;height:100%;max-width:100%;max-height:100%}
+.theatre-sidebar-art{overflow:hidden;aspect-ratio:16/9;background:#101923}
+.theatre-sidebar-art img{display:block;width:100%;height:100%;object-fit:cover}
+.theatre-page .theatre-layout{align-items:start}
+.theatre-page .theatre-sidebar{position:sticky;top:18px;max-height:calc(100dvh - 36px);overflow:auto}
+.theatre-page .theatre-expanded{position:fixed;inset:12px;z-index:9999;width:auto;max-width:none;margin:0;display:flex;flex-direction:column;background:#03060b}
+.theatre-page .theatre-expanded .theatre-media{flex:1;min-height:0;aspect-ratio:auto}
+.theatre-page .theatre-expanded .theatre-media video,.theatre-page .theatre-expanded .theatre-media iframe{object-fit:contain}
+@media(max-width:1000px){.theatre-page .theatre-layout{grid-template-columns:minmax(0,1fr) minmax(250px,300px);gap:14px}.theatre-page .theatre-shell{width:calc(100% - 32px)}}
+@media(max-width:849px){
+ html,body{max-width:100%;overflow-x:clip}
+ .theatre-page .theatre-shell{width:calc(100% - 24px);padding-top:14px}
+ .theatre-page .theatre-layout{grid-template-columns:minmax(0,1fr);gap:14px}
+ .theatre-page .theatre-sidebar{position:static;max-height:none;overflow:visible;display:grid;grid-template-columns:minmax(110px,34%) minmax(0,1fr);align-items:start}
+ .theatre-page .theatre-sidebar-art{aspect-ratio:3/4}
+ .theatre-page .theatre-sidebar-content{min-width:0}
+ .theatre-page .theatre-expanded{inset:0;border-radius:0}
+ .theatre-page .theatre-expanded .theatre-screen-top,.theatre-page .theatre-expanded .theatre-screen-footer{flex:0 0 36px}
+ :where(.catalog-toolbar,.catalog-heading,.member-heading){min-width:0;max-width:100%}
+ :where(.catalog-grid,.poster-grid,.member-grid){grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:420px){
+ .theatre-page .theatre-sidebar{grid-template-columns:minmax(0,1fr)}
+ .theatre-page .theatre-sidebar-art{aspect-ratio:16/9}
+ .theatre-page .theatre-actions{gap:6px}
+ .theatre-page .theatre-button{min-height:36px;padding-inline:10px}
+ :where(.catalog-grid,.poster-grid,.member-grid){gap:10px}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
