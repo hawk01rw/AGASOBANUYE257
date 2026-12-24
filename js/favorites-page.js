@@ -9,7 +9,7 @@
   $("#savedCount").textContent=rows.length+" saved";
   $("#favoriteGrid").innerHTML=rows.length?rows.map(m=>{
    const poster=image(m.poster),title=esc(m.title||"Untitled");
-   return '<article class="member-card"><div class="member-poster">'+(poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy">':'<span class="member-placeholder">INDUNDIFILMS</span>')+'</div><div class="member-card-info"><h2>'+title+'</h2><p>'+esc(m.genre||"")+' · '+esc(m.year||"")+'</p><div><button class="member-remove" data-remove="'+esc(m.id)+'">Remove ♥</button></div></div></article>';
+   return '<article class="member-card" data-id="'+esc(m.id)+'"><div class="member-poster">'+(poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy">':'<span class="member-placeholder">INDUNDIFILMS</span>')+'</div><div class="member-card-info"><h2>'+title+'</h2><p>'+esc(m.genre||"")+' · '+esc(m.year||"")+'</p><div><button class="member-remove" data-remove="'+esc(m.id)+'">Remove ♥</button></div></div></article>';
   }).join(""):'<div class="member-empty"><div>♡</div><h2>No favorites yet</h2><p>Browse the catalogue and tap the heart on a title to save it here.</p><a class="premium-button" href="index.html#movies">Explore movies</a></div>';
  }
  document.addEventListener("click",async e=>{
@@ -35,3 +35,4 @@
  }
  load();
 })();
+document.addEventListener("click",event=>{const card=event.target.closest(".member-card[data-id]");if(!card||event.target.closest("[data-remove]"))return;location.href="theatre.html?id="+encodeURIComponent(card.dataset.id);});
