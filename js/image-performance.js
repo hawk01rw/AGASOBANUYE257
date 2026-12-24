@@ -34,19 +34,22 @@
     const img = event.target;
     if (!(img instanceof HTMLImageElement) || img.dataset.fallbackShown === "true") return;
     img.dataset.fallbackShown = "true";
-    const frame = img.closest(".poster-image");
+    const frame = img.closest(".poster-image,.member-poster,.theatre-sidebar-art,.theatre-related-card,.theatre-episode-card");
     if (frame) {
       const fallback = document.createElement("div");
-      fallback.className = "poster-placeholder indundi-image-fallback";
+      fallback.className = frame.classList.contains("theatre-sidebar-art") ? "theatre-art-placeholder indundi-image-fallback" :
+        frame.classList.contains("theatre-related-card") ? "theatre-related-placeholder indundi-image-fallback" :
+        frame.classList.contains("theatre-episode-card") ? "theatre-related-placeholder indundi-image-fallback" :
+        "poster-placeholder indundi-image-fallback";
       fallback.setAttribute("role", "img");
-      fallback.setAttribute("aria-label", img.alt || "Poster unavailable");
+      fallback.setAttribute("aria-label", img.alt || "Artwork unavailable");
       const mark = document.createElement("span");
       mark.textContent = "INDUNDIFILMS";
       fallback.append(mark);
       img.replaceWith(fallback);
       return;
     }
-    // Keep failed non-poster assets from displaying the browser's broken icon.
+    // Keep failed non-artwork assets from displaying the browser's broken icon.
     img.hidden = true;
     img.setAttribute("aria-hidden", "true");
   };
