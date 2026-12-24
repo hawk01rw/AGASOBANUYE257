@@ -79,7 +79,7 @@ function genreMatches(movie, category) {
 function renderFeaturedHero() {
   const hero = $("#featuredHero");
   if (!hero) return;
-  const candidates = movies.filter(movie => movie && movie.id != null && movie.poster && imageKitURL(movie.poster));
+  const candidates = movies.filter(movie => movie && movie.id != null && movie.poster && imageKitURL(movie.poster) && String(movie.title || "").trim() && !/^(sample|test|demo|untitled)(?:\s|$)/i.test(String(movie.title || "").trim()));
   featuredHeroItems = candidates.slice(0, 7);
   if (!featuredHeroItems.length) {
     hero.hidden = true;
