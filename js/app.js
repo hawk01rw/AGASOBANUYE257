@@ -199,9 +199,6 @@ $("#featuredHeroDots")?.addEventListener("click", event => {
   const dot = event.target.closest("[data-featured-index]");
   if (dot) showFeaturedHero(Number(dot.dataset.featuredIndex));
 });
-  const movie = featuredHeroItems.find(item => String(item.id) === $("#featuredHeroInfo").dataset.featuredId);
-  if (movie) openWatch(movie);
-});
 document.addEventListener("visibilitychange", () => {
   if (document.hidden) {
     if (featuredHeroTimer) { clearInterval(featuredHeroTimer); featuredHeroTimer = null; }
