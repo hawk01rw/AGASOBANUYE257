@@ -28,6 +28,7 @@ jobs:
         id: scan
         continue-on-error: true
         run: |
+          set -o pipefail
           node scripts/check-site.mjs 2>&1 | tee site-brain-report.txt
       - name: Track detected code problems
         if: steps.scan.outcome == 'failure'
