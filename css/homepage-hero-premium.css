@@ -26,6 +26,9 @@
 .if-hero-bottom{position:absolute;left:clamp(22px,3vw,42px);right:clamp(22px,3vw,42px);bottom:18px}
 .if-hero-progress{height:2px;margin-bottom:12px;overflow:hidden;background:rgba(255,255,255,.16)}
 .if-hero-progress:after{content:"";display:block;width:var(--if-hero-progress);height:100%;background:#65e6d0;transition:width .25s linear}
+.if-hero.is-changing .if-hero-progress:after{animation:ifHeroProgress 6.5s linear forwards}
+.if-hero:hover .if-hero-progress:after{animation-play-state:paused}
+@keyframes ifHeroProgress{from{width:0}to{width:100%}}
 .if-hero-controls{display:flex;align-items:center;gap:13px}
 .if-hero-count{min-width:42px;color:#d5e2e8;font:600 10px/1 var(--if-font,Georgia,serif);font-variant-numeric:tabular-nums}
 .if-hero-dots{display:flex;align-items:center;justify-content:center;gap:6px;flex:1}
