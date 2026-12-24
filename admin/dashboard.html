@@ -7,6 +7,7 @@
   <link rel="stylesheet" href="/css/admin-quality-upgrade.css?v=20261210-1">
 <link rel="stylesheet" href="/css/admin-harmonize.css?v=20261210-2">
 <link rel="stylesheet" href="/css/admin-studio-finish.css?v=20261223-1">
+<link rel="stylesheet" href="/css/admin-site-brain.css?v=20261224-1">
 <link rel="stylesheet" href="/css/indundi-single-font.css?v=20261223-1">
   <link rel="stylesheet" href="../css/indundi-unified-premium.css?v=20261223-1">
 <link rel="stylesheet" href="/css/site-icon-polish.css?v=20261224-1">
@@ -21,6 +22,7 @@
 <aside class="sidebar" id="sidebar"><a class="brand-lockup" href="/"><img src="/assets/indundi-official-logo.svg" alt=""><span><b>INDUNDI<span>FILMS</span></b><small>ADMIN STUDIO</small></span></a>
 <div class="nav-caption">WORKSPACE</div><nav class="side-nav">
 <button class="nav-item active" data-view="overview"><i data-lucide="layout-dashboard"></i> Overview</button>
+<button class="nav-item" data-view="site-brain"><i data-lucide="brain-circuit"></i> Site Brain <span class="brain-nav-dot" id="brainNavDot"></span></button>
 <button class="nav-item" data-view="library"><i data-lucide="clapperboard"></i> Content library</button>
 <button class="nav-item" data-view="categories"><i data-lucide="folders"></i> Categories</button>
 <button class="nav-item" data-view="translators"><i data-lucide="languages"></i> Translators</button>
@@ -36,6 +38,21 @@
 <div class="stats-grid"><article class="stat-card"><span class="stat-icon mint"><i data-lucide="film"></i></span><div><small>Total movies</small><strong id="statMovies">—</strong></div></article><article class="stat-card"><span class="stat-icon violet"><i data-lucide="tv"></i></span><div><small>Total series</small><strong id="statSeries">—</strong></div></article><article class="stat-card"><span class="stat-icon blue"><i data-lucide="layers"></i></span><div><small>Episodes</small><strong id="statEpisodes">—</strong></div></article><article class="stat-card"><span class="stat-icon amber"><i data-lucide="eye"></i></span><div><small>Published titles</small><strong id="statPublished">—</strong></div></article></div>
 <div class="content-grid"><section class="panel"><div class="panel-heading"><div><h3>Recently added</h3><p>Latest content in your database</p></div><button class="text-button" data-open-view="library">View library <i data-lucide="arrow-up-right"></i></button></div><div id="recentContent" class="recent-list"><div class="loading-state">Loading catalogue…</div></div></section>
 </div></section>
+<section class="view" id="view-site-brain">
+<div class="view-heading brain-heading"><div><p class="eyebrow">AUTOMATED PLATFORM OBSERVABILITY</p><h2>Site Brain</h2><p>Continuously checks the public site, dashboard assets and GitHub quality runs.</p></div><div class="brain-actions"><button class="secondary-button" id="brainRefreshChecks" type="button"><i data-lucide="refresh-cw"></i> Refresh checks</button><button class="primary-button compact" id="brainRunScan" type="button"><i data-lucide="scan-search"></i> Run site scan</button></div></div>
+<div class="brain-status-strip"><span class="brain-live-dot"></span><div><b id="brainMonitorState">Monitoring is starting…</b><small id="brainLastScan">No scan has run yet.</small></div><label class="brain-switch"><input type="checkbox" id="brainAutoMonitor" checked><span></span> Auto monitor</label></div>
+<div class="brain-metrics">
+<article class="brain-metric"><span class="brain-metric-icon"><i data-lucide="activity"></i></span><div><small>Overall health</small><strong id="brainHealthValue">Checking…</strong><em id="brainHealthDetail">Waiting for first scan</em></div></article>
+<article class="brain-metric"><span class="brain-metric-icon"><i data-lucide="workflow"></i></span><div><small>Latest code check</small><strong id="brainCiValue">Loading…</strong><em id="brainCiDetail">GitHub Actions</em></div></article>
+<article class="brain-metric"><span class="brain-metric-icon"><i data-lucide="alert-triangle"></i></span><div><small>Runtime errors</small><strong id="brainErrorValue">0</strong><em id="brainErrorDetail">This admin session</em></div></article>
+<article class="brain-metric"><span class="brain-metric-icon"><i data-lucide="file-check-2"></i></span><div><small>Asset checks</small><strong id="brainAssetValue">Not scanned</strong><em id="brainAssetDetail">Local scripts and styles</em></div></article>
+</div>
+<div class="brain-columns">
+<section class="panel brain-panel"><div class="panel-heading"><div><h3>Live diagnostics</h3><p>Missing assets, failed page checks and browser errors.</p></div><span class="brain-tag" id="brainScanBadge">WAITING</span></div><div id="brainDiagnostics" class="brain-list"><div class="loading-state">Run the first scan to inspect the site.</div></div></section>
+<section class="panel brain-panel"><div class="panel-heading"><div><h3>Code quality pipeline</h3><p>Recent GitHub Actions validation runs for the main branch.</p></div><a class="brain-text-link" href="https://github.com/hawk01rw/AGASOBANUYE257/actions" target="_blank" rel="noopener">Open Actions ↗</a></div><div id="brainWorkflowList" class="brain-list"><div class="loading-state">Loading recent checks…</div></div></section>
+</div>
+<section class="panel brain-panel brain-guidance"><div class="panel-heading"><div><h3>Repair guidance</h3><p>Detected failures are translated into clear next steps.</p></div></div><div id="brainRepairGuidance" class="brain-guidance-copy">The Site Brain will show repair guidance after the first scan.</div><p class="brain-safety-note"><i data-lucide="shield-check"></i> Safe mode: diagnostics are automatic. Production source changes are not made blindly; fixes must pass the repository checks before deployment.</p></section>
+</section>
 <section class="view" id="view-library"><div class="view-heading"><div><p class="eyebrow">CATALOGUE MANAGEMENT</p><h2>Content library</h2><p>Search and manage movies, series and episodes.</p></div><button class="primary-button compact" id="addContentButton"><i data-lucide="plus"></i> Add content</button></div>
 <div class="toolbar"><label class="search-box"><i data-lucide="search"></i><input id="contentSearch" type="search" placeholder="Search titles…"></label><select id="typeFilter"><option value="">All content</option><option value="movie">Movies</option><option value="series">Series</option><option value="episode">Episodes</option></select><select id="publishFilter"><option value="">All statuses</option><option value="true">Published</option><option value="false">Drafts</option></select><button id="refreshContent" class="secondary-button"><i data-lucide="refresh-cw"></i> Refresh</button></div>
 <div class="panel table-panel"><div class="table-scroll"><table><thead><tr><th>Title</th><th>Type</th><th>Category</th><th>Year</th><th>Playback</th><th>Status</th><th>Access / price</th><th>Actions</th></tr></thead><tbody id="contentTable"><tr><td colspan="8" class="loading-state">Loading content…</td></tr></tbody></table></div><div class="table-foot"><span id="contentCount">—</span></div></div></section>
