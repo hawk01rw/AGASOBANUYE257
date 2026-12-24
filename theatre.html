@@ -36,6 +36,7 @@
 <link rel="stylesheet" href="/css/site-theatre-typography.css?v=20261224-3">
 <link rel="stylesheet" href="/css/site-manual-finish.css?v=20261224-1">
 <link rel="stylesheet" href="/css/site-home-chrome.css?v=20261224-1">
+<link rel="stylesheet" href="/css/premium-upgrade.css?v=1">
 </head>
 <body class="theatre-page">
 <header class="cineva-header premium-header">
@@ -66,7 +67,7 @@
         <div class="theatre-media" id="theatreMedia">
           <div class="theatre-loading" id="theatreLoading"><span class="theatre-spinner"></span><b>Preparing your cinema experience</b><small>Loading title and playback options…</small></div>
           <div class="theatre-error" id="theatreError" hidden><i data-lucide="film"></i><h2>Unable to load this title</h2><p id="theatreErrorText">Please return to the catalogue and try again.</p><a class="theatre-button secondary" href="movies.html">Browse movies</a></div>
-          <div class="theatre-lock" id="theatreLock" hidden><i data-lucide="lock-keyhole"></i><h2>Premium access required</h2><p id="theatreLockText">Sign in and unlock this title to start watching.</p><div class="theatre-lock-actions"><a class="theatre-button primary" href="account.html">Sign in / Create account</a><a class="theatre-button secondary" href="vip.html">Explore VIP</a><button type="button" class="theatre-button secondary" id="requestPurchaseButton" hidden>Request individual access</button></div><small id="purchaseStatusMessage" role="status"></small></div>
+          <div class="theatre-lock" id="theatreLock" hidden><i data-lucide="lock-keyhole"></i><h2>Premium access required</h2><p id="theatreLockText">Sign in and unlock this title to start watching.</p><div class="theatre-lock-actions"><a class="theatre-button primary" href="account.html">Sign in / Create account</a><a class="theatre-button secondary" href="vip.html">Explore VIP</a><button type="button" class="theatre-button secondary" id="requestPurchaseButton" hidden>Request individual access</button></div></div>
           <video id="theatreVideo" controls playsinline preload="metadata" hidden></video>
           <iframe id="theatreFrame" title="Movie player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
         </div>
@@ -82,6 +83,7 @@
         <button type="button" class="theatre-button secondary" id="saveAction"><i data-lucide="heart"></i> Save</button>
         <button type="button" class="theatre-button secondary" id="shareAction"><i data-lucide="share-2"></i> Share</button>
       </div>
+      <small id="purchaseStatusMessage" role="status"></small>
       <section class="theatre-parts-section" id="moviePartsSection" hidden>
         <div class="theatre-section-heading"><div><p class="theatre-eyebrow">CONTINUE THE STORY</p><h2>Movie parts</h2><small>Select a part to play it. Each part has its own download.</small></div><span id="partsCount"></span></div>
         <div class="theatre-part-list" id="moviePartsList"></div>
