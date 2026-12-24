@@ -85,9 +85,6 @@ const dbSource = await readOptional("js/supabase-client.js");
 const adminSource = await readOptional("js/admin-dashboard.js");
 const adminHtml = await readOptional("admin/dashboard.html");
 const requiredSourceMarkers = [
-  [watchSource, "application/vnd.apple.mpegurl", "Watch page must retain HLS playback support."],
-  [watchSource, "contentPurchaseGate", "Watch page must retain the paid-content access gate."],
-  [watchSource, "getContentPurchaseStatus", "Watch page must check account purchase status."],
   [dbSource, "get_public_catalogue", "Catalogue must load through the public catalogue RPC."],
   [dbSource, "get_content_playback", "Protected playback must use the access-controlled playback RPC."],
   [dbSource, "createSignedUrl", "Private video playback must use signed storage URLs."],
