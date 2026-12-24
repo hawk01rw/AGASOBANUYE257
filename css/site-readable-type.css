@@ -1,0 +1,35 @@
+/* INDUNDIFILMS readable site-wide type scale — larger, clearer text on desktop and mobile. */
+:root{--if-body-size:16px;--if-body-leading:1.62;--if-copy-size:15px;--if-meta-size:12px}
+html{font-size:16px!important}
+body{font-size:16px!important;line-height:1.62!important}
+body :where(p,li,dd,dt,label,.description,.intro,.lead,.empty-state,.notice,.alert,.form-hint,.help-text){font-size:15px!important;line-height:1.65!important}
+body :where(small,.muted,.text-muted,.poster-meta,.catalog-meta,.member-meta,.meta,.eyebrow,.kicker,.if-kicker){font-size:12px!important;line-height:1.5!important}
+body :where(input,select,textarea){font-size:15px!important;line-height:1.45!important}
+body :where(button,.button,.premium-button,.outline-button,.watch-now-button,.member-watch,.filter-chip){font-size:14px!important;line-height:1.35!important}
+body :where(.cineva-header .top-links a,.member-header .top-links a,.top-links a){font-size:14px!important;line-height:1.35!important}
+body :where(.cineva-brand b,.cineva-brand strong){font-size:18px!important}
+body :where(.cineva-heading h2,.section-heading h2,.section-title,.shelf-title,.watch-details h3,.related-section h2,.comments-heading h2){font-size:22px!important;line-height:1.25!important}
+body :where(.poster-info h3,.catalog-card h3,.member-card-info h2,.watch-recommendation-card h3){font-size:15px!important;line-height:1.4!important}
+body :where(.catalog-hero>p,.member-heading>p,.watch-title-block p,.watch-details p){font-size:15px!important;line-height:1.7!important}
+body :where(.agas-footer-reference .agas-footer-intro,.agas-footer-reference .agas-footer-column a,.agas-footer-reference .agas-footer-note p){font-size:13px!important;line-height:1.55!important}
+body :where(.agas-footer-reference .agas-footer-column h2,.agas-footer-reference .agas-footer-note h2){font-size:14px!important}
+body :where(.agas-footer-reference .agas-footer-bottom,.agas-footer-reference .agas-footer-credit){font-size:12px!important}
+body :where(.mobile-bottom-nav a,.mobile-bottom-nav span){font-size:12px!important}
+@media(max-width:850px){
+ html{font-size:15px!important}
+ body{font-size:15px!important;line-height:1.6!important}
+ body :where(p,li,dd,dt,label,.description,.intro,.lead,.empty-state,.notice,.alert,.form-hint,.help-text){font-size:14px!important;line-height:1.6!important}
+ body :where(small,.muted,.text-muted,.poster-meta,.catalog-meta,.member-meta,.meta,.eyebrow,.kicker,.if-kicker){font-size:12px!important}
+ body :where(input,select,textarea){font-size:16px!important}
+ body :where(button,.button,.premium-button,.outline-button,.watch-now-button,.member-watch,.filter-chip){font-size:14px!important}
+ body :where(.cineva-header .top-links a,.member-header .top-links a,.top-links a){font-size:13px!important}
+ body :where(.poster-info h3,.catalog-card h3,.member-card-info h2,.watch-recommendation-card h3){font-size:14px!important}
+ body :where(.cineva-heading h2,.section-heading h2,.section-title,.shelf-title){font-size:19px!important}
+ body :where(.agas-footer-reference .agas-footer-column a,.agas-footer-reference .agas-footer-intro,.agas-footer-reference .agas-footer-note p){font-size:13px!important}
+}
+@media(max-width:480px){
+ body :where(.cineva-header .top-links a,.member-header .top-links a,.top-links a){font-size:12px!important}
+ body :where(.poster-info h3,.catalog-card h3,.member-card-info h2,.watch-recommendation-card h3){font-size:14px!important}
+ body :where(.cineva-heading h2,.section-heading h2,.section-title,.shelf-title){font-size:18px!important}
+ body :where(.agas-footer-reference .agas-footer-column a){font-size:12px!important}
+}
