@@ -12,3 +12,16 @@ button [data-lucide],a [data-lucide],[role=button] [data-lucide]{display:inline-
 @media(max-width:600px){
  button [data-lucide],button svg,a [data-lucide],a svg,[role=button] [data-lucide],[role=button] svg{width:15px;height:15px;flex-basis:15px}
 }
+/* Keep generated Lucide SVGs crisp and aligned in every shared control. */
+:where(button,a,[role="button"],.nav-item,.sidebar-quick-action) :where(svg[data-lucide],i[data-lucide] svg){
+  display:inline-block;flex:0 0 auto;vertical-align:-.18em;overflow:visible;
+}
+:where(.social-links,.social-icon,[data-social]) svg{
+  width:18px;height:18px;display:block;flex:0 0 18px;
+}
+:where(.icon-action,.menu-action,.back-top-premium,.favorite-toggle,.saved-action){
+  display:inline-flex;align-items:center;justify-content:center;gap:.45em;
+}
+:where(button,a,[role="button"]) :where(svg[data-lucide]){
+  pointer-events:none;
+}
