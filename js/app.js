@@ -29,7 +29,7 @@ function imageKitURL(value, transform = "w-420,h-630,fo-auto,q-82") {
     const endpoint = config.imagekitUrlEndpoint || "";
     const endpointHost = endpoint ? new URL(endpoint).hostname : "";
     const allowed = url.protocol === "https:" &&
-      (url.hostname === "ik.imagekit.io" || url.hostname.endsWith(".imagekit.io") ||
+      (url.origin === window.location.origin || url.hostname === "ik.imagekit.io" || url.hostname.endsWith(".imagekit.io") ||
        (endpointHost && url.hostname === endpointHost));
     if (!allowed) return "";
     if (!url.searchParams.has("tr")) url.searchParams.set("tr", transform);
