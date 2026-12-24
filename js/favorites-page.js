@@ -9,11 +9,10 @@
   $("#savedCount").textContent=rows.length+" saved";
   $("#favoriteGrid").innerHTML=rows.length?rows.map(m=>{
    const poster=image(m.poster),title=esc(m.title||"Untitled");
-   return '<article class="member-card"><button class="member-poster" data-watch="'+esc(m.slug||m.id)+'" aria-label="Watch '+title+'">'+(poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy">':'<span class="member-placeholder">INDUNDIFILMS</span>')+'</button><div class="member-card-info"><h2>'+title+'</h2><p>'+esc(m.genre||"")+' · '+esc(m.year||"")+'</p><div><button class="member-watch" data-watch="'+esc(m.slug||m.id)+'">▶ Watch</button><button class="member-remove" data-remove="'+esc(m.id)+'">Remove ♥</button></div></div></article>';
+   return '<article class="member-card"><div class="member-poster">'+(poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy">':'<span class="member-placeholder">INDUNDIFILMS</span>')+'</div>'<div class="member-card-info"><h2>'+title+'</h2><p>'+esc(m.genre||"")+' · '+esc(m.year||"")+'</p><div><button class="member-remove" data-remove="'+esc(m.id)+'">Remove ♥</button></div></div></article>';
   }).join(""):'<div class="member-empty"><div>♡</div><h2>No favorites yet</h2><p>Browse the catalogue and tap the heart on a title to save it here.</p><a class="premium-button" href="index.html#movies">Explore movies</a></div>';
  }
  document.addEventListener("click",async e=>{
-  const watch=e.target.closest("[data-watch]");if(watch){location.href="watch.html?id="+encodeURIComponent(watch.dataset.watch);return;}
   const remove=e.target.closest("[data-remove]");if(!remove)return;
   const id=remove.dataset.remove;remove.disabled=true;
   try{
