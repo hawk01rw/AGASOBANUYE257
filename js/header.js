@@ -58,9 +58,11 @@
   }, { passive: true });
 
   const current = location.pathname.split("/").pop() || "index.html";
+  const regional = new URLSearchParams(location.search).get("country") === "BR-RW";
   nav.querySelectorAll("a").forEach((link) => {
     const target = (link.getAttribute("href") || "").split("?")[0].split("#")[0];
-    const active = target === current;
+    const isRegional = (link.getAttribute("href") || "").includes("country=BR-RW");
+    const active = target.replace(/\.html$/, "") === current.replace(/\.html$/, "") && isRegional === regional;
     link.classList.toggle("active", active);
     if (active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");

@@ -55,17 +55,16 @@ function card(movie) {
     : '<div class="poster-placeholder" aria-hidden="true"><span>INDUNDIFILMS</span></div>';
   const isSaved = savedIds.has(String(movie.id));
   const accessBadge = movie.isLocked ? '<span class="poster-access-badge">🔒 ' + Number(movie.priceAmount||0).toLocaleString() + ' ' + escapeHTML(movie.priceCurrency||"BIF") + '</span>' : "";
-  return '<article class="poster-card" data-id="' + escapeHTML(movie.id) +
-    '">' +
+  return '<article class="poster-card" data-id="' + escapeHTML(movie.id) + '">' +
     '<div class="poster-image">' + artwork +
-    '<div class="poster-top-badges"><span class="poster-label">' + genre + '</span><span class="poster-year-badge">' + year + '</span>' + accessBadge + '</div>' +
-    (newEpisode ? '<span class="new-episode-badge">NEW EP</span>' : '') +
+    '<div class="poster-top-badges"><span class="poster-rating">★ ' + rating + '</span>' + accessBadge + (newEpisode ? '<span class="new-episode-badge">NEW EP</span>' : '') + '</div>' +
     '<button class="favorite-toggle' + (isSaved ? ' is-saved' : '') + '" data-favorite-id="' + escapeHTML(movie.id) +
     '" type="button" aria-label="' + (isSaved ? 'Remove from' : 'Add to') + ' favorites" aria-pressed="' + isSaved + '">♥</button>' +
-    '<div class="poster-card-overlay"><h3>' + title + '</h3>' +
+    '<span class="poster-play" aria-hidden="true"></span>' + '</div>' +
+    '<div class="poster-info"><h3><a href="theatre.html?id=' + encodeURIComponent(movie.id) + '">' + title + '</a></h3>' +
+    '<div class="poster-meta"><span>' + genre + ' · ' + year + '</span></div>' +
     (translated ? '<div class="poster-translator"><span class="translator-mark" aria-hidden="true">AG</span><span>' + translator + '</span></div>' : '') +
-    '</div></div><div class="poster-info"><div class="poster-meta"><span>' + genre + ' · ' + year +
-    '</span><span>★ ' + rating + '</span></div></div></article>';
+    '</div></article>';
 }
 
 const HOME_CATEGORIES = ["Action", "Drama", "Animation", "Erotic", "Romance", "Horror", "Comedy", "HighSchool", "Others"];
