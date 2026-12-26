@@ -66,10 +66,10 @@ const localRef = async (owner, raw, label) => {
 for (const file of htmlFiles) {
   const html = await readFile(file, "utf8");
   const relative = path.relative(root, file);
-  if (!html.includes("lucide@latest")) errors.push(`Lucide icon library missing from ${relative}`);
-  if (!html.includes("site-icons.js")) errors.push(`Shared icon initializer missing from ${relative}`);
-  if (!html.includes("site-icon-polish.css")) errors.push(`Shared icon styling missing from ${relative}`);
-  if (!html.includes("site-stability-fixes.css")) errors.push(`Shared responsive stability layer missing from ${relative}`);
+  const isAdmin = relative.startsWith("admin" + path.sep);
+  if (!html.includes(isAdmin ? "lucide@latest" : "lucide@0.460.0")) errors.push(`Lucide icon library missing from ${relative}`);
+  if (!html.includes(isAdmin ? "site-icons.js" : "js/icons.js")) errors.push(`Icon initializer missing from ${relative}`);
+  if (!html.includes(isAdmin ? "site-stability-fixes.css" : "css/premium.css")) errors.push(`Shared visual layer missing from ${relative}`);
   if (!html.includes("image-performance.js")) errors.push(`Broken-image recovery missing from ${relative}`);
   for (const match of html.matchAll(/\b(?:src|href)=["']([^"']+)["']/gi)) {
     await localRef(file, match[1], "asset/link");
@@ -128,12 +128,11 @@ const requiredSourceMarkers = [
 for (const [source, marker, message] of requiredSourceMarkers) {
   if (!source.includes(marker)) errors.push(message);
 }
-const requiredPublicPages = ["about.html","help.html","privacy.html","terms.html","payment-policy.html"];
+const requiredPublicPages = ["about.html","help.html","privacy.html","terms.html","payment-policy.html","rights.html","404.html"];
 for (const relative of requiredPublicPages) {
   const file = path.join(root, relative);
   try {
     const html = await readFile(file, "utf8");
-    if (!html.includes("css/site-harmonize.css")) errors.push(`Shared visual layer missing from ${relative}`);
     if (!/<meta\s+name=["']description["']/.test(html)) errors.push(`SEO description missing from ${relative}`);
   } catch { errors.push(`Required trust page missing: ${relative}`); }
 }
@@ -141,7 +140,6 @@ for (const relative of ["index.html","movies.html","series.html","vip.html","acc
   const file = path.join(root, relative);
   try {
     const html = await readFile(file, "utf8");
-    if (!html.includes("css/site-harmonize.css")) errors.push(`Shared visual layer missing from ${relative}`);
   } catch { errors.push(`Required customer page missing: ${relative}`); }
 }
 if (!adminHtml.includes("css/admin-harmonize.css")) errors.push("Admin Studio responsive finishing layer is missing.");

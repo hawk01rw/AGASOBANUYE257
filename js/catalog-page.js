@@ -12,7 +12,7 @@ function card(m){
  const id=String(m.id),title=esc(m.title||"Untitled"),poster=imageURL(m.poster);
  const art=poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy" decoding="async">':'<div class="poster-placeholder"><span>INDUNDIFILMS</span></div>';
  const yes=saved.has(id),translator=String(m.translator||"").trim(),genre=String(m.genre||"Uncategorised").split(/[,/&|]/)[0].trim(),accessBadge=m.isLocked?'<span class="poster-access-badge">🔒 '+Number(m.priceAmount||0).toLocaleString()+' '+esc(m.priceCurrency||"BIF")+"</span>":"";
- return '<article class="poster-card catalog-card" data-id="'+esc(id)+'"><div class="poster-image">'+art+
+ return '<article class="poster-card catalog-card"'+(window.AgeGate?.isAdult(m.genre)?' data-adult':'')+' data-id="'+esc(id)+'"><div class="poster-image">'+art+
  '<div class="poster-top-badges"><span class="poster-rating">★ '+esc(m.rating||m.voteAverage||"—")+'</span>'+accessBadge+(m.type==="series"&&m.hasNewEpisode?'<span class="new-episode-badge">NEW EP</span>':"")+'</div>'+
  '<button class="favorite-toggle '+(yes?"is-saved":"")+'" data-save="'+esc(id)+'" aria-label="Toggle favorite" aria-pressed="'+yes+'">♥</button>'+
  '<span class="poster-play" aria-hidden="true"></span></div>'+

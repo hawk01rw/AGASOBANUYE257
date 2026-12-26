@@ -57,6 +57,61 @@ function applySecurityAndCacheHeaders(response, pathname, requestUrl) {
   });
 }
 
+const SITE_FALLBACK_IMAGE = "/assets/social-card.jpg";
+const isAdult = genre => /erotic|adult|18\+/i.test(String(genre || ""));
+
+async function catalogue(env) {
+  const config = publicConfig(env);
+  const response = await fetch(config.supabaseUrl + "/rest/v1/rpc/get_public_catalogue", {
+    method: "POST",
+    headers: { apikey: config.supabaseAnonKey, Authorization: "Bearer " + config.supabaseAnonKey, "Content-Type": "application/json" },
+    body: "{}"
+  });
+  if (!response.ok) throw new Error("Catalogue request failed: " + response.status);
+  return (await response.json()).filter(row => row.content_type !== "episode");
+}
+
+async function titlePage(request, env, url) {
+  const asset = await env.ASSETS.fetch(request);
+  const id = url.searchParams.get("id");
+  if (!id || asset.status !== 200) return asset;
+  try {
+    const item = (await catalogue(env)).find(row => String(row.id) === id || String(row.slug) === id);
+    if (!item) return asset;
+    const title = (item.title || "Title") + " | INDUNDIFILMS";
+    const description = String(item.synopsis || "Watch on INDUNDIFILMS.").slice(0, 160);
+    const image = (!isAdult(item.genre) && (item.backdrop_url || item.poster_url)) || url.origin + SITE_FALLBACK_IMAGE;
+    const values = { "og:title": title, "og:description": description, "og:image": image, "twitter:title": title, "twitter:description": description, "twitter:image": image };
+    const meta = { element(element) {
+      const key = element.getAttribute("property") || element.getAttribute("name");
+      if (key === "og:image:width" || key === "og:image:height") element.remove();
+      else if (key === "description") element.setAttribute("content", description);
+      else if (values[key]) element.setAttribute("content", values[key]);
+    } };
+    return new HTMLRewriter()
+      .on("title", { element(element) { element.setInnerContent(title); } })
+      .on("meta", meta)
+      .transform(asset);
+  } catch (error) {
+    console.warn(error);
+    return asset;
+  }
+}
+
+async function sitemap(request, env, url) {
+  const asset = await env.ASSETS.fetch(request);
+  if (asset.status !== 200) return asset;
+  try {
+    const entries = (await catalogue(env)).filter(row => !isAdult(row.genre))
+      .map(row => "  <url><loc>" + url.origin + "/theatre?id=" + encodeURIComponent(row.id) + "</loc></url>").join("\n");
+    const xml = (await asset.text()).replace("</urlset>", entries + "\n</urlset>");
+    return new Response(xml, { headers: { "Content-Type": "application/xml; charset=utf-8", "Cache-Control": "public, max-age=3600" } });
+  } catch (error) {
+    console.warn(error);
+    return env.ASSETS.fetch(request);
+  }
+}
+
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
@@ -102,7 +157,14 @@ export default {
       return Response.redirect(new URL("/admin/", url.origin), 302);
     }
 
+    if (url.pathname === "/theatre" || url.pathname === "/theatre.html") {
+      return applySecurityAndCacheHeaders(await titlePage(request, env, url), "/theatre.html", request.url);
+    }
+    if (url.pathname === "/sitemap.xml") {
+      return applySecurityAndCacheHeaders(await sitemap(request, env, url), url.pathname, request.url);
+    }
+
     const response = await env.ASSETS.fetch(request);
-    return applySecurityAndCacheHeaders(response, url.pathname);
+    return applySecurityAndCacheHeaders(response, url.pathname, request.url);
   }
 };

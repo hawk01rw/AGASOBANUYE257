@@ -55,7 +55,7 @@ function card(movie) {
     : '<div class="poster-placeholder" aria-hidden="true"><span>INDUNDIFILMS</span></div>';
   const isSaved = savedIds.has(String(movie.id));
   const accessBadge = movie.isLocked ? '<span class="poster-access-badge">🔒 ' + Number(movie.priceAmount||0).toLocaleString() + ' ' + escapeHTML(movie.priceCurrency||"BIF") + '</span>' : "";
-  return '<article class="poster-card" data-id="' + escapeHTML(movie.id) + '">' +
+  return '<article class="poster-card"' + (window.AgeGate?.isAdult(movie.genre) ? ' data-adult' : '') + ' data-id="' + escapeHTML(movie.id) + '">' +
     '<div class="poster-image">' + artwork +
     '<div class="poster-top-badges"><span class="poster-rating">★ ' + rating + '</span>' + accessBadge + (newEpisode ? '<span class="new-episode-badge">NEW EP</span>' : '') + '</div>' +
     '<button class="favorite-toggle' + (isSaved ? ' is-saved' : '') + '" data-favorite-id="' + escapeHTML(movie.id) +
@@ -78,7 +78,7 @@ function genreMatches(movie, category) {
 function renderFeaturedHero() {
   const hero = $("#featuredHero");
   if (!hero) return;
-  const candidates = movies.filter(movie => movie && movie.id != null && movie.poster && imageKitURL(movie.poster) && String(movie.title || "").trim() && !/^(sample|test|demo|untitled)(?:\s|$)/i.test(String(movie.title || "").trim()));
+  const candidates = movies.filter(movie => movie && !window.AgeGate?.isAdult(movie.genre) && movie.id != null && movie.poster && imageKitURL(movie.poster) && String(movie.title || "").trim() && !/^(sample|test|demo|untitled)(?:\s|$)/i.test(String(movie.title || "").trim()));
   featuredHeroItems = candidates.slice(0, 7);
   if (!featuredHeroItems.length) {
     hero.hidden = true;

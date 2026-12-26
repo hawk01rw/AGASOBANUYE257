@@ -3,19 +3,13 @@
 Responsive movie-discovery website with a blue, metallic-gold and midnight-black visual identity.
 
 
-## Replace the website logo
+## Site features
 
-The website uses one shared logo file: `assets/logo.jpg`. To add your own logo:
-
-1. Open this repository on GitHub: `hawk01rw/AGASOBANUYE257`.
-2. Open the `assets` folder.
-3. Choose **Add file → Upload files**.
-4. Select your own logo image in JPG/JPEG format.
-5. Make sure the uploaded filename is exactly **`logo.jpg`** (all lowercase).
-6. Commit the upload to the `main` branch.
-7. Deploy the updated project to the Cloudflare Worker and refresh the site.
-
-The same file is used for the site logo, admin logo, loader, footer, social preview and browser tab icon. If `assets/logo.jpg` is not present or cannot load, the page images fall back to the original SVG logo. Use a square or landscape logo with a clear background; JPG does not support transparency. Keep the image reasonably optimized (ideally under 500 KB).
+- **Logo and artwork:** replace `assets/indundi-official-logo.svg` (keep the filename). `assets/social-card.jpg` is the image shown when a link is shared; `assets/icon-192.png` and `icon-512.png` are the phone app icons.
+- **Styles:** `css/premium.css` is the shared design for public pages; `css/watch.css` is the watch page. The header and footer markup is repeated in each public HTML file, so change them together.
+- **18+ check:** `js/age-gate.js` blurs adult posters and asks for confirmation. It runs in the browser and is not access control.
+- **Continue watching:** `js/watch-progress.js` stores positions on the viewer's device (direct video and HLS only).
+- **Link previews and sitemap:** `worker.js` fills in title details for `/theatre?id=...` and adds published titles to `/sitemap.xml`.
 
 ## Platform services
 

@@ -9,7 +9,7 @@
   $("#savedCount").textContent=rows.length+" saved";
   $("#favoriteGrid").innerHTML=rows.length?rows.map(m=>{
    const poster=image(m.poster),title=esc(m.title||"Untitled");
-   return '<article class="poster-card member-card" data-id="'+esc(m.id)+'"><div class="poster-image">'+(poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy">':'<div class="poster-placeholder"><span>INDUNDIFILMS</span></div>')+'<span class="poster-play" aria-hidden="true"></span></div>'+
+   return '<article class="poster-card member-card"'+(window.AgeGate?.isAdult(m.genre)?' data-adult':'')+' data-id="'+esc(m.id)+'"><div class="poster-image">'+(poster?'<img src="'+esc(poster)+'" alt="'+title+' poster" loading="lazy">':'<div class="poster-placeholder"><span>INDUNDIFILMS</span></div>')+'<span class="poster-play" aria-hidden="true"></span></div>'+
     '<div class="poster-info"><h3><a href="theatre.html?id='+encodeURIComponent(m.id)+'">'+title+'</a></h3><div class="poster-meta"><span>'+esc(m.genre||"")+' · '+esc(m.year||"")+'</span></div><button class="member-remove" data-remove="'+esc(m.id)+'">Remove ♥</button></div></article>';
   }).join(""):'<div class="member-empty"><div>♡</div><h2>No favorites yet</h2><p>Browse the catalogue and tap the heart on a title to save it here.</p><a class="premium-button" href="movies.html">Explore movies</a></div>';
  }

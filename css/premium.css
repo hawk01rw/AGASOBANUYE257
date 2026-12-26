@@ -231,6 +231,25 @@ body.pro-search-open{overflow:hidden}
   .mobile-bottom-nav a.active{color:var(--gold)}
 }
 
-/* Suppress duplicate icons injected by js/site-icons.js */
-.cineva-brand>svg,.cineva-brand>i,.favorite-toggle svg,.if-hero-dots svg,.filter-chip svg,.member-auth-close svg,.mobile-bottom-nav a>svg{display:none!important}
 
+
+/* Typography (replaces the old site-wide override layer) */
+body,button,input,select,textarea{font-family:Georgia,"Times New Roman",serif}
+html{scroll-behavior:smooth;scroll-padding-top:88px}
+body{overflow-x:clip}
+img,video,iframe,svg{max-width:100%}
+:where(a,button,input,select,textarea):focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+button:disabled{cursor:not-allowed;opacity:.55}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+/* 18+ gate */
+html:not(.adult-ok) [data-adult] img{filter:blur(22px) brightness(.6)}
+html:not(.adult-ok) [data-adult] .poster-image::after{content:"18+";position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:var(--gold);pointer-events:none}
+.age-gate{width:min(440px,92vw);padding:30px;text-align:center;color:var(--text);background:var(--panel);border:1px solid var(--gold-2);border-radius:22px}
+.age-gate::backdrop{background:rgba(0,0,0,.85);backdrop-filter:blur(10px)}
+.age-gate div{display:grid;gap:10px;margin-top:20px}
+.age-gate-no{padding:12px;border-radius:99px;border:1px solid var(--line-2);background:none}
+
+/* Continue watching */
+.watch-progress{position:absolute;left:10px;right:10px;bottom:10px;height:4px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.watch-progress i{display:block;height:100%;background:var(--gold)}

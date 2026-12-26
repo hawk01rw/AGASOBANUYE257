@@ -4,17 +4,22 @@
 <meta name="description" content="Manage your INDUNDIFILMS account and continue watching your favourite movies and series."><meta name="robots" content="noindex,nofollow">
 <title>My Account | INDUNDIFILMS</title>
 <link rel="icon" href="assets/indundi-official-logo.svg">
-<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="supabase-config.js"></script><script defer src="js/supabase-client.js?v=20261210-11"></script><script defer src="https://unpkg.com/lucide@latest"></script><script defer src="js/account-page.js?v=20261224-1"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script defer src="supabase-config.js"></script><script defer src="js/supabase-client.js?v=20261210-11"></script><script defer src="js/account-page.js?v=20261224-1"></script>
   <script defer src="js/image-performance.js?v=20261224-1"></script>
-<script defer src="/js/site-icons.js?v=20261224-2"></script>
 <link rel="stylesheet" href="css/member-auth.css?v=20261226-1">
 <link rel="stylesheet" href="css/account-page.css?v=20261226-1">
 <link rel="stylesheet" href="css/member-pages.css?v=20261226-1">
 <link rel="stylesheet" href="css/trust-pages.css?v=20261226-1">
-<link rel="stylesheet" href="/css/site-icon-polish.css?v=20261226-1">
-<link rel="stylesheet" href="/css/site-stability-fixes.css?v=20261226-1">
-<link rel="stylesheet" href="css/site-harmonize.css?v=20261226-1">
-<link rel="stylesheet" href="css/premium.css?v=20261226-2">
+<link rel="stylesheet" href="css/premium.css?v=20261226-3">
+<script src="js/age-gate.js?v=20261226-3"></script>
+<link rel="manifest" href="/manifest.webmanifest">
+<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script defer src="js/icons.js?v=20261226-3"></script>
+<meta property="og:image" content="https://agasobanuye257.hawk01rw-f2b.workers.dev/assets/social-card.jpg">
+<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://agasobanuye257.hawk01rw-f2b.workers.dev/assets/social-card.jpg">
 </head><body>
 <header class="cineva-header premium-header">
   <a class="cineva-brand" href="index.html" aria-label="INDUNDIFILMS home">
@@ -39,14 +44,14 @@
 <div class="account-columns"><section class="account-panel"><div class="account-panel-heading"><div><p class="account-eyebrow">PERSONAL DETAILS</p><h2>Profile settings</h2></div></div><form id="profileForm" class="account-form"><label>Display name<input id="profileDisplayName" maxlength="80" required placeholder="Your name"></label><label>Email address<input id="profileEmail" type="email" readonly></label><button type="submit" class="account-primary" id="saveProfileButton">Save profile</button><p id="profileMessage" class="account-message" role="status"></p></form><div class="account-divider"></div><div class="account-panel-heading"><div><p class="account-eyebrow">SECURITY</p><h2>Change password</h2></div></div><form id="passwordForm" class="account-form"><label>New password<input id="accountNewPassword" type="password" minlength="12" autocomplete="new-password" required placeholder="At least 12 characters"></label><label>Confirm new password<input id="accountConfirmPassword" type="password" minlength="12" autocomplete="new-password" required placeholder="Repeat new password"></label><button type="submit" class="account-secondary" id="savePasswordButton">Update password</button><p id="passwordMessage" class="account-message" role="status"></p></form><button type="button" id="accountSignOut" class="account-signout">Sign out</button></section>
 </div>
 <section class="account-panel account-purchases-panel"><div class="account-panel-heading"><div><p class="account-eyebrow">OWNED CONTENT</p><h2>My purchases</h2><p>Titles you have purchased stay unlocked on this account.</p></div></div><div id="contentPurchasesList" class="purchase-list"><p class="account-muted">Loading your purchases…</p></div></section>
-</main><nav class="account-trust-links" aria-label="Information and support"><a href="about.html">About</a><a href="help.html">Help &amp; support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="payment-policy.html">Payments &amp; access</a></nav><footer class="agas-footer agas-footer-reference">
+</main><nav class="account-trust-links" aria-label="Information and support"><a href="about.html">About</a><a href="help.html">Help &amp; support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="payment-policy.html">Payments &amp; access</a><a href="rights.html">Report a title</a></nav><footer class="agas-footer agas-footer-reference">
   <div class="agas-footer-inner">
     <div class="agas-footer-main">
       <a class="agas-footer-brand" href="index.html" aria-label="INDUNDIFILMS home"><img src="assets/indundi-official-logo.svg?v=20261209-1" alt="INDUNDIFILMS logo"><span>INDUNDIFILMS<small>PREMIUM ENTERTAINMENT</small></span></a>
       <p class="agas-footer-intro">Discover translated movies and series, explore regional stories, and find a clear way to watch through INDUNDIFILMS.</p>
     </div>
     <nav class="agas-footer-column" aria-label="Browse"><h2>Browse</h2><a href="index.html">Home</a><a href="movies.html">Movies</a><a href="series.html">Series</a><a href="movies.html?country=BR-RW">BR · RW collection</a><a href="vip.html">VIP membership</a></nav>
-    <nav class="agas-footer-column" aria-label="Information"><h2>Information</h2><a href="about.html">About</a><a href="help.html">Help &amp; support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="payment-policy.html">Payments &amp; access</a></nav>
+    <nav class="agas-footer-column" aria-label="Information"><h2>Information</h2><a href="about.html">About</a><a href="help.html">Help &amp; support</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="payment-policy.html">Payments &amp; access</a><a href="rights.html">Report a title</a></nav>
     <div class="agas-footer-column agas-footer-follow">
       <h2>Follow us</h2>
       <a href="https://youtube.com/@daprophetstudio?si=_BvuSHQaYdnn_khO" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.6V8.4l6.3 3.6-6.3 3.6Z"/></svg><span>YouTube</span></a>
@@ -63,7 +68,7 @@
   <div class="agas-footer-bottom"><span>© <span data-footer-year>2026</span> INDUNDIFILMS. All rights reserved.</span><span class="agas-footer-credit">Made by <strong>IT HAWK Rw</strong> <span class="agas-heart" aria-label="love">♥</span></span></div>
 </footer>
 <nav class="mobile-bottom-nav" aria-label="Quick navigation"><a href="index.html"><b>⌂</b><span>Home</span></a><a href="movies.html"><b>▦</b><span>Movies</span></a><a href="series.html"><b>▣</b><span>Series</span></a><a href="favorite.html"><b>♡</b><span>Saved</span></a><a href="vip.html"><b>✦</b><span>VIP</span></a><a class="active" aria-current="page" href="account.html"><b>◉</b><span>Account</span></a></nav>
-<script>if(window.lucide)window.lucide.createIcons();</script><script defer src="js/site-search.js?v=20261224-3"></script>
+<script defer src="js/site-search.js?v=20261226-3"></script>
 <script defer src="js/member-auth.js?v=20261226-2"></script>
 <script defer src="js/header.js?v=20261226-2"></script>
 </body></html>
