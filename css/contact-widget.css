@@ -95,3 +95,67 @@ input,select,textarea{border-radius:12px}
     bottom:calc(88px + env(safe-area-inset-bottom))!important;
   }
 }
+
+
+/* INDUNDIFILMS compact floating controls — official logo palette. */
+.contact-float{
+  right:18px!important;bottom:22px!important;z-index:121;
+}
+.contact-float__trigger{
+  width:46px!important;height:46px!important;
+  border:1px solid rgba(167,247,232,.62)!important;
+  background:linear-gradient(145deg,#A7F7E8 0%,#58E2CF 58%,#13C5B0 100%)!important;
+  color:#041411!important;
+  box-shadow:0 6px 18px rgba(19,197,176,.24),inset 0 1px 0 rgba(255,255,255,.58)!important;
+}
+.contact-float__trigger svg{width:25px!important;height:25px!important;color:#041411!important}
+.contact-float__trigger:before,.contact-float__trigger:after{
+  inset:-4px;border-width:1px;border-color:rgba(88,226,207,.38);
+}
+.contact-float__trigger:hover{
+  transform:translateY(-2px) scale(1.035);
+  box-shadow:0 8px 22px rgba(19,197,176,.3)!important;
+}
+.contact-float__panel{
+  bottom:57px;width:230px;padding:11px;
+  border-color:rgba(88,226,207,.25);
+  background:rgba(5,7,17,.97);
+  box-shadow:0 12px 30px rgba(0,0,0,.4),0 0 18px rgba(88,226,207,.06);
+}
+.contact-float__panel strong{font-size:12px}
+.contact-float__number{padding:9px 10px}
+.contact-float__number:hover{border-color:rgba(88,226,207,.5);background:rgba(88,226,207,.08)}
+.back-top,.back-top-premium{
+  right:74px!important;bottom:25px!important;
+  width:38px!important;height:38px!important;
+  border:1px solid rgba(112,64,255,.48)!important;border-radius:13px!important;
+  background:linear-gradient(145deg,#7040FF,#536BFF)!important;
+  color:#fff!important;
+  box-shadow:0 6px 18px rgba(83,107,255,.22),inset 0 1px 0 rgba(255,255,255,.2)!important;
+  font:700 19px/1 Georgia,serif!important;
+}
+.back-top-premium:before,.back-top-premium:after{display:none!important}
+.back-top-premium:hover{
+  filter:brightness(1.12);
+  box-shadow:0 8px 22px rgba(112,64,255,.3)!important;
+  transform:translateY(-2px)!important;
+}
+.contact-float.footer-near,.back-top.footer-near{
+  opacity:0!important;visibility:hidden!important;pointer-events:none!important;
+  transform:translateY(8px)!important;
+}
+@media(max-width:600px){
+  .contact-float{right:13px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important}
+  .contact-float__trigger{width:42px!important;height:42px!important}
+  .contact-float__trigger svg{width:23px!important;height:23px!important}
+  .contact-float__panel{bottom:52px;width:min(226px,calc(100vw - 26px))}
+  .back-top,.back-top-premium{
+    display:grid!important;right:64px!important;
+    bottom:calc(84px + env(safe-area-inset-bottom))!important;
+    width:36px!important;height:36px!important;border-radius:12px!important;font-size:18px!important;
+  }
+}
+@media(prefers-reduced-motion:reduce){
+  .contact-float__trigger:before,.contact-float__trigger:after{animation:none!important}
+  .contact-float__trigger,.back-top-premium{transition:none!important}
+}
