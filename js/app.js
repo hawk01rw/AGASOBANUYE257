@@ -90,13 +90,15 @@ function renderFeaturedHero() {
   featuredHeroIndex = Math.min(featuredHeroIndex, featuredHeroItems.length - 1);
   const movie = featuredHeroItems[featuredHeroIndex];
   const title = String(movie.title || "Featured title");
-  const image = imageKitURL(movie.poster, "w-1920,h-1080,fo-auto,q-86");
+  const image = imageKitURL(movie.backdrop || movie.poster, "w-1920,h-1080,fo-auto,q-86");
   const description = String(movie.description || movie.overview || movie.synopsis || "").trim();
   const genre = String(movie.genre || (movie.type === "series" ? "SERIES" : "MOVIE")).split(/[,/&|]/)[0].trim();
   const meta = [movie.type === "series" ? "SERIES" : "MOVIE", genre, movie.year, movie.rating || movie.voteAverage ? "★ " + (movie.rating || movie.voteAverage) : ""].filter(Boolean);
   $("#featuredHeroBackdrop").style.backgroundImage = 'url("' + image.replace(/["\\\n\r]/g, "") + '")';
   $("#featuredHeroMeta").textContent = meta.join("  ·  ");
   $("#featuredHeroTitle").textContent = title;
+  const watch = $("#featuredHeroWatch");
+  if (watch) watch.href = "theatre.html?id=" + encodeURIComponent(movie.id);
   $("#featuredHeroDescription").textContent = description || "Discover this title and more stories on INDUNDIFILMS.";
   $("#featuredHeroCount").textContent = String(featuredHeroIndex + 1).padStart(2,"0") + " / " + String(featuredHeroItems.length).padStart(2,"0");
   $("#featuredHeroDots").innerHTML = featuredHeroItems.map((item,index) =>
@@ -138,19 +140,21 @@ function startFeaturedHero() {
 function renderRows() {
   renderFeaturedHero();
   const query = ($("#searchInput").value || "").trim().toLowerCase();
-  $("#latestRow").innerHTML = movies.slice(0, 6).map(card).join("") || '<p class="empty-state">No movies have been published yet. New titles will appear here.</p>';
+  $("#latestRow").innerHTML = movies.slice(0, 12).map(card).join("") || '<p class="empty-state">No movies have been published yet. New titles will appear here.</p>';
   const brRw = movies.filter(movie => /rwanda|burundi/i.test(String(movie.country || "")));
   const brRwRow = $("#brRwRow");
-  if (brRwRow) brRwRow.innerHTML = brRw.length ? brRw.slice(0, 8).map(card).join("") : '<p class="empty-state">Burundian and Rwandan titles will appear here when published with Production Country set to Burundi or Rwanda.</p>';
+  if (brRwRow) brRwRow.innerHTML = brRw.length ? brRw.slice(0, 12).map(card).join("") : '<p class="empty-state">Burundian and Rwandan titles will appear here when published with Production Country set to Burundi or Rwanda.</p>';
   const series = movies.filter(movie => movie.type === "series").sort((a,b) => String(b.latestEpisodeAt || b.createdAt || "").localeCompare(String(a.latestEpisodeAt || a.createdAt || "")));
   $("#seriesRow").innerHTML = series.length
-    ? series.slice(0, 6).map(card).join("")
+    ? series.slice(0, 12).map(card).join("")
     : '<p class="empty-state">Series will appear here when added in Admin Studio.</p>';
   HOME_CATEGORIES.forEach(category => {
     const row = document.getElementById("category-row-" + category.toLowerCase());
     if (!row) return;
     const matches = movies.filter(movie => genreMatches(movie, category));
-    row.innerHTML = matches.length ? matches.slice(0, 6).map(card).join("") :
+    const shelf = row.closest("section");
+    if (shelf) shelf.hidden = movies.length > 0 && !matches.length;
+    row.innerHTML = matches.length ? matches.slice(0, 12).map(card).join("") :
       '<p class="empty-state">No ' + escapeHTML(category.toLowerCase()) + ' titles published yet.</p>';
   });
   renderFavorites();
