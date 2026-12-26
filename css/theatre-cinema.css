@@ -1,0 +1,81 @@
+/* INDUNDIFILMS balanced Cinema Theatre — presentation only; no player logic or IDs changed. */
+body.theatre-page{--cinema-gold:#e2bd6d;--cinema-line:rgba(226,189,109,.16);--cinema-panel:#101014;background:radial-gradient(ellipse 75% 34rem at 50% 0,rgba(226,189,109,.075),transparent 72%),var(--bg,#08080a)}
+body.theatre-page .theatre-shell{width:min(100%,1540px);margin-inline:auto;padding:22px clamp(16px,3vw,42px) 54px}
+body.theatre-page .theatre-breadcrumb{max-width:none;margin:0 0 18px;padding:0 2px 14px;border-bottom:1px solid var(--cinema-line);font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+body.theatre-page .theatre-breadcrumb a{color:#e7e0d2;text-decoration:none;letter-spacing:normal;text-transform:none}
+body.theatre-page .theatre-breadcrumb a:hover{color:var(--cinema-gold)}
+body.theatre-page .theatre-layout{width:100%;max-width:none;display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,310px);align-items:start;gap:clamp(20px,2.2vw,32px);padding:0}
+body.theatre-page .theatre-layout::before{height:1px;margin:0 0 2px;background:linear-gradient(90deg,transparent,var(--cinema-line),transparent)}
+body.theatre-page .theatre-main-column{gap:0}
+body.theatre-page .theatre-screen{width:100%;max-width:none;border:1px solid rgba(226,189,109,.28);border-radius:16px;background:#000;box-shadow:0 22px 58px #0008,0 0 0 1px #ffffff08}
+body.theatre-page .theatre-screen-top,body.theatre-page .theatre-screen-footer{min-height:38px;padding:9px 14px;background:#0d0d11;font-size:9px;letter-spacing:.15em}
+body.theatre-page .theatre-screen-top button{display:flex;align-items:center;gap:7px;padding:6px 10px;border:1px solid #ffffff1a;border-radius:99px;color:#ded7ca;background:transparent;font-size:11px;letter-spacing:normal}
+body.theatre-page .theatre-screen-top button:hover{border-color:var(--cinema-gold);color:var(--cinema-gold)}
+body.theatre-page .theatre-media{width:100%;height:auto;aspect-ratio:16/9;background:radial-gradient(ellipse at center,#17171b 0,#050506 72%)}
+body.theatre-page .theatre-loading,body.theatre-page .theatre-error,body.theatre-page .theatre-lock{gap:12px}
+body.theatre-page .theatre-loading b{font-size:14px}
+body.theatre-page .theatre-loading small{font-size:12px}
+body.theatre-page .theatre-spinner{width:34px;height:34px}
+body.theatre-page .theatre-title-row{justify-content:space-between;align-items:flex-start;gap:16px;margin:22px 2px 12px}
+body.theatre-page .theatre-title-row h1{margin:4px 0 7px;color:#f4f0e8;font-size:clamp(25px,3vw,36px);line-height:1.14;letter-spacing:-.025em}
+body.theatre-page .theatre-eyebrow{color:var(--cinema-gold);font-size:9px;font-weight:700;letter-spacing:.2em}
+body.theatre-page .theatre-meta{display:flex;flex-wrap:wrap;gap:6px 12px;font-size:12px;line-height:1.6}
+body.theatre-page .theatre-rating,body.theatre-page .theatre-sidebar-rating{border-color:#e2bd6d55;background:#e2bd6d12;color:var(--cinema-gold);font-size:12px}
+body.theatre-page .theatre-actions{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+body.theatre-page .theatre-button{min-height:40px;padding:0 17px;border-radius:8px;font-size:12px;transition:background .2s,border-color .2s,transform .2s}
+body.theatre-page .theatre-button:hover:not(:disabled){transform:translateY(-1px)}
+body.theatre-page .theatre-button.primary{background:linear-gradient(135deg,#f0d69b,#bd9145);color:#17120a}
+body.theatre-page .theatre-button.secondary{border-color:#ffffff20;background:#15151a;color:#e6e0d5}
+body.theatre-page .theatre-button.secondary:hover:not(:disabled){border-color:#e2bd6d8c;color:var(--cinema-gold)}
+body.theatre-page #purchaseStatusMessage{min-height:16px;margin:0 2px 2px;text-align:left;font-size:12px}
+body.theatre-page .theatre-main-column>section:not([hidden])~section:not([hidden]){margin-top:30px}
+body.theatre-page .theatre-main-column>section:not([hidden])~section:not([hidden])::before,body.theatre-page .theatre-related-section::before{top:-16px;height:1px;background:linear-gradient(90deg,transparent,var(--cinema-line),transparent)}
+body.theatre-page .theatre-parts-section,body.theatre-page .theatre-info-panel,body.theatre-page .theatre-comments,body.theatre-page .theatre-sidebar{border:1px solid #ffffff16;border-radius:13px;background:linear-gradient(145deg,#15151b,var(--cinema-panel));box-shadow:0 12px 32px #0003}
+body.theatre-page .theatre-parts-section,body.theatre-page .theatre-info-panel,body.theatre-page .theatre-comments{padding:clamp(16px,2vw,22px)}
+body.theatre-page .theatre-section-heading{margin-bottom:14px}
+body.theatre-page .theatre-section-heading h2,body.theatre-page .theatre-info-panel h2{margin:4px 0;color:#f0ece4;font-size:19px}
+body.theatre-page .theatre-section-heading small{display:block;margin-top:5px;color:var(--muted);font-size:11px}
+body.theatre-page .theatre-part-list{gap:8px}
+body.theatre-page .theatre-part-card{align-items:center;padding:7px;border-radius:9px;border-color:#ffffff16;background:#ffffff05}
+body.theatre-page .theatre-part-card.is-active,body.theatre-page .theatre-episode-card.is-active{border-color:#e2bd6db8;background:#e2bd6d0e}
+body.theatre-page .theatre-part-select{color:#eee8dc}
+body.theatre-page .theatre-part-select small{margin-top:3px;font-size:10px}
+body.theatre-page .theatre-part-card button[data-download-part]{display:grid;place-items:center;min-width:38px;min-height:38px;border:1px solid #ffffff20;border-radius:8px;color:var(--cinema-gold)}
+body.theatre-page .theatre-season-row{flex-wrap:wrap;margin:0 0 14px;color:#ded8ce;font-size:12px}
+body.theatre-page .theatre-season-row select{min-height:36px;padding:0 34px 0 12px;border:1px solid #ffffff20;border-radius:8px;background:#0b0b0e;color:#f1ece3}
+body.theatre-page .theatre-episode-grid{grid-template-columns:repeat(auto-fill,minmax(132px,1fr));gap:10px}
+body.theatre-page .theatre-episode-card{border-radius:9px;border-color:#ffffff18;background:#0c0c10;transition:border-color .2s,transform .2s}
+body.theatre-page .theatre-episode-card:hover{transform:translateY(-2px);border-color:#e2bd6d80}
+body.theatre-page .theatre-episode-card span{padding:9px 10px;color:#e9e3d8;font-size:11px;line-height:1.4}
+body.theatre-page .theatre-below-grid{grid-template-columns:minmax(0,1fr)}
+body.theatre-page .theatre-info-panel>p:not(.theatre-eyebrow){color:#c2bdaf;font-size:13px;line-height:1.75}
+body.theatre-page .theatre-credits{font-size:11px;line-height:1.7}
+body.theatre-page .theatre-text-button,body.theatre-page #trailerLink{font-size:12px;color:var(--cinema-gold)}
+body.theatre-page .theatre-comments form{grid-template-columns:1fr auto;align-items:start}
+body.theatre-page .theatre-comments input,body.theatre-page .theatre-comments textarea{min-height:42px;padding:11px 13px;border:1px solid #ffffff20;border-radius:8px;background:#0b0b0e;color:#f4efe6;font-size:12px}
+body.theatre-page .theatre-comments textarea{grid-column:1/-1;min-height:92px;resize:vertical}
+body.theatre-page .theatre-comments form button{grid-column:1/-1}
+body.theatre-page .theatre-comment{border-color:#ffffff16;font-size:12px}
+body.theatre-page .theatre-sidebar{position:sticky;top:92px;overflow:hidden}
+body.theatre-page .theatre-sidebar-art{aspect-ratio:3/4;max-height:390px;background:#09090c}
+body.theatre-page .theatre-sidebar-art img{object-fit:cover}
+body.theatre-page .theatre-sidebar-content{padding:17px}
+body.theatre-page .theatre-sidebar-content h2{margin:7px 0 5px;color:#f2ede4;font-size:19px;line-height:1.25}
+body.theatre-page .theatre-sidebar-meta,body.theatre-page .theatre-sidebar-description,body.theatre-page .theatre-sidebar-cast{color:#aaa69e;font-size:11px;line-height:1.7}
+body.theatre-page .theatre-sidebar-description{margin:12px 0}
+body.theatre-page .theatre-sidebar-facts div{padding:8px 0;border-color:#ffffff16;font-size:11px}
+body.theatre-page .theatre-sidebar-actions{display:grid;gap:10px;padding-top:12px;border-top:1px solid #ffffff16;font-size:11px}
+body.theatre-page .theatre-sidebar-actions a{color:var(--cinema-gold)}
+body.theatre-page .theatre-related-section{width:100%;max-width:1540px;margin:38px auto 0;padding:0 clamp(16px,3vw,42px)}
+body.theatre-page .theatre-related-section::before{top:-20px;left:clamp(16px,3vw,42px);right:clamp(16px,3vw,42px)}
+body.theatre-page .theatre-related-grid{grid-template-columns:repeat(6,minmax(0,1fr));gap:12px}
+body.theatre-page .theatre-related-card{padding:5px;border-radius:10px;border-color:#ffffff18;background:#101014}
+body.theatre-page .theatre-related-card:hover{border-color:#e2bd6d96;transform:translateY(-3px)}
+body.theatre-page .theatre-related-card img,body.theatre-page .theatre-related-card .theatre-related-placeholder{border-radius:7px}
+body.theatre-page .theatre-related-card span{padding:8px 5px 5px;color:#e9e3d8;font-size:11px;line-height:1.35}
+body.theatre-page .theatre-expanded .theatre-media{width:min(100%,calc((100vh - 90px)*16/9));height:auto}
+@media(max-width:1120px){body.theatre-page .theatre-layout{grid-template-columns:minmax(0,1fr) 270px;gap:18px}body.theatre-page .theatre-related-grid{grid-template-columns:repeat(5,minmax(0,1fr))}}
+@media(max-width:900px){body.theatre-page .theatre-layout{grid-template-columns:minmax(0,1fr)}body.theatre-page .theatre-sidebar{position:relative;top:auto;display:grid;grid-template-columns:minmax(150px,220px) minmax(0,1fr)}body.theatre-page .theatre-sidebar-art{display:block;max-height:none;min-height:100%;aspect-ratio:3/4}body.theatre-page .theatre-related-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:640px){body.theatre-page .theatre-shell{padding:14px 12px 34px}body.theatre-page .theatre-breadcrumb{margin-bottom:12px;padding-bottom:11px;font-size:9px}body.theatre-page .theatre-screen{border-radius:10px}body.theatre-page .theatre-screen-top,body.theatre-page .theatre-screen-footer{min-height:34px;padding:7px 9px;font-size:8px;letter-spacing:.1em}body.theatre-page .theatre-screen-top button{padding:5px 8px;font-size:10px}body.theatre-page .theatre-title-row{margin:17px 1px 10px;gap:9px}body.theatre-page .theatre-title-row h1{font-size:24px}body.theatre-page .theatre-meta{font-size:10px}body.theatre-page .theatre-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}body.theatre-page .theatre-button{min-height:39px;padding-inline:10px;font-size:11px}body.theatre-page .theatre-main-column>section:not([hidden])~section:not([hidden]){margin-top:25px}body.theatre-page .theatre-parts-section,body.theatre-page .theatre-info-panel,body.theatre-page .theatre-comments{padding:15px}body.theatre-page .theatre-section-heading h2,body.theatre-page .theatre-info-panel h2{font-size:17px}body.theatre-page .theatre-episode-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}body.theatre-page .theatre-sidebar{grid-template-columns:104px minmax(0,1fr)}body.theatre-page .theatre-sidebar-content{padding:12px}body.theatre-page .theatre-sidebar-content h2{font-size:15px}body.theatre-page .theatre-sidebar-description{font-size:10px}body.theatre-page .theatre-sidebar-art{min-height:0;aspect-ratio:3/4}body.theatre-page .theatre-related-section{margin-top:30px;padding-inline:12px}body.theatre-page .theatre-related-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}body.theatre-page .theatre-related-card span{font-size:10px}body.theatre-page .theatre-comments form{grid-template-columns:1fr}body.theatre-page .theatre-comments form>*{grid-column:1}}
+@media(max-width:380px){body.theatre-page .theatre-title-row{flex-direction:column}body.theatre-page .theatre-related-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){body.theatre-page .theatre-button,body.theatre-page .theatre-episode-card,body.theatre-page .theatre-related-card{transition:none}}
