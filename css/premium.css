@@ -229,3 +229,58 @@ body.pro-search-open{overflow:hidden}
   .theatre-page .theatre-main-column,.theatre-page .theatre-screen{width:100%;min-width:0}
   .theatre-page .theatre-media{aspect-ratio:auto;min-height:320px}
 }
+
+/* Homepage catalogue rhythm: refined separators between content shelves.
+   Uses the existing dark-and-gold premium palette; no new competing colors. */
+body:has(.if-hero) main .cineva-section{
+  position:relative;
+  isolation:isolate;
+}
+body:has(.if-hero) main .cineva-section:not(:first-child)::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:var(--gutter);
+  right:var(--gutter);
+  height:1px;
+  pointer-events:none;
+  background:linear-gradient(90deg,
+    transparent 0%,
+    rgba(226,189,109,.08) 10%,
+    rgba(226,189,109,.34) 50%,
+    rgba(226,189,109,.08) 90%,
+    transparent 100%);
+}
+body:has(.if-hero) main .cineva-section{
+  padding-top:clamp(27px,3vw,40px);
+  padding-bottom:clamp(20px,2.4vw,30px);
+}
+body:has(.if-hero) main .cineva-section .row-heading{
+  margin-bottom:20px;
+}
+body:has(.if-hero) main .cineva-section .row-heading h2{
+  position:relative;
+}
+body:has(.if-hero) main .cineva-section .row-heading h2::after{
+  content:"";
+  display:block;
+  width:clamp(28px,3vw,42px);
+  height:2px;
+  margin-top:9px;
+  border-radius:2px;
+  background:linear-gradient(90deg,var(--gold),rgba(226,189,109,.12));
+  box-shadow:0 0 10px rgba(226,189,109,.12);
+}
+@media(max-width:720px){
+  body:has(.if-hero) main .cineva-section{
+    padding-top:23px;
+    padding-bottom:18px;
+  }
+  body:has(.if-hero) main .cineva-section:not(:first-child)::before{
+    left:var(--gutter);
+    right:var(--gutter);
+    background:linear-gradient(90deg,transparent,rgba(226,189,109,.28),transparent);
+  }
+  body:has(.if-hero) main .cineva-section .row-heading{margin-bottom:15px}
+}
+
