@@ -144,7 +144,7 @@ input,select,textarea{border-radius:12px}
   opacity:0!important;visibility:hidden!important;pointer-events:none!important;
   transform:translateY(8px)!important;
 }
-@media(max-width:600px){
+@media(max-width:720px){
   .contact-float{right:13px!important;bottom:calc(82px + env(safe-area-inset-bottom))!important}
   .contact-float__trigger{width:42px!important;height:42px!important}
   .contact-float__trigger svg{width:23px!important;height:23px!important}
