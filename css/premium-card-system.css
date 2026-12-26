@@ -184,3 +184,127 @@
 .poster-row .poster-year-badge{background:rgba(5,10,17,.82)!important;color:#e4d2ac!important}
 .poster-row .favorite-toggle{width:28px!important;height:28px!important;box-shadow:0 3px 10px rgba(0,0,0,.32)!important}
 @media(max-width:700px){.poster-row{grid-auto-columns:clamp(142px,39vw,178px)!important;gap:10px!important}.poster-row .poster-card-overlay{padding:34px 8px 9px!important}.poster-row .poster-card-overlay h3{font-size:11px!important}}
+
+
+/* INDUNDIFILMS premium card finish — unified compact cinema treatment */
+:root{
+  --if-card-ink:#070a0f;
+  --if-card-panel:#0d131c;
+  --if-card-line:rgba(198,169,112,.24);
+  --if-card-gold:#c8ad78;
+}
+.poster-row>.poster-card,
+.catalog-grid>.poster-card,
+.catalog-grid>.catalog-card,
+.member-card,
+.watch-recommendation-card{
+  position:relative!important;
+  isolation:isolate!important;
+  overflow:hidden!important;
+  border:1px solid rgba(190,202,216,.15)!important;
+  border-radius:13px!important;
+  background:linear-gradient(155deg,#121a25 0%,#080d14 78%)!important;
+  box-shadow:0 8px 22px rgba(0,0,0,.28),inset 0 1px 0 rgba(255,255,255,.035)!important;
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease!important;
+}
+.poster-row>.poster-card:before,
+.catalog-grid>.poster-card:before,
+.catalog-grid>.catalog-card:before,
+.member-card:before,
+.watch-recommendation-card:before{
+  content:"";position:absolute;z-index:5;inset:0 18% auto;height:1px;
+  background:linear-gradient(90deg,transparent,rgba(213,184,127,.58),transparent);
+  opacity:.72;pointer-events:none;
+}
+@media(hover:hover){
+  .poster-row>.poster-card:hover,
+  .catalog-grid>.poster-card:hover,
+  .catalog-grid>.catalog-card:hover,
+  .member-card:hover,
+  .watch-recommendation-card:hover{
+    transform:translateY(-4px)!important;
+    border-color:rgba(207,177,119,.48)!important;
+    box-shadow:0 16px 34px rgba(0,0,0,.42),0 0 0 1px rgba(207,177,119,.07)!important;
+  }
+}
+.poster-row .poster-image,
+.catalog-grid .poster-image,
+.member-poster{
+  background:linear-gradient(145deg,#1b2634,#080d14)!important;
+  overflow:hidden!important;
+}
+.poster-row .poster-image>img,
+.catalog-grid .poster-image>img,
+.member-poster>img{
+  filter:saturate(.94) contrast(1.025)!important;
+  transition:transform .45s cubic-bezier(.2,.7,.2,1),filter .35s ease!important;
+}
+@media(hover:hover){
+  .poster-row>.poster-card:hover .poster-image>img,
+  .catalog-grid>.poster-card:hover .poster-image>img,
+  .member-card:hover .member-poster>img{
+    transform:scale(1.055)!important;filter:saturate(1.08) contrast(1.04)!important;
+  }
+}
+.poster-row .poster-image:after,
+.catalog-grid>.poster-card .poster-image:after{
+  background:linear-gradient(180deg,rgba(4,8,13,0) 34%,rgba(4,8,13,.18) 54%,rgba(4,8,13,.94) 100%)!important;
+}
+.poster-row .poster-card-overlay,
+.catalog-grid>.poster-card .poster-card-overlay{
+  padding:46px 11px 12px!important;
+  gap:7px!important;
+  background:linear-gradient(180deg,transparent 0%,rgba(5,9,15,.12) 22%,rgba(5,9,15,.88) 100%)!important;
+}
+.poster-row .poster-card-overlay h3,
+.catalog-grid>.poster-card .poster-card-overlay h3{
+  color:#f5f2eb!important;
+  font-family:Georgia,serif!important;
+  font-size:clamp(12px,.98vw,14px)!important;
+  font-weight:700!important;
+  line-height:1.28!important;
+  letter-spacing:0!important;
+  text-shadow:0 2px 9px rgba(0,0,0,.9)!important;
+}
+.poster-row .poster-translator,
+.catalog-grid>.poster-card .poster-translator{
+  color:#c4cbd4!important;
+  font-size:10px!important;
+  font-weight:500!important;
+  letter-spacing:.01em!important;
+}
+.poster-row .poster-label,
+.catalog-grid>.poster-card .poster-label{
+  border:1px solid rgba(207,177,119,.35)!important;
+  background:rgba(9,15,23,.86)!important;
+  color:#ead9b6!important;
+  box-shadow:0 3px 12px rgba(0,0,0,.22)!important;
+  backdrop-filter:blur(10px)!important;
+}
+.poster-row .poster-year-badge{
+  border-color:rgba(207,177,119,.25)!important;
+  color:#e2d1ad!important;
+}
+.poster-row .favorite-toggle,
+.catalog-grid>.poster-card .favorite-toggle{
+  width:29px!important;height:29px!important;
+  border:1px solid rgba(235,226,208,.25)!important;
+  background:rgba(5,9,15,.78)!important;
+  color:#f2eee6!important;
+  backdrop-filter:blur(9px)!important;
+}
+.poster-row .favorite-toggle.is-saved,
+.catalog-grid>.poster-card .favorite-toggle.is-saved{
+  border-color:rgba(213,103,125,.72)!important;
+  background:rgba(123,35,55,.94)!important;color:#fff!important;
+}
+@media(max-width:700px){
+  .poster-row>.poster-card,.catalog-grid>.poster-card,.catalog-grid>.catalog-card{border-radius:11px!important}
+  .poster-row .poster-card-overlay,.catalog-grid>.poster-card .poster-card-overlay{padding:36px 8px 9px!important;gap:5px!important}
+  .poster-row .poster-card-overlay h3,.catalog-grid>.poster-card .poster-card-overlay h3{font-size:11px!important}
+  .poster-row .poster-translator,.catalog-grid>.poster-card .poster-translator{font-size:9px!important}
+}
+@media(prefers-reduced-motion:reduce){
+  .poster-row>.poster-card,.catalog-grid>.poster-card,.catalog-grid>.catalog-card,
+  .poster-row .poster-image>img,.catalog-grid .poster-image>img{transition:none!important}
+}
