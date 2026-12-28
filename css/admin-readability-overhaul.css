@@ -1,0 +1,73 @@
+/* INDUNDIFILMS Admin Studio — readability and workspace layout refinement */
+.admin-page #pageTitle{display:none!important}
+.admin-page .topbar{min-height:66px!important}
+.admin-page .workspace{width:100%!important;max-width:none!important;padding:26px clamp(20px,2.4vw,40px) 42px!important}
+.admin-page .view-heading{margin-bottom:22px!important}
+.admin-page .view-heading h2,.admin-page .episode-dashboard-heading h2{font-size:28px!important;line-height:1.18!important;letter-spacing:-.025em!important}
+.admin-page .view-heading p:not(.eyebrow),.admin-page .welcome-row p:not(.eyebrow){font-size:13px!important;line-height:1.55!important}
+.admin-page .view-heading .eyebrow,.admin-page .welcome-row .eyebrow{font-size:10px!important;letter-spacing:.15em!important}
+.admin-page .toolbar{gap:10px!important;margin-bottom:16px!important;padding:10px!important;border:1px solid var(--studio-line)!important;border-radius:12px!important;background:rgba(13,18,32,.72)!important}
+.admin-page .search-box{min-height:46px!important}
+.admin-page .search-box input,.admin-page .toolbar select{font-size:12px!important}
+.admin-page .toolbar select{min-height:46px!important;min-width:145px!important}
+.admin-page .toolbar .secondary-button{min-height:46px!important;font-size:12px!important}
+.admin-page .table-panel{border-radius:14px!important}
+.admin-page .table-scroll{max-height:none!important;overflow-x:auto!important;overflow-y:visible!important;scrollbar-width:thin!important}
+.admin-page .table-panel table{min-width:900px!important}
+.admin-page .table-panel th{padding:14px 13px!important;font-size:10px!important;letter-spacing:.09em!important}
+.admin-page .table-panel td{padding:14px 13px!important;font-size:12px!important;line-height:1.45!important}
+.admin-page #contentTable .table-title{gap:12px!important;min-width:190px!important}
+.admin-page #contentTable .table-title img,.admin-page #contentTable .table-title .poster-thumb{width:40px!important;height:54px!important;flex:0 0 40px!important;border-radius:7px!important}
+.admin-page #contentTable .table-title b{max-width:270px!important;font-size:13px!important;line-height:1.35!important}
+.admin-page #contentTable .status-pill{padding:6px 9px!important;font-size:10px!important}
+.admin-page #contentTable .row-actions{gap:7px!important}
+.admin-page #contentTable .row-actions button{width:34px!important;height:34px!important;min-width:34px!important}
+.admin-page #contentTable .row-actions svg{width:15px!important;height:15px!important}
+.admin-page #contentTable .lock-price-button{padding:7px 9px!important;font-size:10px!important}
+.admin-page #contentTable .series-library-shell>td{padding:13px 10px 17px!important}
+.admin-page #contentTable .series-library-card{border-radius:13px!important}
+.admin-page #contentTable .series-library-head{padding:17px 18px!important;gap:18px!important}
+.admin-page #contentTable .series-library-identity .poster-thumb{width:62px!important;height:80px!important;flex-basis:62px!important}
+.admin-page #contentTable .series-library-kicker{font-size:10px!important}
+.admin-page #contentTable .series-library-identity h3{font-size:18px!important;line-height:1.3!important}
+.admin-page #contentTable .series-library-identity p{font-size:12px!important;line-height:1.5!important}
+.admin-page #contentTable .series-episode-heading{padding:14px 17px 10px!important;font-size:13px!important}
+.admin-page #contentTable .series-episode-heading b{font-size:14px!important}
+.admin-page #contentTable .series-episode-heading span{font-size:11px!important}
+.admin-page #contentTable .series-episode-table{overflow-x:auto!important;overflow-y:visible!important;padding:0 12px 12px!important}
+.admin-page #contentTable .series-episode-table table{width:100%!important;min-width:850px!important}
+.admin-page #contentTable .series-episode-table th{padding:12px 10px!important;font-size:10px!important}
+.admin-page #contentTable .series-episode-table td{padding:12px 10px!important;font-size:12px!important;line-height:1.4!important}
+.admin-page #contentTable .series-episode-table .table-title b{font-size:12px!important}
+.admin-page #contentTable .series-episode-table .poster-thumb{width:40px!important;height:50px!important}
+.admin-page #contentTable .series-episode-table .status-pill{font-size:10px!important}
+.admin-page #contentTable .series-episode-table .row-actions button{width:32px!important;height:32px!important;min-width:32px!important}
+.admin-page .table-foot{padding:13px 16px!important;font-size:11px!important}
+.admin-page .panel-heading h3{font-size:16px!important}
+.admin-page .panel-heading p{font-size:12px!important;line-height:1.5!important}
+.admin-page .form-grid>label,.admin-page .inline-form label{font-size:12px!important}
+.admin-page .form-grid :is(input,select,textarea),.admin-page .inline-form input{font-size:12px!important;min-height:44px!important}
+.admin-page .tile-card b{font-size:13px!important}
+.admin-page .tile-card small{font-size:11px!important;line-height:1.45!important}
+.admin-page .episode-dashboard-table td{font-size:12px!important}
+.admin-page .episode-dashboard-table th{font-size:10px!important}
+@media(max-width:1050px){
+ .admin-page .workspace{padding:22px 18px 34px!important}
+ .admin-page .toolbar{flex-wrap:wrap!important}
+ .admin-page .search-box{flex-basis:100%!important}
+ .admin-page .toolbar select{flex:1 1 150px!important}
+}
+@media(max-width:700px){
+ .admin-page .workspace{padding:18px 12px 28px!important}
+ .admin-page .view-heading{align-items:flex-start!important}
+ .admin-page .view-heading h2{font-size:24px!important}
+ .admin-page .topbar{min-height:58px!important;padding:10px 12px!important}
+ .admin-page .topbar-actions{gap:6px!important}
+ .admin-page .topbar-actions .website-button{min-height:34px!important;padding:7px 9px!important;font-size:10px!important}
+ .admin-page .table-panel table{min-width:850px!important}
+ .admin-page #contentTable .series-library-head{align-items:flex-start!important;flex-direction:column!important}
+ .admin-page #contentTable .series-library-actions{width:100%!important}
+ .admin-page #contentTable .series-library-actions .row-actions{justify-content:flex-start!important}
+ .admin-page #contentTable .series-library-identity h3{font-size:16px!important}
+}
+@media(prefers-reduced-motion:reduce){.admin-page *,.admin-page *:before,.admin-page *:after{scroll-behavior:auto!important}}
