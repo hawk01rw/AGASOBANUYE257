@@ -16,3 +16,85 @@
 @keyframes if-loader-progress{0%{background-position:100% 0;opacity:.45}50%{opacity:1}100%{background-position:-100% 0;opacity:.45}}
 @keyframes site-loader-failsafe{to{opacity:0;visibility:hidden;pointer-events:none}}
 @media(prefers-reduced-motion:reduce){#siteLoader{transition:none}.site-loader-inner:before,.site-loader-inner:after,.indundi-loader-logo,.site-loader-caption:after{animation:none}}
+
+
+/* INDUNDIFILMS Signature Loader — midnight, mint and violet. */
+#siteLoader{
+  isolation:isolate;
+  background:
+    radial-gradient(ellipse at 50% 42%,rgba(19,197,176,.13),transparent 32%),
+    radial-gradient(ellipse at 50% 54%,rgba(112,64,255,.11),transparent 48%),
+    radial-gradient(ellipse at 50% 100%,rgba(19,197,176,.055),transparent 45%),
+    #050711;
+}
+#siteLoader:before{
+  width:min(78vw,440px);height:min(78vw,440px);
+  border-color:rgba(167,247,232,.055);
+  box-shadow:0 0 90px rgba(83,107,255,.045),inset 0 0 70px rgba(19,197,176,.025);
+}
+#siteLoader:after{
+  width:min(58vw,330px);height:min(58vw,330px);
+  border-color:rgba(112,64,255,.09);
+}
+.site-loader-inner{
+  gap:13px;min-width:250px;padding:26px 34px 30px;
+  border:1px solid rgba(167,247,232,.09);
+  border-radius:28px;
+  background:linear-gradient(145deg,rgba(15,22,39,.68),rgba(5,7,17,.36));
+  box-shadow:0 24px 90px rgba(0,0,0,.32),inset 0 1px 0 rgba(255,255,255,.045);
+  backdrop-filter:blur(16px);
+}
+.site-loader-inner:before{
+  top:19px;left:50%;width:112px;height:112px;
+  border:2px solid rgba(167,247,232,.09);
+  border-top-color:#A7F7E8;
+  border-right-color:#58E2CF;
+  border-bottom-color:#536BFF;
+  border-left-color:rgba(145,60,255,.55);
+  box-shadow:0 0 24px rgba(19,197,176,.13),0 0 34px rgba(112,64,255,.09);
+  animation:if-loader-spin 1.35s cubic-bezier(.55,.1,.35,.9) infinite;
+}
+.site-loader-inner:after{
+  top:29px;left:50%;width:92px;height:92px;
+  border:1px dashed rgba(167,247,232,.23);
+  box-shadow:inset 0 0 20px rgba(83,107,255,.06);
+  animation:if-loader-counterspin 11s linear infinite;
+}
+.indundi-loader-logo{
+  width:66px;height:66px;margin:42px 0 2px;
+  padding:3px;border:1px solid rgba(167,247,232,.18);
+  background:rgba(5,7,17,.92);
+  box-shadow:0 0 22px rgba(19,197,176,.13),0 0 30px rgba(112,64,255,.1);
+  animation:if-loader-breathe 2.8s ease-in-out infinite;
+}
+.site-loader-title{
+  margin-top:2px;
+  font:700 13px/1.25 Georgia,serif;
+  letter-spacing:.28em;color:#F3FBFA;
+  text-shadow:0 0 18px rgba(167,247,232,.12);
+}
+.site-loader-caption{
+  font:600 9px/1.5 Arial,sans-serif;
+  letter-spacing:.22em;color:rgba(207,222,239,.68);
+}
+.site-loader-caption:after{
+  width:104px;height:2px;margin:13px auto 0;
+  background:linear-gradient(90deg,transparent,#A7F7E8 25%,#58E2CF 48%,#536BFF 72%,#913CFF 88%,transparent);
+  background-size:200% 100%;
+  box-shadow:0 0 12px rgba(88,226,207,.24);
+  animation:if-loader-progress 1.9s ease-in-out infinite;
+}
+@keyframes if-loader-breathe{
+  0%,100%{transform:scale(1);box-shadow:0 0 18px rgba(19,197,176,.12),0 0 24px rgba(112,64,255,.08)}
+  50%{transform:scale(.96);box-shadow:0 0 25px rgba(19,197,176,.22),0 0 34px rgba(112,64,255,.16)}
+}
+@media(max-width:480px){
+  .site-loader-inner{min-width:224px;padding:22px 26px 25px;border-radius:24px}
+  .site-loader-inner:before{width:104px;height:104px}
+  .site-loader-inner:after{width:84px;height:84px}
+  .indundi-loader-logo{width:62px;height:62px;margin-top:40px}
+}
+@media(prefers-reduced-motion:reduce){
+  #siteLoader{animation:none;transition:none}
+  .site-loader-inner:before,.site-loader-inner:after,.indundi-loader-logo,.site-loader-caption:after{animation:none!important}
+}
