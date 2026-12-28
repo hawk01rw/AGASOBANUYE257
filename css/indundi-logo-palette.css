@@ -85,3 +85,40 @@ body.theatre-page .theatre-part-card.is-active,body.theatre-page .theatre-episod
 body.theatre-page .theatre-episode-card:hover,body.theatre-page .theatre-related-card:hover{border-color:var(--if-violet)!important}
 body.theatre-page .theatre-main-column>section:not([hidden])~section:not([hidden])::before,body.theatre-page .theatre-related-section::before{background:linear-gradient(90deg,transparent,rgba(112,64,255,.38),transparent)!important}
 @media(prefers-reduced-motion:reduce){:where(button,a,.poster-card,.catalogue-item,.theatre-related-card,.theatre-episode-card){transition:none!important}}
+
+/* Final palette normalization: this is the single active colour authority.
+   Legacy component tokens named "gold" are remapped to the logo's mint; VIP/prices use violet.
+   Layout, sizing, typography and feature behavior are intentionally untouched. */
+:root{
+ --gold:var(--if-mint);--gold-2:var(--if-mint-strong);--on-gold:#041411;
+ --cinema-gold:var(--if-mint);--cinema-line:var(--if-border);
+ --if-gold:var(--if-violet);--if-accent:var(--if-mint);--if-accent-2:var(--if-violet);
+ --if-bg:#050711;--if-bg-deep:#03040A;--if-surface:#101321;--if-surface-2:#171A2B;
+}
+html,body{background-color:var(--if-bg)!important}
+body{background-image:radial-gradient(ellipse at 12% -12%,rgba(88,226,207,.12),transparent 36%),radial-gradient(ellipse at 92% 8%,rgba(112,64,255,.10),transparent 30%),linear-gradient(180deg,#0C1119 0%,var(--if-bg) 56%,var(--if-bg-deep) 100%)!important}
+:where(.premium-button,.member-watch,.member-auth-submit,.comment-submit,.episode-watch,.admin-button.primary,.admin-button.save-button,.theatre-button.primary,.if-hero-watch,.if-welcome-primary,.newsletter button,.account-primary){
+ background:linear-gradient(115deg,var(--if-mint-light),var(--if-mint) 55%,var(--if-mint-strong))!important;
+ color:#041411!important;border-color:rgba(167,247,232,.48)!important;
+}
+:where(.vip-cta,.vip-nav-link,.vip-price,.vip-amount,.price-amount,.membership-price,.purchase-price,.price-tag){
+ color:#C9BCFF!important;border-color:rgba(112,64,255,.36)!important;
+}
+:where(.vip-cta,.vip-page-content .premium-button,.vip-page-card .premium-button){
+ background:linear-gradient(115deg,#913CFF,#7040FF 60%,#536BFF)!important;color:#fff!important;
+ border-color:rgba(166,139,255,.42)!important;box-shadow:0 8px 22px rgba(112,64,255,.2)!important;
+}
+:where(.vip-nav-link){background:rgba(112,64,255,.09)!important}
+:where(.vip-price,.vip-amount,.price-amount,.membership-price,.purchase-price,.price-tag){color:#BBA8FF!important}
+:where(.if-hero-kicker,.if-kicker,.member-kicker,.account-eyebrow,.theatre-eyebrow,.feature-eyebrow,.section-kicker){color:var(--if-violet-light)!important}
+:where(.poster-translator,.poster-meta span:last-child,.row-heading>a,.member-home-link,.site-search-result>b){color:var(--if-mint)!important}
+:where(.theatre-screen-top i,.theatre-error>svg,.theatre-lock>svg,.theatre-spinner){--gold:var(--if-mint);color:var(--if-mint)!important;border-top-color:var(--if-mint)!important}
+body.theatre-page{--cinema-gold:var(--if-mint)!important;--cinema-line:var(--if-border)!important;--gold:var(--if-mint)!important;--gold-2:var(--if-mint-strong)!important}
+body.theatre-page :where(.theatre-breadcrumb a:hover,.theatre-screen-top button:hover,.theatre-eyebrow,.theatre-rating,.theatre-sidebar-rating,.theatre-part-card button[data-download-part],.theatre-text-button,#trailerLink,.theatre-sidebar-actions a){color:var(--if-mint)!important}
+body.theatre-page :where(.theatre-screen,.theatre-rating,.theatre-sidebar-rating,.theatre-button.secondary:hover,.theatre-part-card.is-active,.theatre-episode-card.is-active){border-color:var(--if-border)!important}
+body.theatre-page .theatre-button.primary{background:linear-gradient(115deg,var(--if-mint-light),var(--if-mint),var(--if-mint-strong))!important;color:#041411!important}
+body.theatre-page :where(.theatre-part-card.is-active,.theatre-episode-card.is-active){background:rgba(88,226,207,.08)!important}
+body.theatre-page :where(.theatre-episode-card:hover,.theatre-related-card:hover){border-color:var(--if-violet)!important}
+body.theatre-page :where(.theatre-main-column>section:not([hidden])~section:not([hidden])::before,.theatre-related-section::before){background:linear-gradient(90deg,transparent,rgba(112,64,255,.38),transparent)!important}
+.admin-page{--admin-blue:var(--if-mint-strong)!important;--admin-blue-bright:var(--if-mint)!important;--admin-gold:var(--if-violet)!important}
+:where(.section-divider,.row-divider,.section-separator,.theatre-divider){background:linear-gradient(90deg,transparent,rgba(88,226,207,.34),rgba(112,64,255,.34),transparent)!important;border-color:var(--if-border)!important}
