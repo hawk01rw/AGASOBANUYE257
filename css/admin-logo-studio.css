@@ -1,0 +1,54 @@
+/* INDUNDIFILMS Admin Studio — official logo palette finish */
+.admin-page{
+  --studio-bg:#050711;--studio-panel:#0d1220;--studio-raised:#12192a;
+  --studio-line:rgba(151,164,205,.14);--studio-text:#f2f5ff;--studio-muted:#9ba7bd;
+  --studio-mint:#58e2cf;--studio-mint-bright:#a7f7e8;--studio-violet:#7040ff;
+  background:
+    radial-gradient(ellipse at 12% -10%,rgba(19,197,176,.12),transparent 34rem),
+    radial-gradient(ellipse at 92% 12%,rgba(112,64,255,.13),transparent 34rem),
+    var(--studio-bg)!important;
+  color:var(--studio-text)!important;
+  font-family:Georgia,"Times New Roman",serif!important;
+}
+.admin-page :is(h1,h2,h3,h4,p,label,small,strong,button,input,select,textarea,a,th,td,time){font-family:Georgia,"Times New Roman",serif!important}
+.admin-page .sidebar{background:rgba(5,7,17,.97)!important;border-right-color:var(--studio-line)!important}
+.admin-page .brand-lockup img{border-color:rgba(88,226,207,.3)!important;box-shadow:0 0 22px rgba(19,197,176,.09)!important}
+.admin-page .brand-lockup small,.admin-page .topbar .eyebrow,.admin-page .eyebrow{color:var(--studio-mint)!important}
+.admin-page .nav-item.active{border-color:rgba(88,226,207,.2)!important;background:linear-gradient(100deg,rgba(19,197,176,.13),rgba(112,64,255,.09))!important;box-shadow:inset 3px 0 var(--studio-mint)!important}
+.admin-page .nav-item.active svg{color:var(--studio-mint-bright)!important}
+.admin-page .sidebar-quick-icon{background:rgba(19,197,176,.12)!important;color:var(--studio-mint-bright)!important}
+.admin-page .sidebar-quick-icon.violet-bg{background:rgba(112,64,255,.16)!important;color:#b7a3ff!important}
+.admin-page .sidebar-quick-icon.blue-bg{background:rgba(83,107,255,.15)!important;color:#a9b5ff!important}
+.admin-page .avatar{background:linear-gradient(135deg,#58e2cf,#7040ff)!important;color:#071018!important}
+.admin-page .main-area{background:transparent!important}
+.admin-page .topbar{background:rgba(5,7,17,.9)!important;border-bottom-color:var(--studio-line)!important}
+.admin-page .online-state{border-color:rgba(88,226,207,.17)!important;background:rgba(19,197,176,.07)!important;color:#a9efdf!important}
+.admin-page .online-state i{background:var(--studio-mint)!important;box-shadow:0 0 10px rgba(88,226,207,.55)!important}
+.admin-page .website-button,.admin-page .secondary-button{background:#11182a!important;border-color:var(--studio-line)!important;color:#dce4f5!important}
+.admin-page .website-button:hover,.admin-page .secondary-button:hover{border-color:rgba(88,226,207,.35)!important;background:#172036!important}
+.admin-page .primary-button{background:linear-gradient(110deg,#13bda9,#7040ff)!important;color:#fff!important;box-shadow:0 7px 20px rgba(19,197,176,.12)!important}
+.admin-page .stat-card,.admin-page .panel{border-color:var(--studio-line)!important;background:linear-gradient(145deg,rgba(17,23,39,.97),rgba(9,13,25,.98))!important}
+.admin-page .stat-icon.mint{background:rgba(19,197,176,.13)!important;color:var(--studio-mint)!important}
+.admin-page .stat-icon.violet{background:rgba(112,64,255,.15)!important;color:#b5a2ff!important}
+.admin-page .stat-icon.blue{background:rgba(83,107,255,.14)!important;color:#aab5ff!important}
+.admin-page .stat-icon.amber{background:rgba(167,247,232,.1)!important;color:#a7f7e8!important}
+.admin-page :is(input,select,textarea){border-color:var(--studio-line)!important;background:#090e1b!important;color:#f2f5ff!important}
+.admin-page :is(input,select,textarea):focus{border-color:rgba(88,226,207,.65)!important;box-shadow:0 0 0 3px rgba(88,226,207,.1)!important}
+.admin-page .brain-overview-card{display:flex;align-items:center;gap:15px;margin:0 0 16px;padding:16px 18px;border:1px solid rgba(88,226,207,.16);border-radius:12px;background:linear-gradient(105deg,rgba(19,197,176,.07),rgba(112,64,255,.07)),#0d1220}
+.admin-page .brain-overview-mark{display:grid;place-items:center;width:42px;height:42px;flex:0 0 42px;border:1px solid rgba(88,226,207,.18);border-radius:11px;background:rgba(19,197,176,.1);color:var(--studio-mint)}
+.admin-page .brain-overview-mark svg{width:20px;height:20px}
+.admin-page .brain-overview-copy{min-width:0;flex:1}
+.admin-page .brain-overview-copy .eyebrow{margin:0 0 4px;font-size:8px}
+.admin-page .brain-overview-copy h3{margin:0;color:#f0f4ff;font-size:13px}
+.admin-page .brain-overview-copy p:last-child{margin:4px 0 0;color:var(--studio-muted);font-size:9px;line-height:1.5}
+.admin-page .brain-overview-link{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:0 11px;border:1px solid rgba(88,226,207,.2);border-radius:8px;background:rgba(19,197,176,.07);color:#a7f7e8;font-size:9px;font-weight:700;white-space:nowrap}
+.admin-page .brain-overview-link svg{width:13px;height:13px}
+.admin-page .workspace-footer{border-top-color:var(--studio-line)!important;color:#8390a8!important}
+.admin-page .logout-button{border-color:rgba(255,112,137,.2)!important;background:rgba(126,37,57,.1)!important}
+@media(max-width:700px){
+ .admin-page .brain-overview-card{align-items:flex-start;flex-wrap:wrap;padding:13px}
+ .admin-page .brain-overview-copy{flex-basis:calc(100% - 60px)}
+ .admin-page .brain-overview-link{margin-left:57px}
+ .admin-page .topbar-actions{gap:6px!important}
+}
+@media(prefers-reduced-motion:reduce){.admin-page .brain-overview-link{transition:none!important}}
