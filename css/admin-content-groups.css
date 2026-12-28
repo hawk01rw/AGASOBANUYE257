@@ -1,0 +1,42 @@
+/* INDUNDIFILMS Admin Studio — grouped series library and clear destructive actions */
+#contentTable .series-library-shell>td{padding:14px 12px;border-bottom:0;background:transparent}
+#contentTable .series-library-card{overflow:hidden;border:1px solid rgba(167,247,232,.19);border-radius:14px;background:linear-gradient(145deg,rgba(15,29,39,.98),rgba(8,14,24,.98));box-shadow:0 12px 30px rgba(0,0,0,.2)}
+#contentTable .series-library-head{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px;border-bottom:1px solid rgba(167,247,232,.13);background:radial-gradient(ellipse at 0 0,rgba(167,247,232,.08),transparent 52%)}
+#contentTable .series-library-identity{display:flex;align-items:center;gap:13px;min-width:0}
+#contentTable .series-library-identity .poster-thumb{width:54px;height:70px;flex:0 0 54px;border-radius:8px;object-fit:cover}
+#contentTable .series-library-identity>div{min-width:0}
+#contentTable .series-library-kicker{display:block;margin-bottom:5px;color:#A7F7E8;font-size:9px;font-weight:800;letter-spacing:.16em}
+#contentTable .series-library-identity h3{margin:0;color:#f1f7f8;font:700 16px/1.35 Georgia,serif}
+#contentTable .series-library-identity p{margin:6px 0 0;color:#9cabb9;font-size:11px}
+#contentTable .series-library-actions{flex:0 0 auto}
+#contentTable .series-library-actions .row-actions{justify-content:flex-end;flex-wrap:wrap}
+#contentTable .series-episode-heading{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 15px 8px;color:#dce8eb;font-size:11px}
+#contentTable .series-episode-heading b{display:flex;align-items:center;gap:8px;font-size:12px}
+#contentTable .series-episode-heading b svg{width:15px;height:15px;color:#A7F7E8}
+#contentTable .series-episode-heading span{color:#8c9dab;font-size:10px}
+#contentTable .series-episode-table{overflow-x:auto;padding:0 10px 10px}
+#contentTable .series-episode-table table{width:100%;min-width:780px;border-collapse:collapse}
+#contentTable .series-episode-table th{padding:9px 8px;color:#8ea0ae;font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;text-align:left;border-bottom:1px solid rgba(255,255,255,.09)}
+#contentTable .series-episode-table td{padding:9px 8px;color:#d9e2e8;font-size:11px;border-bottom:1px solid rgba(255,255,255,.055)}
+#contentTable .series-episode-table tbody tr:last-child td{border-bottom:0}
+#contentTable .series-episode-table tbody tr:hover td{background:rgba(167,247,232,.035)}
+#contentTable .series-episode-table .poster-thumb{width:38px;height:48px;border-radius:6px}
+#contentTable .series-episode-table .table-title{gap:8px}
+#contentTable .series-episode-table .table-title b{max-width:180px;line-height:1.4}
+#contentTable .series-episode-table .row-actions{gap:5px;flex-wrap:nowrap}
+#contentTable .series-episode-table .row-actions button{width:30px;height:30px;min-width:30px}
+#contentTable .series-episode-table .row-actions button.danger,
+#contentTable .series-library-actions .row-actions button.danger{border-color:rgba(255,95,115,.28);color:#ff7184}
+#contentTable .series-library-actions .episodes-action{border-color:rgba(167,247,232,.25);color:#A7F7E8}
+#contentTable .series-library-actions .row-actions button[data-toggle],
+#contentTable .series-episode-table .row-actions button[data-toggle]{border-color:rgba(83,107,255,.28);color:#aab7ff}
+#contentTable .series-episode-table .lock-price-button{display:block;margin-top:5px;padding:4px 6px;font-size:9px}
+#contentTable .series-episode-table .status-pill{font-size:9px;white-space:nowrap}
+#contentTable .series-episode-table .episode-library-row td:first-child{padding-left:10px}
+@media(max-width:760px){
+ #contentTable .series-library-head{align-items:flex-start;flex-direction:column}
+ #contentTable .series-library-actions{width:100%}
+ #contentTable .series-library-actions .row-actions{justify-content:flex-start}
+ #contentTable .series-library-identity h3{font-size:14px}
+ #contentTable .series-episode-table{padding:0 8px 8px}
+}
