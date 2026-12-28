@@ -191,3 +191,40 @@ body.theatre-page #episodesSection .theatre-episode-card.is-active::after{
 @media(prefers-reduced-motion:reduce){
   body.theatre-page #episodesSection .theatre-episode-card{transition:none}
 }
+
+
+/* Compact episode grid: more episodes visible without oversized tiles. */
+body.theatre-page #episodesSection .theatre-episode-grid{
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:10px;
+}
+body.theatre-page #episodesSection .theatre-episode-card img,
+body.theatre-page #episodesSection .theatre-episode-card .theatre-related-placeholder{
+  aspect-ratio:16/8;
+}
+body.theatre-page #episodesSection .theatre-episode-card span{
+  min-height:40px;
+  padding:8px 10px;
+  font-size:11px;
+  line-height:1.35;
+}
+body.theatre-page #episodesSection .theatre-episode-card:hover{
+  transform:translateY(-2px);
+}
+@media(max-width:900px){
+  body.theatre-page #episodesSection .theatre-episode-grid{
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:9px;
+  }
+}
+@media(max-width:640px){
+  body.theatre-page #episodesSection .theatre-episode-grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:8px;
+  }
+  body.theatre-page #episodesSection .theatre-episode-card span{
+    min-height:38px;
+    padding:8px;
+    font-size:10px;
+  }
+}
