@@ -49,8 +49,9 @@
   border:2px solid rgba(167,247,232,.09);
   border-top-color:#A7F7E8;
   border-right-color:#58E2CF;
-  border-bottom-color:#536BFF;
-  border-left-color:rgba(145,60,255,.55);
+  border-bottom-color:#13C5B0;
+  border-left-color:#7040FF;
+  outline:1px solid rgba(145,60,255,.14);
   box-shadow:0 0 24px rgba(19,197,176,.13),0 0 34px rgba(112,64,255,.09);
   animation:if-loader-spin 1.35s cubic-bezier(.55,.1,.35,.9) infinite;
 }
@@ -79,7 +80,7 @@
 }
 .site-loader-caption:after{
   width:104px;height:2px;margin:13px auto 0;
-  background:linear-gradient(90deg,transparent,#A7F7E8 25%,#58E2CF 48%,#536BFF 72%,#913CFF 88%,transparent);
+  background:linear-gradient(90deg,transparent,#A7F7E8 18%,#58E2CF 34%,#13C5B0 48%,#536BFF 62%,#7040FF 76%,#913CFF 88%,transparent);
   background-size:200% 100%;
   box-shadow:0 0 12px rgba(88,226,207,.24);
   animation:if-loader-progress 1.9s ease-in-out infinite;
