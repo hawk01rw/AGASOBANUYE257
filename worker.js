@@ -27,7 +27,7 @@ function applySecurityAndCacheHeaders(response, pathname, requestUrl) {
     "object-src 'none'",
     "frame-ancestors 'none'",
     "form-action 'self' https:",
-    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com",
+    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://unpkg.com https://static.cloudflareinsights.com",
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "img-src 'self' data: blob: https:",
     "font-src 'self' data: https://fonts.gstatic.com",

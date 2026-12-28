@@ -54,7 +54,7 @@
     }
   });
   window.addEventListener("resize", () => {
-    if (window.innerWidth > 849) setOpen(false);
+    if (window.innerWidth > 1180) setOpen(false);
   }, { passive: true });
 
   const current = location.pathname.split("/").pop() || "index.html";

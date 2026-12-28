@@ -24,11 +24,12 @@
 <link rel="stylesheet" href="css/member-pages.css?v=20261226-1">
 <link rel="stylesheet" href="css/contact-widget.css?v=20261226-1">
 <link rel="stylesheet" href="css/announcements.css?v=20261226-1">
-<link rel="stylesheet" href="css/premium.css?v=20261226-3">
+<link rel="stylesheet" href="css/premium.css?v=20261226-4">
 <script src="js/age-gate.js?v=20261226-3"></script>
 <link rel="manifest" href="/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/assets/icon-192.png">
 <script defer src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+<script defer src="js/i18n.js?v=20261226-4"></script>
 <script defer src="js/icons.js?v=20261226-3"></script>
 <meta property="og:image" content="https://agasobanuye257.hawk01rw-f2b.workers.dev/assets/social-card.jpg">
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
@@ -104,6 +105,17 @@
     <p class="vip-plan-note">Monthly VIP gives you 30 days for 5,000 BIF. Four weekly renewals would cost 8,000 BIF, so the monthly plan saves 3,000 BIF. When you contact us, include your registered account email and payment reference. An admin checks payment manually before activating your VIP.</p>
   </section>
 
+  <section class="vip-pay" aria-labelledby="vipPayTitle">
+    <div class="vip-section-heading"><p class="member-kicker">MOBILE MONEY</p><h2 id="vipPayTitle">Request or confirm your payment</h2><p>Ask for official payment instructions first. After paying, add your transaction reference.</p></div>
+    <form id="vipPayForm">
+      <label>Plan<select name="plan"><option>Monthly VIP - 5,000 BIF</option><option>Weekly VIP - 2,000 BIF</option></select></label>
+      <label>Payment method<select name="method"><option>Lumicash (Burundi)</option><option>EcoCash (Burundi)</option><option>MTN MoMo (Rwanda)</option><option>Airtel Money (Rwanda)</option></select></label>
+      <label>Your account email<input name="email" type="email" required autocomplete="email"></label>
+      <label>Transaction reference (after paying)<input name="reference" maxlength="60"></label>
+      <button type="submit" class="premium-button">Send on WhatsApp</button>
+      <small>Our team checks every payment before VIP is activated.</small>
+    </form>
+  </section>
   <section class="vip-how" aria-labelledby="vipHowTitle">
     <div class="vip-section-heading"><p class="member-kicker">QUICK & SIMPLE</p><h2 id="vipHowTitle">How to activate your VIP</h2><p>Membership activation is confirmed by our team.</p></div>
     <ol class="vip-steps">
@@ -169,5 +181,6 @@
 <script src="js/contact-widget.js?v=20261125-1" defer></script>
 
 <script defer src="js/member-auth.js?v=20261226-2"></script>
-<script defer src="js/header.js?v=20261226-2"></script>
+<script defer src="js/header.js?v=20261226-4"></script>
+<script defer src="js/vip-pay.js?v=20261226-4"></script>
 </body></html>

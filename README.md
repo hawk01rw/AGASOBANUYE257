@@ -7,6 +7,9 @@ Responsive movie-discovery website with a blue, metallic-gold and midnight-black
 
 - **Logo and artwork:** replace `assets/indundi-official-logo.svg` (keep the filename). `assets/social-card.jpg` is the image shown when a link is shared; `assets/icon-192.png` and `icon-512.png` are the phone app icons.
 - **Styles:** `css/premium.css` is the shared design for public pages; `css/watch.css` is the watch page. The header and footer markup is repeated in each public HTML file, so change them together.
+- **Languages:** `js/i18n.js` translates menus and buttons into Kinyarwanda and Kirundi.
+- **VIP payments:** `js/vip-pay.js` prepares a WhatsApp message; an admin still verifies each payment.
+- **Visitor statistics:** enable Cloudflare Web Analytics in the dashboard; the security policy allows its script.
 - **18+ check:** `js/age-gate.js` blurs adult posters and asks for confirmation. It runs in the browser and is not access control.
 - **Continue watching:** `js/watch-progress.js` stores positions on the viewer's device (direct video and HLS only).
 - **Link previews and sitemap:** `worker.js` fills in title details for `/theatre?id=...` and adds published titles to `/sitemap.xml`.
