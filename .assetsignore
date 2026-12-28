@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+.assetsignore
+README.md
+wrangler.jsonc
+worker.js
+supabase
+scripts
+supabase-config.example.js

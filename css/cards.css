@@ -1,0 +1,43 @@
+/* INDUNDIFILMS title cards and feature styles. Loaded last so it sits above the palette layer. */
+html body .poster-card{position:relative;display:flex;flex-direction:column;min-width:0;padding:0!important;overflow:hidden;cursor:pointer;border-radius:18px!important;border:1px solid transparent!important;background:linear-gradient(#0E1220,#0A0D18) padding-box,linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 45%,rgba(255,255,255,.08)) border-box!important;box-shadow:0 10px 26px rgba(0,0,0,.35)!important;transition:transform .35s,box-shadow .35s,background .35s!important}
+html body .poster-card:hover,html body .poster-card:focus-within{transform:translateY(-7px);background:linear-gradient(#10152A,#0B0E1B) padding-box,linear-gradient(150deg,#A7F7E8,#536BFF 55%,#913CFF) border-box!important;box-shadow:0 24px 48px rgba(0,0,0,.55),0 0 36px rgba(88,226,207,.16)!important}
+html body .poster-card .poster-image{position:relative;aspect-ratio:2/3;overflow:hidden;border:0!important;border-radius:17px 17px 0 0!important;background:#141a2b!important}
+.poster-card .poster-image>img,.poster-card .poster-placeholder{width:100%;height:100%;object-fit:cover;transition:transform .7s,filter .4s}
+.poster-card .poster-placeholder{display:grid;place-items:center;font-size:11px;letter-spacing:.2em;color:#8E9BB0}
+html body .poster-card:hover .poster-image>img{transform:scale(1.08);filter:brightness(.7) saturate(1.15)}
+.poster-card .poster-image::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.18) 50%,transparent 60%) 200% 0/250% 100% no-repeat,linear-gradient(transparent 62%,rgba(10,13,24,.92))}
+.poster-card:hover .poster-image::before{background-position:-100% 0,0 0;transition:background-position .9s}
+.poster-play{position:absolute;z-index:2;top:50%;left:50%;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#A7F7E8,#13C5B0);box-shadow:0 10px 30px rgba(19,197,176,.45);opacity:0;transform:translate(-50%,-50%) scale(.6);transition:.3s;pointer-events:none}
+.poster-play::after{content:"";position:absolute;top:18px;left:22px;border-style:solid;border-width:10px 0 10px 16px;border-color:transparent transparent transparent #041411}
+.poster-card:hover .poster-play,.poster-card:focus-within .poster-play{opacity:1;transform:translate(-50%,-50%) scale(1)}
+.poster-top-badges{position:absolute;z-index:2;top:10px;left:10px;right:50px;display:flex;flex-wrap:wrap;gap:5px}
+.poster-rating,.poster-access-badge,.new-episode-badge{position:static!important;font-size:10px;font-weight:700;line-height:1.5;padding:3px 9px;border-radius:99px}
+.poster-rating{color:#A7F7E8;background:rgba(4,6,14,.78);border:1px solid rgba(167,247,232,.35)}
+.poster-access-badge{color:#fff;background:linear-gradient(120deg,#7040FF,#913CFF)}
+.new-episode-badge{color:#041411;background:#A7F7E8}
+html body .poster-card .favorite-toggle{position:absolute;z-index:3;top:9px;right:9px;width:34px;height:34px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(4,6,14,.66);color:#fff;backdrop-filter:blur(6px)}
+html body .poster-card .favorite-toggle.is-saved{color:#041411;background:#58E2CF}
+.poster-card .favorite-toggle svg{display:none}
+html body .poster-card .poster-info{padding:11px 13px 13px!important;min-width:0;border:0!important;background:none!important}
+html body .poster-card .poster-info h3{margin:0;font-size:15px!important;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#F4F7FA}
+.poster-card .poster-meta{margin-top:3px;font-size:12px;color:#8E9BB0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.poster-card .poster-translator{display:flex;align-items:center;gap:6px;margin-top:8px;padding-top:8px;border-top:1px solid rgba(255,255,255,.08);font-size:11px;color:#A7F7E8;white-space:nowrap;overflow:hidden}
+.translator-mark{font-size:9px;font-weight:700;border:1px solid currentColor;border-radius:4px;padding:0 4px}
+.member-remove{margin-top:9px;width:100%;padding:8px;border-radius:99px;border:1px solid rgba(88,226,207,.3);background:none;font-size:12px}
+
+/* 18+ gate */
+html:not(.adult-ok) [data-adult] img{filter:blur(22px) brightness(.6)!important}
+html:not(.adult-ok) [data-adult] .poster-image::after{content:"18+";position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#A7F7E8;background:none;pointer-events:none}
+.age-gate{width:min(440px,92vw);padding:30px;text-align:center;color:#F4F7FA;background:#101321;border:1px solid #58E2CF;border-radius:22px}
+.age-gate::backdrop{background:rgba(0,0,0,.86);backdrop-filter:blur(10px)}
+.age-gate div{display:grid;gap:10px;margin-top:20px}
+.age-gate .premium-button{min-height:48px;border-radius:99px}
+.age-gate-no{padding:12px;border-radius:99px;border:1px solid rgba(255,255,255,.18);background:none;color:inherit}
+
+/* Continue watching */
+.watch-progress{position:absolute;z-index:2;left:10px;right:10px;bottom:8px;height:4px;border-radius:9px;background:rgba(255,255,255,.25);overflow:hidden}
+.watch-progress i{display:block;height:100%;background:linear-gradient(90deg,#58E2CF,#7040FF)}
+
+/* One arrow only on the back-to-top button */
+html body .back-top-premium{font-size:0!important}
+html body .back-top-premium svg{width:18px;height:18px}
