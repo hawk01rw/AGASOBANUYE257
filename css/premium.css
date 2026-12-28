@@ -284,3 +284,13 @@ body:has(.if-hero) main .cineva-section .row-heading h2::after{
   body:has(.if-hero) main .cineva-section .row-heading{margin-bottom:15px}
 }
 
+
+/* Language picker and VIP payment form */
+.lang-select{padding:6px 10px;border-radius:99px;font-size:12px}
+.vip-pay{max-width:640px;margin:0 auto}
+.vip-pay form{display:grid;gap:14px;padding:26px;border:1px solid var(--line);border-radius:22px;background:var(--panel)}
+.vip-pay label{display:grid;gap:6px;font-size:13px;color:var(--muted)}
+.vip-pay small{color:var(--muted);text-align:center}
+.vip-pay::before{content:"";display:block;height:1px;margin:30px 0;background:linear-gradient(90deg,transparent,rgba(226,189,109,.6),transparent)}
+/* Longer translated menu labels may wrap instead of widening the page */
+html:not([lang=en]) .premium-header .top-links{flex-wrap:wrap;justify-content:center;min-width:0}
