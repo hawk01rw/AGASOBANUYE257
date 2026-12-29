@@ -44,8 +44,11 @@ Adapted for INDUNDIFILMS public movie and series cards. */
   border: 1px solid rgba(167,247,232,.24);
   border-radius: inherit;
   background:
-    radial-gradient(circle at 50% 35%, rgba(88,226,207,.13), transparent 42%),
+    radial-gradient(ellipse at 32% 28%, rgba(88,226,207,.24) 0 10%, transparent 34%),
+    radial-gradient(ellipse at 74% 72%, rgba(139,120,245,.24) 0 12%, transparent 36%),
     linear-gradient(145deg, #111b2b, #080d17 72%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  animation: if-uiverse-floating 2600ms infinite linear;
   color: #a7f7e8;
   text-align: center;
   font: 800 12px/1.8 "Manrope", Arial, sans-serif;
@@ -115,6 +118,11 @@ Adapted for INDUNDIFILMS public movie and series cards. */
 .theatre-related-card > span {
   display: block;
   padding: 9px 6px 5px;
+}
+
+@keyframes if-uiverse-floating {
+  0%, 100% { background-position: 0 0, 0 0, 0 0; }
+  50% { background-position: 0 10px, 0 -10px, 0 0; }
 }
 
 @keyframes if-uiverse-rotation {
