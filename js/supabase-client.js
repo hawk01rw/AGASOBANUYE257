@@ -85,7 +85,7 @@
     async getContentPurchases(){
       if(!client)throw new Error("Supabase is not configured.");
       const session=await api.getSession();if(!session)throw new Error("Sign in to view your purchases.");
-      const {data,error}=await client.from("content_purchase_requests").select("id,content_id,content_title,price_amount,price_currency,payment_method,payment_reference,status,code_redeemed_at,admin_note,created_at,reviewed_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(100);
+      const {data,error}=await client.from("content_purchase_requests").select("id,content_id,content_title,price_amount,price_currency,payment_method,payment_reference,status,unlock_code,code_redeemed_at,admin_note,created_at,reviewed_at").eq("user_id",session.user.id).order("created_at",{ascending:false}).limit(100);
       if(error)throw error;return data||[];
     },
     async requestContentPurchase(content){
