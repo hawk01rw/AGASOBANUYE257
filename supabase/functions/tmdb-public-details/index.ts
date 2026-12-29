@@ -11,7 +11,7 @@ Deno.serve(async(req:Request)=>{
  try{
   const body=await req.json(),tmdbId=Number(body?.tmdb_id),contentType=body?.content_type==="series"?"series":body?.content_type==="movie"?"movie":"";
   if(!Number.isSafeInteger(tmdbId)||tmdbId<1||!contentType)return json({error:"A valid published title is required."},400);
-  const supabaseUrl=Deno.env.get("SUPABASE_URL"),anonKey=Deno.env.get("SUPABASE_ANON_KEY"),token=Deno.env.get("TMDB_API_READ_ACCESS_TOKEN");
+  const supabaseUrl=Deno.env.get("SUPABASE_URL"),anonKey=Deno.env.get("SUPABASE_ANON_KEY"),token=Deno.env.get("TMDB_API_READ_ACCESS_TOKEN")||Deno.env.get("TMDB_READ_ACCESS_TOKEN");
   if(!supabaseUrl||!anonKey||!token)throw new Error("TMDB details service is not configured.");
   const supabase=createClient(supabaseUrl,anonKey);
   const {data:published,error}=await supabase.from("movies").select("id").eq("published",true).eq("tmdb_id",tmdbId).eq("content_type",contentType).maybeSingle();

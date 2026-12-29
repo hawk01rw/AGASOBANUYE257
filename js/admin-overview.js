@@ -67,7 +67,7 @@
     ].filter(x => x.created_at).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   }
 
-  const marks = { purchase: "receipt", announcement: "megaphone", translator: "languages", category: "folders", "VIP membership": "crown", "rights record": "shield-check", "rights report": "shield-check" };
+  const marks = { purchase: "receipt", announcement: "megaphone", translator: "languages", category: "folders", "VIP membership": "crown", "rights record": "shield-check", "rights report": "shield-check", subtitle: "captions", "support request": "life-buoy" };
 
   async function activity(db, content) {
     const note = $("activityNote");
@@ -87,10 +87,17 @@
     icons();
   }
 
+  async function supportCount(db) {
+    const { error, count } = await db.from("support_requests").select("id", { count: "exact", head: true }).eq("status", "open");
+    $("supportNavCount").textContent = count || "";
+    $("supportNavCount").hidden = !!error || !count;
+  }
+
   async function refresh(db, content) {
     uploads(content);
     const report = (id, error) => { $(id).innerHTML = empty("Could not load: " + (error?.message || "please try again")); };
     await Promise.all([
+      supportCount(db).catch(() => {}),
       pending(db).catch(e => report("pendingRequests", e)),
       activity(db, content).catch(e => report("adminActivity", e))
     ]);

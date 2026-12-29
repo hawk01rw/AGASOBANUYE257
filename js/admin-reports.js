@@ -75,6 +75,7 @@
       .filter(playable).map(p => String(p.movie_id)));
     const issues = [];
     const seen = new Map();
+    const names = new Map();
     content.forEach(x => {
       const type = x.content_type || "movie", found = [];
       if (type !== "episode" && !x.poster_url) found.push("No poster");
@@ -87,12 +88,71 @@
         if (seen.has(key)) found.push("Same season and episode number as “" + seen.get(key) + "”");
         else seen.set(key, x.title);
       }
+      if (type !== "episode") {
+        const key = type + ":" + String(x.title || "").toLowerCase().replace(/[^a-z0-9]+/g, "");
+        if (names.has(key)) found.push("Possible duplicate title");
+        else names.set(key, true);
+      }
       if (found.length) issues.push({ x, found });
     });
     $("qualityCount").textContent = issues.length ? issues.length + " title(s) need attention" : "Every title passed";
     $("qualityTable").innerHTML = issues.length ? issues.slice(0, 100).map(i =>
       "<tr><td><b>" + esc(i.x.title) + "</b></td><td>" + esc(i.x.content_type || "movie") + "</td><td>" + esc(i.found.join(" · ")) +
       "</td><td>" + (i.x.published ? "Published" : "Draft") + "</td></tr>").join("") : empty(4, "Nothing to fix.");
+  }
+
+  function monthly() {
+    const months = [];
+    const now = new Date();
+    for (let i = 0; i < 12; i++) {
+      const start = new Date(now.getFullYear(), now.getMonth() - i, 1), end = new Date(now.getFullYear(), now.getMonth() - i + 1, 1);
+      const rows = purchases.filter(p => { const t = new Date(p.reviewed_at || p.created_at); return p.status === "approved" && t >= start && t < end; });
+      if (rows.length) months.push("<tr><td>" + esc(start.toLocaleDateString(undefined, { month: "long", year: "numeric" })) + "</td><td>" + rows.length + "</td><td>" + esc(money(total(rows))) + "</td></tr>");
+    }
+    $("monthlyTable").innerHTML = months.join("") || empty(3, "No approved sales yet.");
+  }
+
+  /* Only direct video files can be tested from the browser; embedded players and streams are counted instead. */
+  function loads(url) {
+    return new Promise(done => {
+      const video = document.createElement("video");
+      const finish = ok => { clearTimeout(timer); video.removeAttribute("src"); video.load(); done(ok); };
+      const timer = setTimeout(() => finish(false), 15000);
+      video.preload = "metadata";
+      video.muted = true;
+      video.onloadedmetadata = () => finish(true);
+      video.onerror = () => finish(false);
+      video.src = url;
+    });
+  }
+
+  async function checkLinks() {
+    const button = $("checkLinks");
+    button.disabled = true;
+    try {
+      const parts = await all(db.from("movie_parts").select("movie_id,part_label,watch_url"));
+      const published = new Map(content.filter(x => x.published).map(x => [x.id, x.title]));
+      const links = [...content.filter(x => x.published && x.watch_url).map(x => ({ title: x.title, url: x.watch_url })),
+        ...parts.filter(p => p.watch_url && published.has(p.movie_id)).map(p => ({ title: published.get(p.movie_id) + " · " + p.part_label, url: p.watch_url }))];
+      const direct = links.filter(l => /\.(mp4|webm|mov|m4v)(\?|#|$)/i.test(l.url));
+      const bad = [];
+      let next = 0, done = 0;
+      const worker = async () => {
+        while (next < direct.length) {
+          const link = direct[next++];
+          if (!/^https:/i.test(link.url)) bad.push({ ...link, why: "Not an https link, so browsers block it" });
+          else if (!(await loads(link.url))) bad.push({ ...link, why: "Did not load" });
+          $("linkSummary").textContent = "Checked " + ++done + " of " + direct.length + "…";
+        }
+      };
+      await Promise.all([worker(), worker(), worker()]);
+      $("linkSummary").textContent = bad.length + " broken of " + direct.length + " direct links. " + (links.length - direct.length) + " embedded or stream links need a manual check.";
+      $("linkTable").innerHTML = bad.map(b => "<tr><td><b>" + esc(b.title) + "</b></td><td>" + esc(b.why) + "</td></tr>").join("") || empty(2, "No broken direct links found.");
+    } catch (error) {
+      $("linkSummary").textContent = "Could not check: " + error.message;
+    } finally {
+      button.disabled = false;
+    }
   }
 
   async function showReports() {
@@ -102,6 +162,7 @@
         all(db.rpc("admin_studio_list_vip_members"))
       ]);
       moneyCards();
+      monthly();
       customers();
       await quality();
     } catch (error) {
@@ -153,6 +214,7 @@
 
   function bind() {
     $("customerSearch").addEventListener("input", customers);
+    $("checkLinks").addEventListener("click", checkLinks);
     $("exportCatalogue").addEventListener("click", () => csv("catalogue",
       ["Title", "Type", "Category", "Year", "Season", "Episode", "Published", "Locked", "Price", "Currency", "Added"],
       content.map(x => [x.title, x.content_type, x.genre, x.release_year, x.season_number, x.episode_number, x.published, x.is_locked, x.price_amount, x.price_currency, x.created_at])));

@@ -100,8 +100,10 @@ begin
     when 'vip_memberships' then 'VIP membership'
     when 'content_rights' then 'rights record'
     when 'rights_reports' then 'rights report'
+    when 'content_subtitles' then 'subtitle'
+    when 'support_requests' then 'support request'
     else tg_table_name end;
-  what := coalesce(cur->>'content_title', cur->>'title', cur->>'name');
+  what := coalesce(cur->>'content_title', cur->>'title', cur->>'name', cur->>'subject', cur->>'label');
   if tg_table_name = 'vip_memberships' then
     select p.display_name into what from public.profiles p where p.id = (cur->>'user_id')::uuid;
   end if;

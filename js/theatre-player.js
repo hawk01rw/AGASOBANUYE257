@@ -11,7 +11,7 @@ const isDirectVideo=url=>/\.(mp4|m4v|webm|ogg|mov|m3u8)(\?|#|$)/i.test(url);cons
 async function resolveSource(source,download=false){if(source.video_path)return await db.getVideoUrl(source.video_path,download);return safeUrl(download?source.download_url:source.watch_url)||safeUrl(source.download_url)||safeUrl(source.watch_url);}
 function setMediaMessage(message){showRetry();$("theatreLoading").hidden=true;$("theatreError").hidden=false;$("theatreErrorText").textContent=message;}
 let lastPlayed=null;function showRetry(){if(!lastPlayed||$("theatreRetry"))return;const b=document.createElement("button");b.type="button";b.id="theatreRetry";b.className="theatre-button";b.textContent="Try again";b.onclick=()=>playSource(lastPlayed.source,lastPlayed.label);$("theatreErrorText").after(b);}async function playSource(source,label){lastPlayed={source,label};
- const attempt=++playbackAttempt;hideSources();$("theatreError").hidden=true;$("theatreLoading").hidden=false;$("currentPartLabel").textContent=label||"Now playing";$("playbackQuality").textContent="CINEMATIC VIEWING";
+ const attempt=++playbackAttempt;window.IndundiSubtitles?.attach(activeItem?.id,activeItem===item&&parts.length?selectedPart+1:1);hideSources();$("theatreError").hidden=true;$("theatreLoading").hidden=false;$("currentPartLabel").textContent=label||"Now playing";$("playbackQuality").textContent="CINEMATIC VIEWING";
  const fail=message=>{if(attempt!==playbackAttempt)return;setMediaMessage(message);};
  try{
   let url="";

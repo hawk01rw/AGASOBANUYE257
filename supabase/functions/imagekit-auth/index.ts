@@ -1,5 +1,5 @@
 // Supabase Edge Function: imagekit-auth
-// Supabase verifies the user's JWT before this function runs (verify_jwt = true).
+// Gateway JWT verification is off in config.toml; this function validates the bearer token with auth.getUser().
 import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
 
 const corsHeaders = {
