@@ -67,7 +67,7 @@
     ].filter(x => x.created_at).sort((a, b) => new Date(b.created_at) - new Date(a.created_at));
   }
 
-  const marks = { purchase: "receipt", announcement: "megaphone", translator: "languages", category: "folders", "VIP membership": "crown" };
+  const marks = { purchase: "receipt", announcement: "megaphone", translator: "languages", category: "folders", "VIP membership": "crown", "rights record": "shield-check", "rights report": "shield-check" };
 
   async function activity(db, content) {
     const note = $("activityNote");
