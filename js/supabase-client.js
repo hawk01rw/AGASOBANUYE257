@@ -80,7 +80,7 @@
       const {data:{session},error:sessionError}=await client.auth.getSession();if(sessionError)throw sessionError;
       if(!session?.user?.id)throw new Error("Sign in before entering your unlock code.");
       const {data,error}=await client.rpc("redeem_content_unlock_code",{target_content_id:contentId,submitted_code:String(code||"").trim()});
-      if(error)throw error;return data===true;
+      if(error)throw error;if(data!==true)throw new Error("The code is incorrect, not yet approved, or temporarily locked after too many attempts.");return true;
     },
     async getContentPurchases(){
       if(!client)throw new Error("Supabase is not configured.");
