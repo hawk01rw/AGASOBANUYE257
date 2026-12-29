@@ -9,8 +9,8 @@ const hideSources=()=>{if(playbackTimer){clearTimeout(playbackTimer);playbackTim
 const youtubeEmbed=url=>{try{const u=new URL(url);let id="";if(u.hostname==="youtu.be")id=u.pathname.slice(1);else if(/youtube\.com$|youtube-nocookie\.com$/.test(u.hostname)){id=u.searchParams.get("v")||u.pathname.split("/").filter(Boolean).pop();}return id?"https://www.youtube-nocookie.com/embed/"+encodeURIComponent(id)+"?autoplay=0&rel=0":"";}catch(_){return"";}};
 const isDirectVideo=url=>/\.(mp4|m4v|webm|ogg|mov|m3u8)(\?|#|$)/i.test(url);const isTheatrePage=url=>{try{const u=new URL(url,location.href);return u.origin===location.origin&&(/(^|\/)theatre(?:\.html)?\/?$/i.test(u.pathname)||u.href.split("#")[0]===location.href.split("#")[0]);}catch(_){return false;}};
 async function resolveSource(source,download=false){if(source.video_path)return await db.getVideoUrl(source.video_path,download);return safeUrl(download?source.download_url:source.watch_url)||safeUrl(source.download_url)||safeUrl(source.watch_url);}
-function setMediaMessage(message){$("theatreLoading").hidden=true;$("theatreError").hidden=false;$("theatreErrorText").textContent=message;}
-async function playSource(source,label){
+function setMediaMessage(message){showRetry();$("theatreLoading").hidden=true;$("theatreError").hidden=false;$("theatreErrorText").textContent=message;}
+let lastPlayed=null;function showRetry(){if(!lastPlayed||$("theatreRetry"))return;const b=document.createElement("button");b.type="button";b.id="theatreRetry";b.className="theatre-button";b.textContent="Try again";b.onclick=()=>playSource(lastPlayed.source,lastPlayed.label);$("theatreErrorText").after(b);}async function playSource(source,label){lastPlayed={source,label};
  const attempt=++playbackAttempt;hideSources();$("theatreError").hidden=true;$("theatreLoading").hidden=false;$("currentPartLabel").textContent=label||"Now playing";$("playbackQuality").textContent="CINEMATIC VIEWING";
  const fail=message=>{if(attempt!==playbackAttempt)return;setMediaMessage(message);};
  try{
@@ -24,7 +24,7 @@ async function playSource(source,label){
   const video=$("theatreVideo"),frame=$("theatreFrame"),hls=/\.m3u8(\?|#|$)/i.test(url);
   if(hls&&window.Hls&&window.Hls.isSupported()){
    video.hidden=false;hlsInstance=new window.Hls({enableWorker:true});
-   hlsInstance.on(window.Hls.Events.ERROR,(_event,data)=>{if(data?.fatal)fail("The video stream stopped unexpectedly. Check the source URL or try another part.");});
+   let recovered=false;hlsInstance.on(window.Hls.Events.ERROR,(_event,data)=>{if(!data?.fatal)return;if(!recovered){recovered=true;if(data.type===window.Hls.ErrorTypes.NETWORK_ERROR){hlsInstance.startLoad();return;}if(data.type===window.Hls.ErrorTypes.MEDIA_ERROR){hlsInstance.recoverMediaError();return;}}fail("The video stream stopped unexpectedly. Check the source URL or try another part.");});
    hlsInstance.on(window.Hls.Events.MANIFEST_PARSED,()=>{if(attempt!==playbackAttempt)return;$("theatreLoading").hidden=true;video.play().catch(()=>{});});
    hlsInstance.loadSource(url);hlsInstance.attachMedia(video);return;
   }

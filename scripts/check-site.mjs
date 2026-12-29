@@ -156,6 +156,11 @@ if (profileGrantMigration.includes("grant update (is_admin")) errors.push("Authe
 const publicCatalog = await readOptional("admin/catalog.html");
 if (!publicCatalog.includes("css/site-harmonize.css")) errors.push("Public catalogue shared visual layer is missing.");
 
+const headerFile = await readOptional("_headers");
+const cspParts = (workerSource.split('headers.set("Content-Security-Policy", [')[1] || "").split('].join("; "))')[0];
+const workerCsp = [...cspParts.matchAll(/^\s+"(.+)",?$/gm)].map(match => match[1]).join("; ");
+if (!workerCsp || !headerFile.includes("Content-Security-Policy: " + workerCsp + "\n")) errors.push("_headers and worker.js must declare the same Content-Security-Policy.");
+
 if (errors.length) {
   console.error(errors.join("\n\n"));
   console.error(`\nSite checks failed: ${errors.length} issue(s).`);
