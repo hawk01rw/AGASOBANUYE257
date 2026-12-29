@@ -70,8 +70,8 @@
   }
 
   async function quality() {
-    const playable = x => x.watch_url || x.video_path;
-    const withParts = new Set((await all(db.from("movie_parts").select("movie_id,watch_url,video_path")))
+    const playable = x => !!(x.watch_url || x.video_path || x.download_url);
+    const withParts = new Set((await all(db.from("movie_parts").select("movie_id,watch_url,video_path,download_url")))
       .filter(playable).map(p => String(p.movie_id)));
     const issues = [];
     const seen = new Map();
@@ -81,7 +81,11 @@
       if (type !== "episode" && !x.poster_url) found.push("No poster");
       if (type !== "episode" && !String(x.synopsis || "").trim()) found.push("No description");
       if (x.published && type !== "series" && !playable(x) && !x.download_url && !withParts.has(String(x.id))) found.push("No video or download link");
-      if (x.published && type === "series" && !content.some(e => e.series_id === x.id && e.published)) found.push("No published episodes");
+      if (x.published && type === "series") {
+        const publishedEpisodes = content.filter(e => e.content_type === "episode" && String(e.series_id) === String(x.id) && e.published);
+        if (!publishedEpisodes.length) found.push("No published episodes");
+        else if (!publishedEpisodes.some(playable)) found.push("No published episode has a watch, download, or uploaded video source");
+      }
       if (x.is_locked && !(Number(x.price_amount) > 0)) found.push("Locked without a price");
       if (type === "episode") {
         const key = x.series_id + ":" + x.season_number + ":" + x.episode_number;
