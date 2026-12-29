@@ -21,6 +21,7 @@
   <script defer src="js/image-performance.js?v=20261224-1"></script>
   <script defer src="js/subtitles.js?v=20261229-2"></script><script defer src="js/theatre-player.js?v=20261229-2"></script>
 <link rel="stylesheet" href="css/theatre-player.css?v=20261226-1">
+<link rel="stylesheet" href="css/paid-access-wallet.css?v=20261229-1">
 <link rel="stylesheet" href="css/member-pages.css?v=20261226-1">
 <link rel="stylesheet" href="/css/site-icon-polish.css?v=20261226-1">
 <link rel="stylesheet" href="/css/site-stability-fixes.css?v=20261226-1">
@@ -65,7 +66,40 @@
         <div class="theatre-media" id="theatreMedia">
           <div class="theatre-loading" id="theatreLoading"><span class="theatre-spinner"></span><b>Preparing your cinema experience</b><small>Loading title and playback options…</small></div>
           <div class="theatre-error" id="theatreError" hidden><i data-lucide="film"></i><h2>Unable to load this title</h2><p id="theatreErrorText">Please return to the catalogue and try again.</p><a class="theatre-button secondary" href="movies.html">Browse movies</a></div>
-          <div class="theatre-lock" id="theatreLock" hidden><i data-lucide="lock-keyhole"></i><h2>Premium access required</h2><p id="theatreLockText">Sign in and unlock this title to start watching.</p><div class="theatre-lock-actions"><a class="theatre-button primary" href="account.html">Sign in / Create account</a><a class="theatre-button secondary" href="vip.html">Explore VIP</a><button type="button" class="theatre-button secondary" id="requestPurchaseButton" hidden>Request individual access</button></div></div>
+          <div class="theatre-lock" id="theatreLock" hidden>
+            <div class="paid-wallet-shell">
+              <div class="paid-wallet" aria-label="INDUNDIFILMS payment wallet">
+                <div class="paid-wallet-back"></div>
+                <div class="paid-wallet-card one"><div class="paid-wallet-card-top"><span>INDUNDI PAY</span><span class="paid-wallet-chip"></span></div><div class="paid-wallet-card-bottom"><div><span class="paid-wallet-label">SECURE ACCESS</span><span class="paid-wallet-value">ONE TITLE</span></div><span class="paid-wallet-number">••••  ••••</span></div></div>
+                <div class="paid-wallet-card two"><div class="paid-wallet-card-top"><span>MOBILE MONEY</span><span class="paid-wallet-chip"></span></div><div class="paid-wallet-card-bottom"><div><span class="paid-wallet-label">PAYMENT</span><span class="paid-wallet-value">MANUAL VERIFY</span></div><span class="paid-wallet-number">••••  ••••</span></div></div>
+                <div class="paid-wallet-card three"><div class="paid-wallet-card-top"><span>INDUNDIFILMS</span><span class="paid-wallet-chip"></span></div><div class="paid-wallet-card-bottom"><div><span class="paid-wallet-label">YOUR PURCHASE</span><span class="paid-wallet-value">UNLOCK CODE</span></div><span class="paid-wallet-number">••••  ••••</span></div></div>
+                <div class="paid-wallet-pocket">
+                  <svg viewBox="0 0 280 160" fill="none" aria-hidden="true"><path d="M0 20C0 10 5 10 10 10c10 0 15 15 30 15h200c15 0 20-15 30-15 5 0 10 0 10 10v100c0 35-20 40-40 40H40C20 160 0 155 0 120V20Z" fill="#102b35"/><path d="M8 22c0-6 4-6 7-6 8 0 12 13 25 13h200c13 0 17-13 25-13 3 0 7 0 7 6v98c0 30-17 32-32 32H40c-15 0-32-2-32-32V22Z" stroke="#4a837c" stroke-width="1.5" stroke-dasharray="6 4"/></svg>
+                  <div class="paid-wallet-pocket-content"><small>ONE-TIME ACCESS</small><strong class="paid-wallet-price" id="paidAccessPrice">—</strong><span class="paid-wallet-caption">This title only · no subscription</span></div>
+                </div>
+              </div>
+              <div class="paid-wallet-info">
+                <h2>Unlock this title</h2>
+                <p id="theatreLockText">Sign in, review the price and follow the payment steps to unlock this title.</p>
+                <div class="paid-wallet-help" id="paidWalletHelp">
+                  <a href="https://wa.me/25767443807" target="_blank" rel="noopener noreferrer">Burundi payment help</a>
+                  <a href="https://wa.me/250794669266" target="_blank" rel="noopener noreferrer">Rwanda payment help</a>
+                </div>
+                <div class="paid-wallet-panel" id="paidWalletLogin" hidden><a class="theatre-button primary paid-wallet-login" href="account.html">Sign in / Create account</a></div>
+                <form class="paid-wallet-form" id="paidPurchaseForm" hidden>
+                  <label>Payment transaction reference (optional)<input id="paymentReferenceInput" maxlength="160" autocomplete="off" placeholder="Enter Mobile Money transaction ID"></label>
+                  <button class="paid-wallet-action" id="requestPurchaseButton" type="submit">I have paid — request my unlock code</button>
+                </form>
+                <div class="paid-wallet-panel" id="paidWalletPending" hidden><strong>Payment request received</strong><p>We are waiting for an administrator to confirm your payment. Your unique code will be issued after approval and sent through the support contact above.</p></div>
+                <form class="paid-wallet-form" id="paidUnlockForm" hidden>
+                  <label>Unique unlock code<input id="unlockCodeInput" maxlength="24" autocomplete="one-time-code" placeholder="IND-XXXXXXXXXXXX" required></label>
+                  <button class="paid-wallet-action" id="redeemUnlockCodeButton" type="submit">Unlock this title</button>
+                </form>
+                <small class="paid-wallet-message" id="paidWalletMessage" role="status"></small>
+                <a class="theatre-button secondary" href="vip.html">Explore VIP instead</a>
+              </div>
+            </div>
+          </div>
           <video id="theatreVideo" controls playsinline preload="metadata" hidden></video>
           <iframe id="theatreFrame" title="Movie player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
         </div>
