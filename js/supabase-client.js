@@ -67,13 +67,20 @@
       if(!session?.user?.id)return {signedIn:false,approved:false,purchased:false,vip:false,pending:false};
       const ids=parentContentId?[contentId,parentContentId]:[contentId];
       const [purchaseResult,vipResult,profileResult]=await Promise.all([
-        client.from("content_purchase_requests").select("id,content_id,status").eq("user_id",session.user.id).in("content_id",ids).order("created_at",{ascending:false}),
+        client.from("content_purchase_requests").select("id,content_id,status,code_redeemed_at").eq("user_id",session.user.id).in("content_id",ids).order("created_at",{ascending:false}),
         client.from("vip_memberships").select("id").eq("user_id",session.user.id).eq("status","active").lte("starts_at",new Date().toISOString()).gt("expires_at",new Date().toISOString()).limit(1),
         client.from("profiles").select("is_admin").eq("id",session.user.id).maybeSingle()
       ]);
       if(purchaseResult.error)throw purchaseResult.error;if(vipResult.error)throw vipResult.error;if(profileResult.error)throw profileResult.error;
-      const requests=purchaseResult.data||[],purchased=requests.some(x=>x.status==="approved"),vip=!!vipResult.data?.length,isAdmin=profileResult.data?.is_admin===true;
-      return {signedIn:true,approved:purchased||vip||isAdmin,purchased,vip,isAdmin,pending:requests.some(x=>x.status==="pending"),requests};
+      const requests=purchaseResult.data||[],purchased=requests.some(x=>x.status==="approved"&&!!x.code_redeemed_at),needsCode=requests.some(x=>x.status==="approved"&&!x.code_redeemed_at),vip=!!vipResult.data?.length,isAdmin=profileResult.data?.is_admin===true;
+      return {signedIn:true,approved:purchased||vip||isAdmin,purchased,vip,isAdmin,needsCode,pending:requests.some(x=>x.status==="pending"),requests};
+    },
+    async redeemContentUnlockCode(contentId,code){
+      if(!client)throw new Error("Supabase is not configured.");
+      const {data:{session},error:sessionError}=await client.auth.getSession();if(sessionError)throw sessionError;
+      if(!session?.user?.id)throw new Error("Sign in before entering your unlock code.");
+      const {data,error}=await client.rpc("redeem_content_unlock_code",{target_content_id:contentId,submitted_code:String(code||"").trim()});
+      if(error)throw error;return data===true;
     },
     async getContentPurchases(){
       if(!client)throw new Error("Supabase is not configured.");
@@ -87,6 +94,7 @@
       if(!session?.user?.id)throw new Error("Sign in or create an account before requesting paid access.");
       const current=await api.getContentPurchaseStatus(content.id);
       if(current.approved)return {alreadyOwned:true};
+      if(current.needsCode)throw new Error("Your payment is approved. Enter the unique unlock code sent by INDUNDIFILMS.");
       if(current.pending)throw new Error("You already have a payment request for this title. Contact the administrator to confirm payment.");
       const row={user_id:session.user.id,content_id:content.id,content_title:content.title,price_amount:Number(content.priceAmount||0),price_currency:content.priceCurrency||"BIF",payment_method:"whatsapp_manual",payment_reference:String(content.paymentReference||"").trim()||null,status:"pending"};
       const {data,error}=await client.from("content_purchase_requests").insert(row).select("id").single();if(error)throw error;return data;
