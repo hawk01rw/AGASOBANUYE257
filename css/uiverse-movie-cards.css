@@ -1,0 +1,182 @@
+/* From Uiverse.io by ElSombrero2 - https://uiverse.io/ElSombrero2/tricky-robin-67
+MIT License, Copyright (c) ElSombrero2 (Rakotondrasoa Nirilala)
+Adapted for INDUNDIFILMS public movie and series cards. */
+
+/* Keep the Uiverse 3D flip, rotating glow and floating light while retaining
+   the existing responsive poster dimensions, favourite controls and links. */
+:where(.poster-card, .theatre-related-card) {
+  position: relative !important;
+  isolation: isolate;
+  overflow: hidden !important;
+  transform-style: preserve-3d !important;
+  -webkit-transform-style: preserve-3d !important;
+  transition: transform 650ms cubic-bezier(.2,.75,.2,1), box-shadow 300ms ease !important;
+}
+
+:where(.poster-card, .theatre-related-card)::before {
+  content: "";
+  position: absolute;
+  z-index: 5;
+  inset: -34% -8%;
+  width: auto;
+  height: auto;
+  pointer-events: none;
+  border-radius: inherit;
+  background: linear-gradient(90deg, transparent 0%, #58e2cf 30%, #8b78f5 52%, #58e2cf 72%, transparent 100%);
+  transform: rotateY(180deg);
+  transform-origin: center;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  animation: if-uiverse-rotation 5s linear infinite;
+}
+
+:where(.poster-card, .theatre-related-card)::after {
+  content: "▶\A INDUNDIFILMS";
+  white-space: pre;
+  position: absolute;
+  z-index: 6;
+  inset: 3px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 13px;
+  border: 1px solid rgba(167,247,232,.24);
+  border-radius: inherit;
+  background:
+    radial-gradient(ellipse at 32% 28%, rgba(88,226,207,.24) 0 10%, transparent 34%),
+    radial-gradient(ellipse at 74% 72%, rgba(139,120,245,.24) 0 12%, transparent 36%),
+    linear-gradient(145deg, #111b2b, #080d17 72%);
+  background-size: 100% 100%, 100% 100%, 100% 100%;
+  animation: if-uiverse-floating 2600ms infinite linear;
+  color: #a7f7e8;
+  text-align: center;
+  font: 800 12px/1.8 "Manrope", Arial, sans-serif;
+  letter-spacing: .16em;
+  text-shadow: 0 0 18px rgba(88,226,207,.32);
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  pointer-events: none;
+}
+
+.poster-card > .poster-info,
+.theatre-related-card > span,
+.theatre-related-card > img,
+.theatre-related-card > .theatre-related-placeholder {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.poster-card > .poster-image {
+  backface-visibility: visible;
+  -webkit-backface-visibility: visible;
+}
+
+.poster-card > .poster-image > img,
+.poster-card > .poster-image > .poster-play,
+.poster-card > .poster-image > .poster-top-badges {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.poster-card > .poster-image > .favorite-toggle {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transform: rotateY(0deg);
+  transition: transform 650ms cubic-bezier(.2,.75,.2,1), background 200ms ease, color 200ms ease !important;
+}
+
+.poster-card:hover,
+.poster-card:focus-within,
+.theatre-related-card:hover,
+.theatre-related-card:focus-visible {
+  transform: rotateY(180deg) !important;
+  box-shadow: 0 18px 38px rgba(0,0,0,.42), 0 0 24px rgba(88,226,207,.12) !important;
+}
+
+.poster-card:hover > .poster-image > .favorite-toggle,
+.poster-card:focus-within > .poster-image > .favorite-toggle {
+  transform: rotateY(180deg);
+}
+
+.theatre-related-card {
+  display: block;
+  min-width: 0;
+  border-radius: 13px;
+}
+
+.theatre-related-card > img,
+.theatre-related-card > .theatre-related-placeholder {
+  display: grid;
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.theatre-related-card > span {
+  display: block;
+  padding: 9px 6px 5px;
+}
+
+@keyframes if-uiverse-floating {
+  0%, 100% { background-position: 0 0, 0 0, 0 0; }
+  50% { background-position: 0 10px, 0 -10px, 0 0; }
+}
+
+@keyframes if-uiverse-rotation {
+  from { transform: rotateY(180deg) rotateZ(0deg); }
+  to { transform: rotateY(180deg) rotateZ(360deg); }
+}
+
+@media (hover: none) {
+  /* Touch users keep a stable, readable poster; the hover flip is desktop-first. */
+  .poster-card,
+  .theatre-related-card {
+    transform: none !important;
+  }
+  .poster-card::before,
+  .poster-card::after,
+  .theatre-related-card::before,
+  .theatre-related-card::after {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .poster-card,
+  .theatre-related-card,
+  .poster-card::before {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+
+/* The saved-title action stays available on the reverse face of favourite cards. */
+.member-card > .member-remove {
+  position: absolute !important;
+  z-index: 8 !important;
+  left: 18% !important;
+  right: 18% !important;
+  bottom: 24px !important;
+  width: 64% !important;
+  margin: 0 !important;
+  transform: rotateY(180deg);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  color: #a7f7e8 !important;
+  border-color: rgba(88,226,207,.48) !important;
+  background: rgba(7,14,23,.9) !important;
+}
+@media (hover: none) {
+  .member-card > .member-remove {
+    position: static !important;
+    width: 100% !important;
+    margin-top: 9px !important;
+    transform: none;
+    backface-visibility: visible;
+    -webkit-backface-visibility: visible;
+  }
+}
