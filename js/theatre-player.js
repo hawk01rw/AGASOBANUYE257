@@ -83,7 +83,6 @@ async function checkAccess(content){
         :status.needsCode
           ?"Payment confirmed. Enter the unique code sent by INDUNDIFILMS to unlock this title on your account."
           :"Pay once for this title. After the administrator confirms your payment, you will receive a unique unlock code.";
-    const title=encodeURIComponent(content.title||"INDUNDIFILMS title"),price=encodeURIComponent(amount+" "+String(content.priceCurrency||"BIF"));
     $("paidWalletHelp").querySelectorAll("a")[0].href="https://wa.me/25767443807?text="+encodeURIComponent("Hello INDUNDIFILMS, I want to pay for "+(content.title||"this title")+" ("+amount+" "+String(content.priceCurrency||"BIF")+"). Please send payment instructions.");
     $("paidWalletHelp").querySelectorAll("a")[1].href="https://wa.me/250794669266?text="+encodeURIComponent("Hello INDUNDIFILMS, I want to pay for "+(content.title||"this title")+" ("+amount+" "+String(content.priceCurrency||"BIF")+"). Please send payment instructions.");
     $("theatreLock").dataset.pending=String(!!status.pending);
