@@ -16,8 +16,8 @@ Deno.serve(async(req:Request)=>{
   if(authError||!user)return json({error:"Your session is invalid. Sign in again."},401);
   const {data:profile,error:profileError}=await supabase.from("profiles").select("is_admin").eq("id",user.id).maybeSingle();
   if(profileError||profile?.is_admin!==true)return json({error:"Administrator access is required."},403);
-  const body=await req.json(),token=Deno.env.get("TMDB_API_READ_ACCESS_TOKEN");
-  if(!token)throw new Error("TMDB_API_READ_ACCESS_TOKEN is not configured.");
+  const body=await req.json(),token=Deno.env.get("TMDB_READ_ACCESS_TOKEN")||Deno.env.get("TMDB_API_READ_ACCESS_TOKEN");
+  if(!token)throw new Error("TMDB_READ_ACCESS_TOKEN is not configured.");
   const headers={Authorization:"Bearer "+token,Accept:"application/json"};
   if(body?.details===true){
    const tmdbId=Number(body.tmdb_id),type=body.content_type==="series"?"tv":"movie";
