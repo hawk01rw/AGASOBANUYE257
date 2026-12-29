@@ -89,10 +89,10 @@ begin
   for update;
 
   if purchase_id is null then
-    raise exception 'No approved purchase with an unlock code was found for this title.';
+    return false;
   end if;
   if locked_until is not null and locked_until > now() then
-    raise exception 'Too many incorrect codes. Please wait 15 minutes before trying again.';
+    return false;
   end if;
 
   if upper(stored_code) <> upper(trim(submitted_code)) then
@@ -101,7 +101,7 @@ begin
         unlock_code_locked_until = case when coalesce(attempts, 0) + 1 >= 8 then now() + interval '15 minutes' else null end,
         updated_at = now()
     where id = purchase_id;
-    raise exception 'That code is incorrect for this title. Check the code and try again.';
+    return false;
   end if;
 
   update public.content_purchase_requests
