@@ -144,7 +144,7 @@ for (const relative of ["index.html","movies.html","series.html","vip.html","acc
     if (!html.includes("css/site-harmonize.css")) errors.push(`Shared visual layer missing from ${relative}`);
   } catch { errors.push(`Required customer page missing: ${relative}`); }
 }
-if (!adminHtml.includes("css/admin-harmonize.css")) errors.push("Admin Studio responsive finishing layer is missing.");
+if (!adminHtml.includes("css/admin.css")) errors.push("Admin Studio stylesheet is missing.");
 if (!adminHtml.includes("<th>Playback</th>")) errors.push("Admin Studio playback status column is missing.");
 for (const relative of ["admin/index.html","admin/reset-password.html"]) {
   const html = await readFile(path.join(root, relative), "utf8");
