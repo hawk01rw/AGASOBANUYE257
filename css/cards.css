@@ -41,3 +41,18 @@ html:not(.adult-ok) [data-adult] .poster-image::after{content:"18+";position:abs
 /* One arrow only on the back-to-top button */
 html body .back-top-premium{font-size:0!important}
 html body .back-top-premium svg{width:18px;height:18px}
+
+/* Magic Card frame (element supplied by the site owner) around open titles; the poster stays visible. */
+html body .poster-card.poster-card{padding:5px!important;border:0!important;border-radius:1rem!important;overflow:visible!important;position:relative;z-index:1;background:linear-gradient(to right,#74ebd5 0%,#acb6e5 100%)!important}
+html body .poster-card.poster-card::before,html body .poster-card.poster-card::after{content:"";position:absolute;inset:0;width:100%;height:100%;border-radius:1rem;z-index:-1;pointer-events:none;transition:opacity .3s}
+html body .poster-card.poster-card::before{background:linear-gradient(to bottom right,#f6d365 0%,#fda085 100%);transform:rotate(2deg)}
+html body .poster-card.poster-card::after{background:linear-gradient(to top right,#84fab0 0%,#8fd3f4 100%);transform:rotate(-2deg)}
+html body .poster-card.poster-card:hover::before,html body .poster-card.poster-card:hover::after{opacity:0}
+html body .poster-card.poster-card .poster-image{border-radius:.7rem!important;background:#292b2c!important}
+html body .poster-card.poster-card .poster-info{position:absolute;left:5px;right:5px;bottom:5px;z-index:2;padding:26px 10px 10px!important;border-radius:0 0 .7rem .7rem;text-align:center;background:linear-gradient(transparent,rgba(41,43,44,.92) 45%,#292b2c)!important}
+html body .poster-card.poster-card .poster-info h3{font-weight:700;letter-spacing:.1em;font-size:13px!important}
+html body .poster-card.poster-card .poster-info h3 a{color:inherit;transition:color 1s}
+html body .poster-card.poster-card:hover .poster-info h3 a,html body .poster-card.poster-card:focus-within .poster-info h3 a{color:#74ebd5}
+html body .poster-card.poster-card .poster-translator{justify-content:center;border:0;padding-top:0;margin-top:5px}
+html body .poster-card.poster-card:not(.member-card) .poster-meta:has(>span){display:none}
+html body .poster-card.poster-card .watch-progress{bottom:auto;top:0}

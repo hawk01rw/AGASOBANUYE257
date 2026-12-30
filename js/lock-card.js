@@ -15,7 +15,7 @@
     const art = poster ? '<img src="' + esc(poster) + '" alt="" loading="lazy" decoding="async">'
       : '<div class="lc-circle"></div><div class="lc-circle lc-right"></div><div class="lc-circle lc-bottom"></div>';
     return '<article class="lock-card"' + (window.AgeGate?.isAdult(m.genre) ? " data-adult" : "") + ' data-id="' + id + '"><div class="lc-content">' +
-      '<div class="lc-back"><div class="lc-back-content">' + lock + "<strong class=\"lc-hint\"></strong><span>Locked · " + price + "</span></div></div>" +
+      '<div class="lc-back"><div class="lc-back-content">' + lock + "<strong class=\"lc-name\">" + title + "</strong><span>Locked · " + price + "</span></div></div>" +
       '<div class="lc-front"><div class="lc-img">' + art + '</div><div class="lc-front-content"><small class="lc-badge">' + genre + "</small>" +
       '<div class="lc-description"><div class="lc-title"><a class="lc-link" href="theatre.html?id=' + encodeURIComponent(m.id) + '" aria-label="' + title + ", locked, " + price + '"><strong>' + title + "</strong></a>" +
       '<button type="button" class="lc-save' + (saved ? " is-saved" : "") + '" ' + saveAttr + '="' + id + '" aria-label="Toggle favorite" aria-pressed="' + !!saved + '">' + mark + "</button></div>" +
