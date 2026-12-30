@@ -38,8 +38,20 @@
     return true;
   }
 
+  // Send someone who signed in from a pay screen back to that title.
+  function returnToTitle(client) {
+    client?.auth?.onAuthStateChange((event, session) => {
+      let target = "";
+      try { target = sessionStorage.getItem("indundi-return") || ""; } catch (_) {}
+      if (!session || !/^theatre\.html\?id=[0-9a-f-]+$/i.test(target)) return;
+      try { sessionStorage.removeItem("indundi-return"); } catch (_) {}
+      location.replace(target);
+    });
+  }
+
   async function start() {
     const db = window.AgasobanuyeDB;
+    returnToTitle(db?.client);
     if (!db?.configured || !$("receiptPanel")) return;
     const session = await db.getSession();
     if (!session) return;

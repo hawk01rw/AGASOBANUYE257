@@ -19,7 +19,7 @@
 
 <script defer src="https://cdn.jsdelivr.net/npm/hls.js@1.6.15/dist/hls.min.js"></script>
   <script defer src="js/image-performance.js?v=20261224-1"></script>
-  <script defer src="js/subtitles.js?v=20261229-2"></script><script defer src="js/theatre-player.js?v=20261229-2"></script>
+  <script defer src="js/subtitles.js?v=20261229-2"></script><script defer src="js/unlock.js?v=20261230-1"></script><script defer src="js/theatre-player.js?v=20261230-1"></script>
 <link rel="stylesheet" href="css/theatre-player.css?v=20261226-1">
 <link rel="stylesheet" href="css/member-pages.css?v=20261226-1">
 <link rel="stylesheet" href="/css/site-icon-polish.css?v=20261226-1">
@@ -36,7 +36,7 @@
 <meta property="og:image" content="https://agasobanuye257.hawk01rw-f2b.workers.dev/assets/social-card.jpg">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://agasobanuye257.hawk01rw-f2b.workers.dev/assets/social-card.jpg">
-</head>
+<link rel="stylesheet" href="css/unlock.css?v=20261230-1"></head>
 <body class="theatre-page">
 <header class="cineva-header premium-header">
   <a class="cineva-brand" href="index.html" aria-label="INDUNDIFILMS home">
@@ -64,7 +64,7 @@
         <div class="theatre-media" id="theatreMedia">
           <div class="theatre-loading" id="theatreLoading"><span class="theatre-spinner"></span><b>Preparing your cinema experience</b><small>Loading title and playback options…</small></div>
           <div class="theatre-error" id="theatreError" hidden><i data-lucide="film"></i><h2>Unable to load this title</h2><p id="theatreErrorText">Please return to the catalogue and try again.</p><a class="theatre-button secondary" href="movies.html">Browse movies</a></div>
-          <div class="theatre-lock" id="theatreLock" hidden><i data-lucide="lock-keyhole"></i><h2>Premium access required</h2><p id="theatreLockText">Sign in and unlock this title to start watching.</p><div class="theatre-lock-actions"><a class="theatre-button primary" href="account.html">Sign in / Create account</a><a class="theatre-button secondary" href="vip.html">Explore VIP</a><button type="button" class="theatre-button secondary" id="requestPurchaseButton" hidden>Request individual access</button></div></div>
+          <div class="theatre-lock" id="theatreLock" hidden><i data-lucide="lock-keyhole"></i><h2>Premium access required</h2><p id="theatreLockText">Sign in and unlock this title to start watching.</p><div class="theatre-lock-actions"><a class="theatre-button primary" href="account.html">Sign in / Create account</a><a class="theatre-button secondary" href="vip.html">Explore VIP</a><button type="button" class="theatre-button secondary" id="requestPurchaseButton" hidden>Unlock this title</button></div></div>
           <video id="theatreVideo" controls playsinline preload="metadata" hidden></video>
           <iframe id="theatreFrame" title="Movie player" allow="autoplay; encrypted-media; picture-in-picture; fullscreen; gyroscope; accelerometer" allowfullscreen referrerpolicy="strict-origin-when-cross-origin" hidden></iframe>
         </div>

@@ -4,7 +4,7 @@
 
 | Situation | Run |
 |---|---|
-| The live project | `migrations/034_admin_audit_and_rights_records.sql`, then `035_subtitles_and_support.sql`, in the SQL editor |
+| The live project | `migrations/034_admin_audit_and_rights_records.sql`, then `035_subtitles_and_support.sql` and `036_unlock_codes.sql`, in the SQL editor |
 | A new, empty project | `baseline.sql` once, then every migration numbered 034 and up |
 
 `schema.sql` and migrations `002` to `033` are history. They do not rebuild the database on an empty

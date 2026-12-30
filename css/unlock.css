@@ -1,0 +1,93 @@
+/* Locked title flip card.
+   From Uiverse.io by ElSombrero2 - https://uiverse.io/ElSombrero2/tricky-robin-67
+   MIT License, Copyright (c) ElSombrero2 (Rakotondrasoa Nirilala) */
+.lock-card{position:relative;width:100%;aspect-ratio:190/254;align-self:stretch;min-width:0;perspective:1000px}
+.lc-content{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform 300ms;box-shadow:0 0 10px 1px #000000ee;border-radius:5px}
+.lc-front,.lc-back{position:absolute;inset:0;background:#151515;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:5px;overflow:hidden}
+.lc-back{display:flex;justify-content:center;align-items:center}
+.lc-back::before{content:"";position:absolute;width:84%;height:160%;background:linear-gradient(90deg,transparent,#ff9966,#ff9966,#ff9966,#ff9966,transparent);animation:lc-rotation 5000ms infinite linear}
+.lc-back-content{position:absolute;width:99%;height:99%;background:#151515;border-radius:5px;color:#fff;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:22px;text-align:center}
+.lc-back-content span{font-size:13px;color:#ffbb66}
+.lock-card:hover .lc-content,.lock-card:focus-within .lc-content,.lock-card.is-flipped .lc-content{transform:rotateY(180deg)}
+.lc-front{transform:rotateY(180deg);color:#fff}
+.lc-img{position:absolute;inset:0}
+.lc-img img{width:100%;height:100%;object-fit:cover}
+.lc-front-content{position:absolute;inset:0;padding:10px;display:flex;flex-direction:column;justify-content:space-between}
+.lc-badge{background:#00000088;padding:2px 10px;border-radius:10px;backdrop-filter:blur(2px);width:fit-content}
+.lc-description{box-shadow:0 0 10px 5px #00000088;width:100%;box-sizing:border-box;padding:10px;background:#000000b0;backdrop-filter:blur(5px);border-radius:5px}
+.lc-title{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:12px}
+.lc-title strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+html body .lc-save{position:relative;z-index:3;flex:none;display:grid;place-items:center;width:28px;height:28px;min-height:0;padding:0;border:0;border-radius:50%;background:transparent;fill:#ffffff66;cursor:pointer}
+html body .lc-save.is-saved{fill:#20c997}
+.lc-footer{color:#ffffffaa;margin:5px 0 0;font-size:10px}
+.lc-circle{position:relative;width:90px;height:90px;border-radius:50%;background:#ffbb66;filter:blur(15px);animation:lc-floating 2600ms infinite linear}
+.lc-bottom{background:#ff8866;left:50px;width:150px;height:150px;animation-delay:-800ms}
+.lc-right{background:#ff2233;left:160px;top:-80px;width:30px;height:30px;animation-delay:-1800ms}
+.lock-card{cursor:pointer}
+.lc-hint::after{content:"Hover Me"}
+@media (hover:none){.lc-hint::after{content:"Tap Me"}}
+.lc-link{min-width:0;color:inherit;text-decoration:none}
+.lc-link strong{display:block}
+@keyframes lc-rotation{0%{transform:rotateZ(360deg)}}
+@keyframes lc-floating{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+
+/* Pay screen wallet */
+.iw-dialog{width:min(92vw,400px);max-height:92vh;box-sizing:border-box;overflow-x:hidden;overflow-y:auto;padding:22px 18px;border:1px solid #2b3556;border-radius:22px;background:#0f1424;color:#f4f7fa;text-align:center}
+.iw-dialog::backdrop{background:#02040acc;backdrop-filter:blur(4px)}
+.iw-dialog h2{margin:0 30px 6px;font-size:20px}
+.iw-lead,.iw-step,.iw-message{font-size:14px;color:#b9c3d6;margin:6px 0}
+.iw-message{color:#a7f7e8;min-height:1.2em}
+html body .iw-close{position:absolute;top:10px;right:10px;width:34px;height:34px;min-height:0;padding:0;border:0;border-radius:50%;background:#1d2540;color:#fff;font-size:20px;cursor:pointer}
+.iw-wallet{position:relative;width:280px;height:230px;margin:30px auto 34px;cursor:pointer;perspective:1000px;transition:transform .4s ease;text-align:left}
+.iw-wallet::after{content:"Hover or tap to see price";position:absolute;left:0;right:0;bottom:-28px;text-align:center;font:italic 600 13px/1.4 system-ui,sans-serif;color:#a7f7e8;text-decoration:underline}
+.iw-back{position:absolute;bottom:0;width:280px;height:200px;background:#1e341e;border-radius:22px 22px 60px 60px;z-index:5;box-shadow:inset 0 25px 35px #0006,inset 0 5px 15px #0008}
+.iw-card{position:absolute;box-sizing:border-box;width:260px;height:140px;left:10px;border-radius:16px;padding:18px;color:#fff;box-shadow:inset 0 1px 1px #ffffff4d,0 -4px 15px #0000001a;transition:transform .6s cubic-bezier(.34,1.56,.64,1),z-index 0s;animation:iw-slide .8s cubic-bezier(.2,.8,.2,1) backwards}
+.iw-inner{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.iw-top{display:flex;justify-content:space-between;align-items:center;font-size:14px;text-transform:uppercase;letter-spacing:1px}
+.iw-chip{width:32px;height:24px;background:#fff3;border-radius:4px;border:1px solid #ffffff1a}
+.iw-bottom{display:flex;justify-content:space-between;align-items:flex-end}
+.iw-label{display:block;font-size:8px;opacity:.7;text-transform:uppercase;margin-bottom:2px}
+.iw-value{font-size:10px;font-weight:500}
+.iw-numbers{text-align:right}
+.iw-stars{font-size:16px;letter-spacing:2px}
+.iw-number{display:none;font:13px monospace;letter-spacing:.5px}
+.iw-one{background:#635bff;bottom:90px;z-index:10;animation-delay:.1s}
+.iw-two{background:#9bd86a;color:#10240c;bottom:65px;z-index:20;animation-delay:.2s}
+.iw-three{background:#fff;color:#003087;bottom:40px;z-index:30;animation-delay:.3s}
+.iw-three .iw-chip{background:#0000000d}
+.iw-pocket{position:absolute;bottom:0;width:280px;height:160px;z-index:40;filter:drop-shadow(0 15px 25px #14281466)}
+.iw-pocket>svg{display:block;width:280px;height:160px}
+.iw-content{position:absolute;top:45px;width:100%;z-index:50;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center}
+.iw-amount{position:relative;height:28px;width:100%}
+.iw-hidden{color:#839e7b;font-size:24px;letter-spacing:4px;transition:.3s}
+.iw-real{position:absolute;top:0;left:50%;white-space:nowrap;color:#a7c59e;font-size:22px;font-weight:600;opacity:0;transform:translate(-50%,10px);transition:.3s}
+.iw-caption{color:#8fa889;font-size:12px;font-weight:500}
+.iw-eyes{position:relative;width:20px;height:20px;margin-top:8px;opacity:.3;transition:.3s}
+.iw-eye{position:absolute;top:0;left:0;stroke:#3be60b;transition:.3s}
+.iw-eye.iw-open{opacity:0}
+.iw-wallet:is(:hover,:focus,.is-open){transform:translateY(-5px)}
+.iw-wallet:is(:hover,:focus,.is-open) .iw-eyes{opacity:1}
+.iw-wallet:is(:hover,:focus,.is-open) .iw-one{transform:translateY(-75px) rotate(-3deg)}
+.iw-wallet:is(:hover,:focus,.is-open) .iw-two{transform:translateY(-45px) rotate(2deg)}
+.iw-wallet:is(:hover,:focus,.is-open) .iw-three{transform:translateY(-10px)}
+.iw-wallet .iw-card:hover{z-index:35;transition-delay:0s}
+.iw-wallet:hover .iw-one:hover{transform:translateY(-60px) scale(1.05)}
+.iw-wallet:hover .iw-two:hover{transform:translateY(-70px) scale(1.05)}
+.iw-wallet:hover .iw-three:hover{transform:translateY(-60px) scale(1.05)}
+.iw-card:hover .iw-stars{display:none}
+.iw-card:hover .iw-number{display:block}
+.iw-wallet:is(:hover,:focus,.is-open) .iw-hidden{opacity:0}
+.iw-wallet:is(:hover,:focus,.is-open) .iw-real{opacity:1;transform:translate(-50%,0)}
+.iw-wallet:is(:hover,:focus,.is-open) .iw-closed{opacity:0;transform:scale(.5)}
+.iw-wallet:is(:hover,:focus,.is-open) .iw-open{opacity:1;transform:scale(1.1)}
+@keyframes iw-slide{0%{transform:translateY(-100px);opacity:0}100%{transform:translateY(0);opacity:1}}
+html body .iw-button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;box-sizing:border-box;padding:10px 14px;border:0;border-radius:12px;background:#58e2cf;color:#041411;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer}
+html body .iw-button:disabled{opacity:.6}
+.iw-pay,.iw-wide{display:grid;gap:8px}
+html body .iw-wide{display:flex}
+.iw-form{margin-top:12px}
+.iw-form label{display:block;font-size:14px;color:#b9c3d6;margin-bottom:6px}
+.iw-form div{display:flex;gap:8px}
+.iw-form input{flex:1;min-width:0;min-height:44px;box-sizing:border-box;padding:0 12px;border:1px solid #2b3556;border-radius:12px;background:#070a14;color:#fff;font:600 16px monospace;letter-spacing:1px;text-transform:uppercase}
+.iw-vip{display:inline-block;margin-top:6px;color:#a7f7e8;font-size:13px}
+@media (prefers-reduced-motion:reduce){.lc-content,.iw-card,.iw-wallet{transition:none;animation:none}.lc-back::before,.lc-circle{animation:none}}
